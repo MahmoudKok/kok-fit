@@ -110,6 +110,7 @@ class _ActivityFieldsState extends State<_ActivityFields> {
     );
 
     return ListView(
+      primary: false,
       padding: const EdgeInsets.all(KokLayout.screenPadding),
       children: [
         RecordCategoryField(meal: false, enabled: enabled),
@@ -152,7 +153,7 @@ class _ActivityFieldsState extends State<_ActivityFields> {
         const SizedBox(height: KokSpace.s16),
         RecordTimePicker(
           value: _time,
-          keepOffset: state.record != null,
+          keepOffset: state.record?.draft.time.localDate == _time.localDate,
           enabled: enabled,
           onChanged: (value) => setState(() => _time = value),
         ),

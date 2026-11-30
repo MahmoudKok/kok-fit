@@ -117,6 +117,7 @@ class _MealFieldsState extends State<_MealFields> {
     );
 
     return ListView(
+      primary: false,
       padding: const EdgeInsets.all(KokLayout.screenPadding),
       children: [
         RecordCategoryField(meal: true, enabled: enabled),
@@ -147,7 +148,7 @@ class _MealFieldsState extends State<_MealFields> {
         const SizedBox(height: KokSpace.s16),
         RecordTimePicker(
           value: _time,
-          keepOffset: state.record != null,
+          keepOffset: state.record?.draft.time.localDate == _time.localDate,
           enabled: enabled,
           onChanged: (value) => setState(() => _time = value),
         ),

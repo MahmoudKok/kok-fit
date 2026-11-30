@@ -1,11 +1,15 @@
 import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
 
 import '../src/core/di/service_locator.dart';
 import 'features/activity/domain/repositories/activity_repository.dart';
 import 'features/activity/presentation/screens/activity_editor.dart';
+import 'features/dashboard/domain/health_feed.dart';
+import 'features/dashboard/presentation/bloc/health_feed_bloc.dart';
 import 'features/dashboard/presentation/screens/daily_overview_screen.dart';
+import 'features/dashboard/presentation/screens/journal_screen.dart';
 import 'features/design_system/presentation/screens/theme_preview_screen.dart';
 import 'features/logging/presentation/logging_kind.dart';
 import 'features/logging/presentation/logging_request.dart';
@@ -26,7 +30,10 @@ GoRouter createAppRouter() {
     routes: [
       GoRoute(path: '/', redirect: (_, _) => AppTab.today.path),
       StatefulShellRoute.indexedStack(
-        builder: (_, _, navigationShell) => MainShell(navigationShell: navigationShell),
+        builder: (_, _, navigationShell) => BlocProvider(
+          create: (_) => HealthFeedBloc(sl<HealthFeed>(), isToday: false),
+          child: MainShell(navigationShell: navigationShell),
+        ),
         branches: [
           for (final tab in AppTab.values)
             StatefulShellBranch(
@@ -34,11 +41,14 @@ GoRouter createAppRouter() {
                 GoRoute(
                   path: tab.path,
                   builder: (context, _) => switch (tab) {
-                    AppTab.today => DailyOverviewScreen.today(
-                      onViewJournal: () => StatefulNavigationShell.of(context)
-                          .goBranch(AppTab.journal.index),
+                    AppTab.today => BlocProvider(
+                      create: (_) => HealthFeedBloc(sl<HealthFeed>(), isToday: true),
+                      child: DailyOverviewScreen(
+                        onViewJournal: () => StatefulNavigationShell.of(context)
+                            .goBranch(AppTab.journal.index),
+                      ),
                     ),
-                    AppTab.journal => const DailyOverviewScreen.journal(),
+                    AppTab.journal => const JournalScreen(),
                     AppTab.progress || AppTab.profile => TabPlaceholderScreen(tab: tab),
                   },
                   routes: [

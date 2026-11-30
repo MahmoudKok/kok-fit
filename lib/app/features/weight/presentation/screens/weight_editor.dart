@@ -89,6 +89,7 @@ class _WeightFieldsState extends State<_WeightFields> {
     );
     final existing = (record?.draft.grams ?? 70000) / 1000;
     return ListView(
+      primary: false,
       padding: const EdgeInsets.all(KokLayout.screenPadding),
       children: [
         KokWeightRuler(
@@ -98,6 +99,7 @@ class _WeightFieldsState extends State<_WeightFields> {
           maximumKilograms: math.max(300.0, existing),
           unit: _unit,
           enabled: !state.saving,
+          saving: state.saving,
           requireSelection: record == null,
           title: context.tr(LocaleKeys.log_weight),
           onChanged: (value) => setState(() => _kilograms = value),
@@ -108,7 +110,7 @@ class _WeightFieldsState extends State<_WeightFields> {
             children: [
               RecordTimePicker(
                 value: _time,
-                keepOffset: record != null,
+                keepOffset: record?.draft.time.localDate == _time.localDate,
                 enabled: !state.saving,
                 onChanged: (value) => setState(() => _time = value),
               ),
@@ -118,7 +120,7 @@ class _WeightFieldsState extends State<_WeightFields> {
                 controller: _note,
                 enabled: !state.saving,
               ),
-              RecordEditorActions<WeightDraft, WeightMeasurement>(state: state),
+              RecordEditorActions<WeightDraft, WeightMeasurement>(state: state, showSave: false),
             ],
           ),
           onSave: (value) {

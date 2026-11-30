@@ -8,7 +8,9 @@ import '../../../../generated/locale_keys.g.dart';
 import '../../../../src/core/widgets/kok_surfaces.dart';
 import '../../../../src/resources/icons/kok_icons.dart';
 import '../../../../src/resources/theme/kok_tokens.dart';
+import '../../dashboard/presentation/bloc/health_feed_bloc.dart';
 import '../../logging/presentation/logging_kind.dart';
+import '../../logging/presentation/logging_request.dart';
 import '../../logging/presentation/widgets/quick_log_actions.dart';
 import 'bloc/quick_add_bloc.dart';
 import 'bloc/quick_add_event.dart';
@@ -43,7 +45,9 @@ class MainShell extends StatelessWidget {
         void dismiss() => bloc.add(QuickAddEvent.dismiss);
         void open(LoggingKind kind) {
           dismiss();
-          context.push(kind.path);
+          final journalDate = navigationShell.currentIndex == AppTab.journal.index
+              ? context.read<HealthFeedBloc>().state.date : null;
+          context.push(kind.path, extra: LoggingRequest(date: journalDate));
         }
 
         Widget destination(AppTab tab) => Expanded(

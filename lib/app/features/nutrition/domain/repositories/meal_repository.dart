@@ -10,6 +10,6 @@ abstract interface class MealRepository {
   Future<void> update(int id, MealDraft draft);
   Future<void> delete(int id);
 
-  Stream<List<Meal>> watchHistory();
+  Stream<List<Meal>> watchHistory({int? limit});
   Stream<List<Meal>> watchRange(RecordDateRange range);
 }

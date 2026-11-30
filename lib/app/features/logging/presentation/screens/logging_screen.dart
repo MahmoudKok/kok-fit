@@ -71,7 +71,7 @@ class _LoggingScreenState extends State<LoggingScreen> {
                     child: KokSegmentedControl(
                       labels: {for (final option in LoggingKind.values) option: context.tr(option.labelKey)},
                       value: _kind,
-                      onChanged: (option) {
+                      onChanged: _saving ? null : (option) {
                         if (_saving) return;
                         FocusScope.of(context).unfocus();
                         setState(() {

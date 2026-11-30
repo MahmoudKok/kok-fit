@@ -52,17 +52,18 @@ class DriftActivityRepository implements ActivityRepository {
   });
 
   @override
-  Stream<List<Activity>> watchHistory() => _watch();
+  Stream<List<Activity>> watchHistory({int? limit}) => _watch(limit: limit);
 
   @override
-  Stream<List<Activity>> watchRange(RecordDateRange range) => _watch(range);
+  Stream<List<Activity>> watchRange(RecordDateRange range) => _watch(range: range);
 
-  Stream<List<Activity>> _watch([RecordDateRange? range]) {
+  Stream<List<Activity>> _watch({RecordDateRange? range, int? limit}) {
     final query = _db.select(_db.activityRecords);
     if (range != null) {
       query.where((table) => table.localDate.isBetweenValues(range.start, range.end));
     }
     orderRecords(query, (table) => table.occurredAt, (table) => table.id);
+    if (limit != null) query.limit(limit);
     return recordWatch(query.watch().map((rows) => rows.map(_entity).toList()));
   }
 

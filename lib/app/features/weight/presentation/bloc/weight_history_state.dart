@@ -11,8 +11,9 @@ class WeightHistoryState extends Equatable {
 
   WeightMeasurement? previousAt(DateTime utc, {int? beforeId}) =>
       records.where((entry) =>
-        entry.draft.time.utc.isBefore(utc) ||
-        (entry.draft.time.utc == utc && (beforeId == null || entry.id < beforeId)),
+        entry.id != beforeId &&
+        (entry.draft.time.utc.isBefore(utc) ||
+         (entry.draft.time.utc == utc && (beforeId == null || entry.id < beforeId))),
       ).firstOrNull;
 
   WeightHistoryState copyWith({

@@ -8,6 +8,8 @@ Future<T> recordWrite<T>(Future<T> Function() action) async {
   } on Exception catch (error) {
     if (error is RecordFailure) rethrow;
     throw RecordFailure(RecordIssue.storage, error);
+  } on StateError catch (error) {
+    throw RecordFailure(RecordIssue.storage, error);
   }
 }
 

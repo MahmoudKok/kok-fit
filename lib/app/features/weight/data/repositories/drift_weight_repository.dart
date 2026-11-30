@@ -23,17 +23,26 @@ class DriftWeightRepository implements WeightRepository {
 
   @override
   Future<domain.WeightMeasurement> read(int id) => recordWrite(() async {
-    final row = await (_db.select(_db.weightMeasurements)
-      ..where((table) => table.id.equals(id))).getSingleOrNull();
-    return _entity(requireRecord(row));
+    return _entity(await _read(id));
   });
 
+  Future<WeightMeasurement> _read(int id) async => requireRecord(
+    await (_db.select(_db.weightMeasurements)
+      ..where((table) => table.id.equals(id))).getSingleOrNull(),
+  );
+
   @override
-  Future<void> update(int id, domain.WeightDraft draft) => recordWrite(() async {
+  Future<void> update(int id, domain.WeightDraft draft) => recordWrite(() => _db.transaction(() async {
+    final old = await _read(id);
+    final unchangedTime = old.measuredAt == draft.time.utc &&
+        old.utcOffsetMinutes == draft.time.utcOffsetMinutes;
     final query = _db.update(_db.weightMeasurements)
       ..where((table) => table.id.equals(id));
-    requireChanged(await query.write(_values(draft, _clock().toUtc())));
-  });
+    final values = _values(draft, _clock().toUtc());
+    requireChanged(await query.write(
+      unchangedTime ? values.copyWith(localDate: const Value.absent()) : values,
+    ));
+  }));
 
   @override
   Future<void> delete(int id) => recordWrite(() async {

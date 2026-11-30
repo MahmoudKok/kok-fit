@@ -52,17 +52,18 @@ class DriftMealRepository implements MealRepository {
   });
 
   @override
-  Stream<List<Meal>> watchHistory() => _watch();
+  Stream<List<Meal>> watchHistory({int? limit}) => _watch(limit: limit);
 
   @override
-  Stream<List<Meal>> watchRange(RecordDateRange range) => _watch(range);
+  Stream<List<Meal>> watchRange(RecordDateRange range) => _watch(range: range);
 
-  Stream<List<Meal>> _watch([RecordDateRange? range]) {
+  Stream<List<Meal>> _watch({RecordDateRange? range, int? limit}) {
     final query = _db.select(_db.mealRecords);
     if (range != null) {
       query.where((table) => table.localDate.isBetweenValues(range.start, range.end));
     }
     orderRecords(query, (table) => table.occurredAt, (table) => table.id);
+    if (limit != null) query.limit(limit);
     return recordWatch(query.watch().map((rows) => rows.map(_entity).toList()));
   }
 

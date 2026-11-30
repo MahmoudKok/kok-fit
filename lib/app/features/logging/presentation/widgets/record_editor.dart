@@ -66,10 +66,13 @@ class RecordEditor<D, R> extends StatelessWidget {
 }
 
 class RecordEditorActions<D, R> extends StatelessWidget {
-  const RecordEditorActions({super.key, required this.state, this.onSave});
+  const RecordEditorActions({
+    super.key, required this.state, this.onSave, this.showSave = true,
+  });
 
   final RecordEditorState<R> state;
   final VoidCallback? onSave;
+  final bool showSave;
 
   @override
   Widget build(BuildContext context) {
@@ -86,7 +89,7 @@ class RecordEditorActions<D, R> extends StatelessWidget {
               style: TextStyle(color: KokColors.of(context).error),
             ),
           ),
-        if (onSave != null || state.saving)
+        if (showSave)
           KokButton(
             label: context.tr(LocaleKeys.log_save),
             loading: state.saving,

@@ -36,7 +36,8 @@ String calendarDate(DateTime date) =>
 class RecordDateRange {
   RecordDateRange(DateTime first, DateTime last)
     : start = calendarDate(first), end = calendarDate(last) {
-    if (first.year < 1 || last.year > 9999 || start.compareTo(end) > 0) {
+    if (first.year < 1 || first.year > 9999 ||
+        last.year < 1 || last.year > 9999 || start.compareTo(end) > 0) {
       throw const RecordFailure(RecordIssue.invalid);
     }
   }

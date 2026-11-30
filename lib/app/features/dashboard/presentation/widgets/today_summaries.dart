@@ -11,16 +11,22 @@ import '../../../../../src/resources/theme/color_provider.dart';
 import '../../../../../src/resources/theme/font_manager.dart';
 import '../../../../../src/resources/theme/kok_tokens.dart';
 import '../../../logging/presentation/logging_kind.dart';
+import '../../domain/health_records.dart';
+import 'health_record_tile.dart';
 
 class DailyCalorieHero extends StatelessWidget {
-  const DailyCalorieHero({super.key, required this.onAdd});
+  const DailyCalorieHero({
+    super.key, required this.onAdd, required this.day, required this.failed,
+  });
 
   final VoidCallback onAdd;
+  final HealthRecords? day;
+  final bool failed;
 
   @override
   Widget build(BuildContext context) {
-    const consumed = 1100;
-    const target = 2000;
+    final intake = day?.intake;
+    final consumed = intake?.value;
     final theme = Theme.of(context);
     final number = NumberFormat.decimalPattern(context.locale.toLanguageTag());
     final caption = theme.textTheme.labelMedium?.copyWith(color: KokBrand.softPistachio);
@@ -52,24 +58,21 @@ class DailyCalorieHero extends StatelessWidget {
                 children: [
                   Text(context.tr(LocaleKeys.today_logged_calories), style: caption),
                   Text(
-                    number.format(consumed),
+                    consumed == null ? '—' : number.format(consumed),
                     style: FontManager.style(
                       KokTypeRole.heroNumber,
                       isArabic: context.locale.languageCode == 'ar',
                     ).copyWith(color: KokBrand.warmIvory),
                   ),
                   Text(
-                    context.tr(
-                      LocaleKeys.today_calorie_target,
-                      namedArgs: {'target': number.format(target), 'unit': kcal},
-                    ),
+                    context.tr(LocaleKeys.today_target_unconfigured),
                     style: caption,
                     textAlign: TextAlign.center,
                   ),
                 ],
               );
               const arc = CustomPaint(
-                painter: _CalorieArc(consumed / target),
+                painter: _CalorieArc(),
               );
               if (constraints.maxWidth < 224 ||
                   MediaQuery.textScalerOf(context).scale(48) > 64) {
@@ -105,12 +108,20 @@ class DailyCalorieHero extends StatelessWidget {
             spacing: KokSpace.s8,
             runSpacing: KokSpace.s4,
             children: [
-              Text(
-                context.tr(
-                  LocaleKeys.today_calories_remaining,
-                  namedArgs: {'amount': number.format(target - consumed), 'unit': kcal},
-                ),
-                style: caption,
+              Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Text(
+                    context.tr(_intakeKey(intake, failed)),
+                    style: caption,
+                  ),
+                  if (day case final records?)
+                    Text(
+                      context.tr(LocaleKeys.today_meal_count,
+                        namedArgs: {'count': number.format(records.meals.length)}),
+                      style: caption,
+                    ),
+                ],
               ),
               OutlinedButtonTheme(
                 data: OutlinedButtonThemeData(
@@ -138,9 +149,7 @@ class DailyCalorieHero extends StatelessWidget {
 }
 
 class _CalorieArc extends CustomPainter {
-  const _CalorieArc(this.fraction);
-
-  final double fraction;
+  const _CalorieArc();
 
   @override
   void paint(Canvas canvas, Size size) {
@@ -160,24 +169,63 @@ class _CalorieArc extends CustomPainter {
         KokBrand.deepForest,
       );
     canvas.drawArc(arc, math.pi, math.pi, false, paint);
-    paint.color = KokBrand.softPistachio;
-    canvas.drawArc(arc, math.pi, math.pi * fraction, false, paint);
   }
 
   @override
-  bool shouldRepaint(_CalorieArc oldDelegate) => fraction != oldDelegate.fraction;
+  bool shouldRepaint(_CalorieArc oldDelegate) => false;
 }
 
+String _intakeKey(RecordedCalories? calories, bool failed) => switch (calories?.coverage) {
+  null => failed ? LocaleKeys.today_unavailable : LocaleKeys.kok_loading,
+  CalorieCoverage.noRecords => LocaleKeys.today_no_meals,
+  CalorieCoverage.unknown => LocaleKeys.today_intake_unknown,
+  CalorieCoverage.partial => LocaleKeys.today_intake_partial,
+  CalorieCoverage.complete => LocaleKeys.today_intake_complete,
+};
+
 class TodaySummaryCards extends StatelessWidget {
-  const TodaySummaryCards({super.key, required this.onSelected});
+  const TodaySummaryCards({
+    super.key,
+    required this.onSelected,
+    required this.day,
+    required this.recent,
+    required this.dayFailed,
+    required this.recentFailed,
+  });
 
   final ValueChanged<LoggingKind> onSelected;
+  final HealthRecords? day;
+  final HealthRecords? recent;
+  final bool dayFailed;
+  final bool recentFailed;
 
   @override
   Widget build(BuildContext context) {
+    final weights = recent?.weights.reversed.map((weight) => weight.draft.grams).toList() ?? <int>[];
+    final activities = day?.activities.take(7).toList().reversed
+        .map((entry) => entry.draft.durationMinutes).toList() ?? <int>[];
+    final minutes = day?.activityMinutes;
     final cards = [
-      _SummaryCard(kind: LoggingKind.weight, onAdd: () => onSelected(LoggingKind.weight)),
-      _SummaryCard(kind: LoggingKind.activity, onAdd: () => onSelected(LoggingKind.activity)),
+      _SummaryCard(
+        kind: LoggingKind.weight,
+        label: context.tr(LocaleKeys.today_latest_weight),
+        value: weights.isEmpty
+            ? _empty(context, failed: recentFailed, loading: recent == null)
+            : withUnit(context, weights.last / 1000, LocaleKeys.weight_ruler_kg),
+        caption: context.tr(LocaleKeys.today_weight_goal_unconfigured),
+        chart: weights,
+        onAdd: () => onSelected(LoggingKind.weight),
+      ),
+      _SummaryCard(
+        kind: LoggingKind.activity,
+        label: context.tr(LocaleKeys.today_activity),
+        value: minutes == null
+            ? _empty(context, failed: dayFailed, loading: day == null)
+            : withUnit(context, minutes, LocaleKeys.radial_minutes),
+        caption: _activityEnergy(context, day?.expenditure),
+        chart: activities,
+        onAdd: () => onSelected(LoggingKind.activity),
+      ),
     ];
     return LayoutBuilder(
       builder: (context, constraints) {
@@ -195,25 +243,46 @@ class TodaySummaryCards extends StatelessWidget {
       },
     );
   }
+
+  String _empty(BuildContext context, {required bool failed, required bool loading}) =>
+      context.tr(failed ? LocaleKeys.today_unavailable
+          : loading ? LocaleKeys.kok_loading : LocaleKeys.today_no_measurement);
+
+  String? _activityEnergy(BuildContext context, RecordedCalories? energy) {
+    if (energy == null || energy.coverage == CalorieCoverage.noRecords) return null;
+    final value = energy.value;
+    if (value == null) return context.tr(LocaleKeys.today_burned_unknown);
+    return context.tr(
+      energy.coverage == CalorieCoverage.partial ? LocaleKeys.today_burned_partial
+          : LocaleKeys.today_burned_known,
+      namedArgs: {'amount': withUnit(context, value, LocaleKeys.radial_kcal)},
+    );
+  }
 }
 
 class _SummaryCard extends StatelessWidget {
-  const _SummaryCard({required this.kind, required this.onAdd});
+  const _SummaryCard({
+    required this.kind,
+    required this.label,
+    required this.value,
+    required this.chart,
+    required this.onAdd,
+    this.caption,
+  });
 
   final LoggingKind kind;
+  final String label;
+  final String value;
+  final String? caption;
+  final List<int> chart;
   final VoidCallback onAdd;
 
   @override
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
     final weight = kind == LoggingKind.weight;
-    final number = NumberFormat.decimalPatternDigits(
-      locale: context.locale.toLanguageTag(),
-      decimalDigits: weight ? 1 : 0,
-    );
-    final unit = context.tr(weight ? LocaleKeys.weight_ruler_kg : LocaleKeys.radial_minutes);
-    final color = weight ? KokColors.of(context).weightTrend : KokColors.of(context).activity;
-
+    final color = weight ? KokColors.of(context).weightActual : KokColors.of(context).activity;
+    final chartKey = weight ? LocaleKeys.today_weight_preview : LocaleKeys.today_duration_preview;
     return KokSurfaceCard(
       variant: KokSurfaceVariant.elevated,
       padding: const EdgeInsets.all(KokSpace.s12),
@@ -226,28 +295,28 @@ class _SummaryCard extends StatelessWidget {
             spacing: KokSpace.s4,
             children: [
               KokIcon(kind.icon, size: KokIconSize.compact, color: color),
-              Expanded(
-                child: Text(
-                  context.tr(weight ? LocaleKeys.today_latest_weight : LocaleKeys.today_activity),
-                  style: theme.textTheme.labelMedium,
-                ),
-              ),
+              Expanded(child: Text(label, style: theme.textTheme.labelMedium)),
             ],
           ),
-          Text.rich(
-            TextSpan(
-              text: number.format(weight ? 112 : 30),
-              style: FontManager.style(
-                KokTypeRole.metric,
-                isArabic: context.locale.languageCode == 'ar',
-              ).copyWith(color: theme.colorScheme.onSurface),
-              children: [TextSpan(text: ' $unit', style: theme.textTheme.labelMedium)],
+          Text(
+            value,
+            style: chart.isEmpty ? theme.textTheme.bodyMedium : FontManager.style(
+              KokTypeRole.metric,
+              isArabic: context.locale.languageCode == 'ar',
+            ).copyWith(color: theme.colorScheme.onSurface),
+          ),
+          if (caption != null) Text(caption!, style: theme.textTheme.labelMedium),
+          if (chart.isNotEmpty)
+            Semantics(
+              label: context.tr(chartKey),
+              value: chart.map((sample) => weight
+                  ? withUnit(context, sample / 1000, LocaleKeys.weight_ruler_kg)
+                  : withUnit(context, sample, LocaleKeys.radial_minutes)).join(' · '),
+              child: SizedBox(
+                height: KokSpace.s32,
+                child: CustomPaint(painter: _RecordSparkline(color, chart, bars: !weight)),
+              ),
             ),
-          ),
-          SizedBox(
-            height: KokSpace.s32,
-            child: CustomPaint(painter: _PreviewSparkline(color, bars: !weight)),
-          ),
           KokButton(
             label: context.tr(kind.actionKey),
             variant: KokButtonVariant.outlined,
@@ -259,42 +328,53 @@ class _SummaryCard extends StatelessWidget {
   }
 }
 
-class _PreviewSparkline extends CustomPainter {
-  const _PreviewSparkline(this.color, {required this.bars});
+class _RecordSparkline extends CustomPainter {
+  const _RecordSparkline(this.color, this.values, {required this.bars});
 
   final Color color;
+  final List<int> values;
   final bool bars;
 
   @override
   void paint(Canvas canvas, Size size) {
+    if (values.isEmpty || size.width <= 8) return;
     final paint = Paint()..color = color;
+    final max = values.reduce(math.max);
     if (bars) {
-      const heights = [8, 16, 12, 24, 20, 28, 33];
-      final step = size.width / heights.length;
-      for (var index = 0; index < heights.length; index++) {
-        final height = size.height * heights[index] / 35;
-        paint.color = color.withValues(alpha: index == heights.length - 1 ? 1 : 0.36);
+      final step = size.width / values.length;
+      for (var index = 0; index < values.length; index++) {
+        final height = size.height * values[index] / max;
+        paint.color = color.withValues(alpha: index == values.length - 1 ? 1 : 0.45);
         final bar = Rect.fromLTWH(index * step, size.height - height, step * 0.62, height);
         canvas.drawRRect(RRect.fromRectAndRadius(bar, const Radius.circular(4)), paint);
       }
       return;
     }
 
-    const points = [4, 15, 9, 24, 19, 29, 25];
-    final path = Path()..moveTo(2, size.height * points.first / 35);
-    for (var index = 1; index < points.length; index++) {
-      final x = 2 + (size.width - 4) * index / (points.length - 1);
-      path.lineTo(x, size.height * points[index] / 35);
-    }
+    const inset = 4.0;
+    final min = values.reduce(math.min);
+    final points = [
+      for (var index = 0; index < values.length; index++)
+        Offset(
+          values.length == 1 ? size.width / 2
+              : inset + (size.width - inset * 2) * index / (values.length - 1),
+          max == min ? size.height / 2
+              : size.height - inset - (size.height - inset * 2) * (values[index] - min) / (max - min),
+        ),
+    ];
+    final path = Path()..addPolygon(points, false);
     paint
       ..style = PaintingStyle.stroke
       ..strokeWidth = KokInteraction.focusBorderWidth
-      ..strokeCap = StrokeCap.round
       ..strokeJoin = StrokeJoin.round;
     canvas.drawPath(path, paint);
+    paint.style = PaintingStyle.fill;
+    for (final point in points) {
+      canvas.drawCircle(point, 2.5, paint);
+    }
   }
 
   @override
-  bool shouldRepaint(_PreviewSparkline oldDelegate) =>
-      color != oldDelegate.color || bars != oldDelegate.bars;
+  bool shouldRepaint(_RecordSparkline oldDelegate) =>
+      color != oldDelegate.color || bars != oldDelegate.bars || values != oldDelegate.values;
 }

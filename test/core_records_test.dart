@@ -5,6 +5,7 @@ import 'package:drift/native.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:kok_fit/app/features/activity/data/repositories/drift_activity_repository.dart';
 import 'package:kok_fit/app/features/activity/domain/entities/activity.dart';
+import 'package:kok_fit/app/features/dashboard/domain/health_records.dart';
 import 'package:kok_fit/app/features/logging/domain/record_amount.dart';
 import 'package:kok_fit/app/features/logging/domain/record_category.dart';
 import 'package:kok_fit/app/features/logging/domain/record_time.dart';
@@ -115,5 +116,16 @@ void main() {
     expect(parseRecordAmount('٠'), 0);
     expect(parseRecordAmount('١٢٫٣٤٥', decimalPlaces: 3), 12345);
     expect(() => parseRecordAmount('1.0001', decimalPlaces: 3), throwsA(isA<RecordFailure>()));
+  });
+
+  test('calorie coverage distinguishes a partial known zero from no records', () {
+    expect(RecordedCalories.from([]).coverage, CalorieCoverage.noRecords);
+    expect(RecordedCalories.from([null]).coverage, CalorieCoverage.unknown);
+    final partial = RecordedCalories.from([0, null]);
+    expect(partial.coverage, CalorieCoverage.partial);
+    expect(partial.value, 0);
+    final complete = RecordedCalories.from([0, 42]);
+    expect(complete.coverage, CalorieCoverage.complete);
+    expect(complete.value, 42);
   });
 }

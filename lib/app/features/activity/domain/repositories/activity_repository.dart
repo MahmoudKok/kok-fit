@@ -10,6 +10,6 @@ abstract interface class ActivityRepository {
   Future<void> update(int id, ActivityDraft draft);
   Future<void> delete(int id);
 
-  Stream<List<Activity>> watchHistory();
+  Stream<List<Activity>> watchHistory({int? limit});
   Stream<List<Activity>> watchRange(RecordDateRange range);
 }

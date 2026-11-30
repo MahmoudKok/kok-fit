@@ -37,6 +37,7 @@ class KokWeightRuler extends StatefulWidget {
     this.requireSelection = false,
     this.title,
     this.footer,
+    this.saving = false,
   }) : assert(minimumKilograms > 0),
        assert(maximumKilograms - minimumKilograms >= 0.1 - 1e-9),
        assert(kilograms >= minimumKilograms && kilograms <= maximumKilograms);
@@ -55,6 +56,7 @@ class KokWeightRuler extends StatefulWidget {
   final bool requireSelection;
   final String? title;
   final Widget? footer;
+  final bool saving;
 
   @override
   State<KokWeightRuler> createState() => _KokWeightRulerState();
@@ -186,7 +188,6 @@ class _KokWeightRulerState extends State<KokWeightRuler> {
     final index = _scale.indexForEntry(_entry.text);
     if (index == null) {
       setState(() => _invalid = true);
-      _writeEntry();
       return false;
     }
     _select(index, commitExact: true);
@@ -339,6 +340,7 @@ class _KokWeightRulerState extends State<KokWeightRuler> {
                   const SizedBox(height: KokSpace.s20),
                   KokButton(
                     label: context.tr(LocaleKeys.weight_ruler_save),
+                    loading: widget.saving,
                     onPressed: !widget.enabled || (widget.requireSelection && !_selected && !_editing)
                         ? null
                         : () {

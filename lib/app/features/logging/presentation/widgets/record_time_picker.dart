@@ -29,7 +29,10 @@ class RecordTimePicker extends StatelessWidget {
       firstDate: DateTime(1),
       lastDate: DateTime(9999, 12, 31),
     );
-    if (date == null || !context.mounted) return;
+    if (date == null || !context.mounted ||
+        (date.year == wall.year && date.month == wall.month && date.day == wall.day)) {
+      return;
+    }
     onChanged(RecordTime.local(DateTime(
       date.year, date.month, date.day, wall.hour, wall.minute,
     )));
@@ -41,7 +44,8 @@ class RecordTimePicker extends StatelessWidget {
       context: context,
       initialTime: TimeOfDay.fromDateTime(wall),
     );
-    if (time == null || !context.mounted) return;
+    if (time == null || !context.mounted ||
+        (time.hour == wall.hour && time.minute == wall.minute)) return;
     if (keepOffset) {
       final entered = DateTime.utc(wall.year, wall.month, wall.day, time.hour, time.minute);
       final offset = value.utcOffsetMinutes;
