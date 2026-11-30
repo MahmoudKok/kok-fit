@@ -312,4 +312,17 @@ abstract final class LocaleKeys {
   static const String log_edit = 'log_edit';
   static const String log_empty = 'log_empty';
   static const String log_weight_history = 'log_weight_history';
+  static const String log_new_category = 'log_new_category';
+  static const String log_rename_category = 'log_rename_category';
+  static const String log_category_name = 'log_category_name';
+  static const String log_retry_categories = 'log_retry_categories';
+  static const String log_meal_name = 'log_meal_name';
+  static const String log_optional = 'log_optional';
+  static const String log_protein = 'log_protein';
+  static const String log_carbohydrate = 'log_carbohydrate';
+  static const String log_fat = 'log_fat';
+  static const String log_quantity = 'log_quantity';
+  static const String log_quantity_unit = 'log_quantity_unit';
+  static const String log_price = 'log_price';
+  static const String log_currency = 'log_currency';
 }

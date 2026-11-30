@@ -6,7 +6,7 @@ Base: S3.1, `46797cf`. Branch: `codex/kok-fit-core`.
 | --- | --- | --- |
 | S3.2 Weight repository | Implemented | Pending |
 | S3.3 Weight logging | Implemented | Pending |
-| S3.4 Meal tracking | Pending | Pending |
+| S3.4 Meal tracking | Implemented | Pending |
 | S3.5 Activity tracking | Pending | Pending |
 | S3.6 Today and Journal | Pending | Pending |
 
@@ -22,3 +22,8 @@ Reviewed CRUD, inclusive date ranges, tied timestamps, nullable notes, error map
 ## S3.3
 
 The existing ruler stores selected units as grams after confirmation. The ruler starts at a neutral position for a new entry and requires interaction before saving. Existing values retain their gram precision on note-only edits. Logging switches keep the mounted draft and complete by popping to the origin. Weight history supports editing and confirmed deletion. Reviewed route wiring, shared editor guards and localization parity.
+
+
+## S3.4
+
+Schema v2 adds meals and custom categories with an additive, transactional upgrade. Code generation and v2 schema export succeeded. Compared the v1 entities with their v2 counterparts. Meals retain nullable calories, use whole milligrams for macros and fixed thousandths for quantities and prices, and preserve category labels after a rename. Category selection, optional details, and edit/delete use the Kok controls and shared editor flow. Favorites and templates remain in the product scope.

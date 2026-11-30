@@ -309,5 +309,18 @@
   "log_note": "Note (optional)",
   "log_edit": "Edit record",
   "log_empty": "No records yet",
-  "log_weight_history": "Weight history"
+  "log_weight_history": "Weight history",
+  "log_new_category": "New category",
+  "log_rename_category": "Rename custom category",
+  "log_category_name": "Category name",
+  "log_retry_categories": "Reload custom categories",
+  "log_meal_name": "Meal name",
+  "log_optional": "Optional details",
+  "log_protein": "Protein (g)",
+  "log_carbohydrate": "Carbohydrates (g)",
+  "log_fat": "Fat (g)",
+  "log_quantity": "Quantity",
+  "log_quantity_unit": "Quantity unit",
+  "log_price": "Price",
+  "log_currency": "Currency code (e.g. USD)"
 }

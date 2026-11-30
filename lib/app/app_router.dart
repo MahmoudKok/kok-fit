@@ -10,6 +10,8 @@ import 'features/logging/presentation/logging_request.dart';
 import 'features/logging/presentation/screens/logging_screen.dart';
 import 'features/navigation/presentation/main_shell.dart';
 import 'features/navigation/presentation/tab_placeholder_screen.dart';
+import 'features/nutrition/domain/repositories/meal_repository.dart';
+import 'features/nutrition/presentation/screens/meal_editor.dart';
 import 'features/weight/domain/repositories/weight_repository.dart';
 import 'features/weight/presentation/screens/weight_editor.dart';
 import 'features/weight/presentation/screens/weight_history_screen.dart';
@@ -59,6 +61,12 @@ GoRouter createAppRouter() {
             request: state.extra is LoggingRequest
                 ? state.extra! as LoggingRequest : const LoggingRequest(),
             buildEditor: (kind, request, onComplete, onSaving) => switch (kind) {
+              LoggingKind.meal => MealEditor(
+                repository: sl<MealRepository>(),
+                request: request,
+                onComplete: onComplete,
+                onSaving: onSaving,
+              ),
               LoggingKind.weight => WeightEditor(
                 repository: sl<WeightRepository>(),
                 request: request,

@@ -1,11 +1,24 @@
 part of 'kok_radial_control.dart';
 
+/// Commits a focused numerical entry before the surrounding form is saved.
+class KokDialEntryController {
+  _DialCardState? _state;
+
+  bool commit() {
+    final state = _state;
+    if (state == null) return false;
+    state._commit();
+    return !state._error;
+  }
+}
+
 class KokCalorieDial extends StatelessWidget {
   const KokCalorieDial({
     super.key, required this.value, required this.onChanged,
     this.minimum = 0, this.maximum = 1500, this.increment = 10,
     this.enabled = true, this.haptics = true,
     this.onChangeStart, this.onChangeEnd,
+    this.entryController,
   });
 
   final int? value;
@@ -17,12 +30,14 @@ class KokCalorieDial extends StatelessWidget {
   final ValueChanged<int?> onChanged;
   final ValueChanged<int?>? onChangeStart;
   final ValueChanged<int?>? onChangeEnd;
+  final KokDialEntryController? entryController;
 
   @override
   Widget build(BuildContext context) => _DialCard(
     value: value, minimum: minimum, maximum: maximum, increment: increment,
     enabled: enabled, haptics: haptics, energy: true,
     onChanged: onChanged, onChangeStart: onChangeStart, onChangeEnd: onChangeEnd,
+    entryController: entryController,
   );
 }
 
@@ -32,6 +47,7 @@ class KokDurationDial extends StatelessWidget {
     this.minimum = 1, this.maximum = 180, this.increment = 1,
     this.enabled = true, this.haptics = true,
     this.onChangeStart, this.onChangeEnd,
+    this.entryController,
   });
 
   final int value;
@@ -43,6 +59,7 @@ class KokDurationDial extends StatelessWidget {
   final ValueChanged<int> onChanged;
   final ValueChanged<int>? onChangeStart;
   final ValueChanged<int>? onChangeEnd;
+  final KokDialEntryController? entryController;
 
   @override
   Widget build(BuildContext context) => _DialCard(
@@ -51,6 +68,7 @@ class KokDurationDial extends StatelessWidget {
     onChanged: (value) => onChanged(value!),
     onChangeStart: (value) => onChangeStart?.call(value!),
     onChangeEnd: (value) => onChangeEnd?.call(value!),
+    entryController: entryController,
   );
 }
 
@@ -60,6 +78,7 @@ class _DialCard extends StatefulWidget {
     required this.increment, required this.enabled, required this.haptics,
     required this.energy, required this.onChanged,
     required this.onChangeStart, required this.onChangeEnd,
+    this.entryController,
   });
 
   final int? value;
@@ -72,6 +91,7 @@ class _DialCard extends StatefulWidget {
   final ValueChanged<int?> onChanged;
   final ValueChanged<int?>? onChangeStart;
   final ValueChanged<int?>? onChangeEnd;
+  final KokDialEntryController? entryController;
 
   @override
   State<_DialCard> createState() => _DialCardState();
@@ -95,6 +115,7 @@ class _DialCardState extends State<_DialCard> {
     _value = widget.value;
     _known = widget.value;
     _focus.addListener(_blur);
+    widget.entryController?._state = this;
   }
 
   @override
@@ -110,6 +131,10 @@ class _DialCardState extends State<_DialCard> {
   @override
   void didUpdateWidget(_DialCard oldWidget) {
     super.didUpdateWidget(oldWidget);
+    if (widget.entryController != oldWidget.entryController) {
+      oldWidget.entryController?._state = null;
+      widget.entryController?._state = this;
+    }
     if (widget.value != _value || widget.minimum != oldWidget.minimum ||
         widget.maximum != oldWidget.maximum || widget.increment != oldWidget.increment ||
         widget.enabled != oldWidget.enabled) {
@@ -129,6 +154,7 @@ class _DialCardState extends State<_DialCard> {
 
   @override
   void dispose() {
+    widget.entryController?._state = null;
     _focus.removeListener(_blur);
     _focus.dispose();
     _entry.dispose();

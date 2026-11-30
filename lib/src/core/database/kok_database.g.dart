@@ -518,11 +518,1309 @@ class WeightMeasurementsCompanion extends UpdateCompanion<WeightMeasurement> {
   }
 }
 
+class $HealthCategoriesTable extends HealthCategories
+    with TableInfo<$HealthCategoriesTable, HealthCategory> {
+  @override
+  final GeneratedDatabase attachedDatabase;
+  final String? _alias;
+  $HealthCategoriesTable(this.attachedDatabase, [this._alias]);
+  static const VerificationMeta _idMeta = const VerificationMeta('id');
+  @override
+  late final GeneratedColumn<int> id = GeneratedColumn<int>(
+    'id',
+    aliasedName,
+    false,
+    hasAutoIncrement: true,
+    type: DriftSqlType.int,
+    requiredDuringInsert: false,
+    defaultConstraints: GeneratedColumn.constraintIsAlways(
+      'PRIMARY KEY AUTOINCREMENT',
+    ),
+  );
+  static const VerificationMeta _kindMeta = const VerificationMeta('kind');
+  @override
+  late final GeneratedColumn<String> kind = GeneratedColumn<String>(
+    'kind',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _labelMeta = const VerificationMeta('label');
+  @override
+  late final GeneratedColumn<String> label = GeneratedColumn<String>(
+    'label',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  @override
+  List<GeneratedColumn> get $columns => [id, kind, label];
+  @override
+  String get aliasedName => _alias ?? actualTableName;
+  @override
+  String get actualTableName => $name;
+  static const String $name = 'health_categories';
+  @override
+  VerificationContext validateIntegrity(
+    Insertable<HealthCategory> instance, {
+    bool isInserting = false,
+  }) {
+    final context = VerificationContext();
+    final data = instance.toColumns(true);
+    if (data.containsKey('id')) {
+      context.handle(_idMeta, id.isAcceptableOrUnknown(data['id']!, _idMeta));
+    }
+    if (data.containsKey('kind')) {
+      context.handle(
+        _kindMeta,
+        kind.isAcceptableOrUnknown(data['kind']!, _kindMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_kindMeta);
+    }
+    if (data.containsKey('label')) {
+      context.handle(
+        _labelMeta,
+        label.isAcceptableOrUnknown(data['label']!, _labelMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_labelMeta);
+    }
+    return context;
+  }
+
+  @override
+  Set<GeneratedColumn> get $primaryKey => {id};
+  @override
+  List<Set<GeneratedColumn>> get uniqueKeys => [
+    {kind, label},
+  ];
+  @override
+  HealthCategory map(Map<String, dynamic> data, {String? tablePrefix}) {
+    final effectivePrefix = tablePrefix != null ? '$tablePrefix.' : '';
+    return HealthCategory(
+      id: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}id'],
+      )!,
+      kind: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}kind'],
+      )!,
+      label: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}label'],
+      )!,
+    );
+  }
+
+  @override
+  $HealthCategoriesTable createAlias(String alias) {
+    return $HealthCategoriesTable(attachedDatabase, alias);
+  }
+}
+
+class HealthCategory extends DataClass implements Insertable<HealthCategory> {
+  final int id;
+  final String kind;
+  final String label;
+  const HealthCategory({
+    required this.id,
+    required this.kind,
+    required this.label,
+  });
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    map['id'] = Variable<int>(id);
+    map['kind'] = Variable<String>(kind);
+    map['label'] = Variable<String>(label);
+    return map;
+  }
+
+  HealthCategoriesCompanion toCompanion(bool nullToAbsent) {
+    return HealthCategoriesCompanion(
+      id: Value(id),
+      kind: Value(kind),
+      label: Value(label),
+    );
+  }
+
+  factory HealthCategory.fromJson(
+    Map<String, dynamic> json, {
+    ValueSerializer? serializer,
+  }) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return HealthCategory(
+      id: serializer.fromJson<int>(json['id']),
+      kind: serializer.fromJson<String>(json['kind']),
+      label: serializer.fromJson<String>(json['label']),
+    );
+  }
+  @override
+  Map<String, dynamic> toJson({ValueSerializer? serializer}) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return <String, dynamic>{
+      'id': serializer.toJson<int>(id),
+      'kind': serializer.toJson<String>(kind),
+      'label': serializer.toJson<String>(label),
+    };
+  }
+
+  HealthCategory copyWith({int? id, String? kind, String? label}) =>
+      HealthCategory(
+        id: id ?? this.id,
+        kind: kind ?? this.kind,
+        label: label ?? this.label,
+      );
+  HealthCategory copyWithCompanion(HealthCategoriesCompanion data) {
+    return HealthCategory(
+      id: data.id.present ? data.id.value : this.id,
+      kind: data.kind.present ? data.kind.value : this.kind,
+      label: data.label.present ? data.label.value : this.label,
+    );
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('HealthCategory(')
+          ..write('id: $id, ')
+          ..write('kind: $kind, ')
+          ..write('label: $label')
+          ..write(')'))
+        .toString();
+  }
+
+  @override
+  int get hashCode => Object.hash(id, kind, label);
+  @override
+  bool operator ==(Object other) =>
+      identical(this, other) ||
+      (other is HealthCategory &&
+          other.id == this.id &&
+          other.kind == this.kind &&
+          other.label == this.label);
+}
+
+class HealthCategoriesCompanion extends UpdateCompanion<HealthCategory> {
+  final Value<int> id;
+  final Value<String> kind;
+  final Value<String> label;
+  const HealthCategoriesCompanion({
+    this.id = const Value.absent(),
+    this.kind = const Value.absent(),
+    this.label = const Value.absent(),
+  });
+  HealthCategoriesCompanion.insert({
+    this.id = const Value.absent(),
+    required String kind,
+    required String label,
+  }) : kind = Value(kind),
+       label = Value(label);
+  static Insertable<HealthCategory> custom({
+    Expression<int>? id,
+    Expression<String>? kind,
+    Expression<String>? label,
+  }) {
+    return RawValuesInsertable({
+      if (id != null) 'id': id,
+      if (kind != null) 'kind': kind,
+      if (label != null) 'label': label,
+    });
+  }
+
+  HealthCategoriesCompanion copyWith({
+    Value<int>? id,
+    Value<String>? kind,
+    Value<String>? label,
+  }) {
+    return HealthCategoriesCompanion(
+      id: id ?? this.id,
+      kind: kind ?? this.kind,
+      label: label ?? this.label,
+    );
+  }
+
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    if (id.present) {
+      map['id'] = Variable<int>(id.value);
+    }
+    if (kind.present) {
+      map['kind'] = Variable<String>(kind.value);
+    }
+    if (label.present) {
+      map['label'] = Variable<String>(label.value);
+    }
+    return map;
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('HealthCategoriesCompanion(')
+          ..write('id: $id, ')
+          ..write('kind: $kind, ')
+          ..write('label: $label')
+          ..write(')'))
+        .toString();
+  }
+}
+
+class $MealRecordsTable extends MealRecords
+    with TableInfo<$MealRecordsTable, MealRecord> {
+  @override
+  final GeneratedDatabase attachedDatabase;
+  final String? _alias;
+  $MealRecordsTable(this.attachedDatabase, [this._alias]);
+  static const VerificationMeta _idMeta = const VerificationMeta('id');
+  @override
+  late final GeneratedColumn<int> id = GeneratedColumn<int>(
+    'id',
+    aliasedName,
+    false,
+    hasAutoIncrement: true,
+    type: DriftSqlType.int,
+    requiredDuringInsert: false,
+    defaultConstraints: GeneratedColumn.constraintIsAlways(
+      'PRIMARY KEY AUTOINCREMENT',
+    ),
+  );
+  static const VerificationMeta _nameMeta = const VerificationMeta('name');
+  @override
+  late final GeneratedColumn<String> name = GeneratedColumn<String>(
+    'name',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _categoryIdMeta = const VerificationMeta(
+    'categoryId',
+  );
+  @override
+  late final GeneratedColumn<String> categoryId = GeneratedColumn<String>(
+    'category_id',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _categoryLabelMeta = const VerificationMeta(
+    'categoryLabel',
+  );
+  @override
+  late final GeneratedColumn<String> categoryLabel = GeneratedColumn<String>(
+    'category_label',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _caloriesMeta = const VerificationMeta(
+    'calories',
+  );
+  @override
+  late final GeneratedColumn<int> calories = GeneratedColumn<int>(
+    'calories',
+    aliasedName,
+    true,
+    type: DriftSqlType.int,
+    requiredDuringInsert: false,
+  );
+  static const VerificationMeta _proteinMilligramsMeta = const VerificationMeta(
+    'proteinMilligrams',
+  );
+  @override
+  late final GeneratedColumn<int> proteinMilligrams = GeneratedColumn<int>(
+    'protein_milligrams',
+    aliasedName,
+    true,
+    type: DriftSqlType.int,
+    requiredDuringInsert: false,
+  );
+  static const VerificationMeta _carbohydrateMilligramsMeta =
+      const VerificationMeta('carbohydrateMilligrams');
+  @override
+  late final GeneratedColumn<int> carbohydrateMilligrams = GeneratedColumn<int>(
+    'carbohydrate_milligrams',
+    aliasedName,
+    true,
+    type: DriftSqlType.int,
+    requiredDuringInsert: false,
+  );
+  static const VerificationMeta _fatMilligramsMeta = const VerificationMeta(
+    'fatMilligrams',
+  );
+  @override
+  late final GeneratedColumn<int> fatMilligrams = GeneratedColumn<int>(
+    'fat_milligrams',
+    aliasedName,
+    true,
+    type: DriftSqlType.int,
+    requiredDuringInsert: false,
+  );
+  static const VerificationMeta _quantityMillisMeta = const VerificationMeta(
+    'quantityMillis',
+  );
+  @override
+  late final GeneratedColumn<int> quantityMillis = GeneratedColumn<int>(
+    'quantity_millis',
+    aliasedName,
+    true,
+    type: DriftSqlType.int,
+    requiredDuringInsert: false,
+  );
+  static const VerificationMeta _quantityUnitMeta = const VerificationMeta(
+    'quantityUnit',
+  );
+  @override
+  late final GeneratedColumn<String> quantityUnit = GeneratedColumn<String>(
+    'quantity_unit',
+    aliasedName,
+    true,
+    type: DriftSqlType.string,
+    requiredDuringInsert: false,
+  );
+  static const VerificationMeta _priceMillisMeta = const VerificationMeta(
+    'priceMillis',
+  );
+  @override
+  late final GeneratedColumn<int> priceMillis = GeneratedColumn<int>(
+    'price_millis',
+    aliasedName,
+    true,
+    type: DriftSqlType.int,
+    requiredDuringInsert: false,
+  );
+  static const VerificationMeta _currencyMeta = const VerificationMeta(
+    'currency',
+  );
+  @override
+  late final GeneratedColumn<String> currency = GeneratedColumn<String>(
+    'currency',
+    aliasedName,
+    true,
+    type: DriftSqlType.string,
+    requiredDuringInsert: false,
+  );
+  static const VerificationMeta _noteMeta = const VerificationMeta('note');
+  @override
+  late final GeneratedColumn<String> note = GeneratedColumn<String>(
+    'note',
+    aliasedName,
+    true,
+    type: DriftSqlType.string,
+    requiredDuringInsert: false,
+  );
+  @override
+  late final GeneratedColumnWithTypeConverter<DateTime, int> occurredAt =
+      GeneratedColumn<int>(
+        'occurred_at',
+        aliasedName,
+        false,
+        type: DriftSqlType.int,
+        requiredDuringInsert: true,
+      ).withConverter<DateTime>($MealRecordsTable.$converteroccurredAt);
+  static const VerificationMeta _localDateMeta = const VerificationMeta(
+    'localDate',
+  );
+  @override
+  late final GeneratedColumn<String> localDate = GeneratedColumn<String>(
+    'local_date',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _utcOffsetMinutesMeta = const VerificationMeta(
+    'utcOffsetMinutes',
+  );
+  @override
+  late final GeneratedColumn<int> utcOffsetMinutes = GeneratedColumn<int>(
+    'utc_offset_minutes',
+    aliasedName,
+    false,
+    type: DriftSqlType.int,
+    requiredDuringInsert: true,
+  );
+  @override
+  late final GeneratedColumnWithTypeConverter<DateTime, int> createdAt =
+      GeneratedColumn<int>(
+        'created_at',
+        aliasedName,
+        false,
+        type: DriftSqlType.int,
+        requiredDuringInsert: true,
+      ).withConverter<DateTime>($MealRecordsTable.$convertercreatedAt);
+  @override
+  late final GeneratedColumnWithTypeConverter<DateTime, int> updatedAt =
+      GeneratedColumn<int>(
+        'updated_at',
+        aliasedName,
+        false,
+        type: DriftSqlType.int,
+        requiredDuringInsert: true,
+      ).withConverter<DateTime>($MealRecordsTable.$converterupdatedAt);
+  @override
+  List<GeneratedColumn> get $columns => [
+    id,
+    name,
+    categoryId,
+    categoryLabel,
+    calories,
+    proteinMilligrams,
+    carbohydrateMilligrams,
+    fatMilligrams,
+    quantityMillis,
+    quantityUnit,
+    priceMillis,
+    currency,
+    note,
+    occurredAt,
+    localDate,
+    utcOffsetMinutes,
+    createdAt,
+    updatedAt,
+  ];
+  @override
+  String get aliasedName => _alias ?? actualTableName;
+  @override
+  String get actualTableName => $name;
+  static const String $name = 'meal_records';
+  @override
+  VerificationContext validateIntegrity(
+    Insertable<MealRecord> instance, {
+    bool isInserting = false,
+  }) {
+    final context = VerificationContext();
+    final data = instance.toColumns(true);
+    if (data.containsKey('id')) {
+      context.handle(_idMeta, id.isAcceptableOrUnknown(data['id']!, _idMeta));
+    }
+    if (data.containsKey('name')) {
+      context.handle(
+        _nameMeta,
+        name.isAcceptableOrUnknown(data['name']!, _nameMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_nameMeta);
+    }
+    if (data.containsKey('category_id')) {
+      context.handle(
+        _categoryIdMeta,
+        categoryId.isAcceptableOrUnknown(data['category_id']!, _categoryIdMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_categoryIdMeta);
+    }
+    if (data.containsKey('category_label')) {
+      context.handle(
+        _categoryLabelMeta,
+        categoryLabel.isAcceptableOrUnknown(
+          data['category_label']!,
+          _categoryLabelMeta,
+        ),
+      );
+    } else if (isInserting) {
+      context.missing(_categoryLabelMeta);
+    }
+    if (data.containsKey('calories')) {
+      context.handle(
+        _caloriesMeta,
+        calories.isAcceptableOrUnknown(data['calories']!, _caloriesMeta),
+      );
+    }
+    if (data.containsKey('protein_milligrams')) {
+      context.handle(
+        _proteinMilligramsMeta,
+        proteinMilligrams.isAcceptableOrUnknown(
+          data['protein_milligrams']!,
+          _proteinMilligramsMeta,
+        ),
+      );
+    }
+    if (data.containsKey('carbohydrate_milligrams')) {
+      context.handle(
+        _carbohydrateMilligramsMeta,
+        carbohydrateMilligrams.isAcceptableOrUnknown(
+          data['carbohydrate_milligrams']!,
+          _carbohydrateMilligramsMeta,
+        ),
+      );
+    }
+    if (data.containsKey('fat_milligrams')) {
+      context.handle(
+        _fatMilligramsMeta,
+        fatMilligrams.isAcceptableOrUnknown(
+          data['fat_milligrams']!,
+          _fatMilligramsMeta,
+        ),
+      );
+    }
+    if (data.containsKey('quantity_millis')) {
+      context.handle(
+        _quantityMillisMeta,
+        quantityMillis.isAcceptableOrUnknown(
+          data['quantity_millis']!,
+          _quantityMillisMeta,
+        ),
+      );
+    }
+    if (data.containsKey('quantity_unit')) {
+      context.handle(
+        _quantityUnitMeta,
+        quantityUnit.isAcceptableOrUnknown(
+          data['quantity_unit']!,
+          _quantityUnitMeta,
+        ),
+      );
+    }
+    if (data.containsKey('price_millis')) {
+      context.handle(
+        _priceMillisMeta,
+        priceMillis.isAcceptableOrUnknown(
+          data['price_millis']!,
+          _priceMillisMeta,
+        ),
+      );
+    }
+    if (data.containsKey('currency')) {
+      context.handle(
+        _currencyMeta,
+        currency.isAcceptableOrUnknown(data['currency']!, _currencyMeta),
+      );
+    }
+    if (data.containsKey('note')) {
+      context.handle(
+        _noteMeta,
+        note.isAcceptableOrUnknown(data['note']!, _noteMeta),
+      );
+    }
+    if (data.containsKey('local_date')) {
+      context.handle(
+        _localDateMeta,
+        localDate.isAcceptableOrUnknown(data['local_date']!, _localDateMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_localDateMeta);
+    }
+    if (data.containsKey('utc_offset_minutes')) {
+      context.handle(
+        _utcOffsetMinutesMeta,
+        utcOffsetMinutes.isAcceptableOrUnknown(
+          data['utc_offset_minutes']!,
+          _utcOffsetMinutesMeta,
+        ),
+      );
+    } else if (isInserting) {
+      context.missing(_utcOffsetMinutesMeta);
+    }
+    return context;
+  }
+
+  @override
+  Set<GeneratedColumn> get $primaryKey => {id};
+  @override
+  MealRecord map(Map<String, dynamic> data, {String? tablePrefix}) {
+    final effectivePrefix = tablePrefix != null ? '$tablePrefix.' : '';
+    return MealRecord(
+      id: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}id'],
+      )!,
+      name: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}name'],
+      )!,
+      categoryId: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}category_id'],
+      )!,
+      categoryLabel: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}category_label'],
+      )!,
+      calories: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}calories'],
+      ),
+      proteinMilligrams: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}protein_milligrams'],
+      ),
+      carbohydrateMilligrams: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}carbohydrate_milligrams'],
+      ),
+      fatMilligrams: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}fat_milligrams'],
+      ),
+      quantityMillis: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}quantity_millis'],
+      ),
+      quantityUnit: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}quantity_unit'],
+      ),
+      priceMillis: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}price_millis'],
+      ),
+      currency: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}currency'],
+      ),
+      note: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}note'],
+      ),
+      occurredAt: $MealRecordsTable.$converteroccurredAt.fromSql(
+        attachedDatabase.typeMapping.read(
+          DriftSqlType.int,
+          data['${effectivePrefix}occurred_at'],
+        )!,
+      ),
+      localDate: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}local_date'],
+      )!,
+      utcOffsetMinutes: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}utc_offset_minutes'],
+      )!,
+      createdAt: $MealRecordsTable.$convertercreatedAt.fromSql(
+        attachedDatabase.typeMapping.read(
+          DriftSqlType.int,
+          data['${effectivePrefix}created_at'],
+        )!,
+      ),
+      updatedAt: $MealRecordsTable.$converterupdatedAt.fromSql(
+        attachedDatabase.typeMapping.read(
+          DriftSqlType.int,
+          data['${effectivePrefix}updated_at'],
+        )!,
+      ),
+    );
+  }
+
+  @override
+  $MealRecordsTable createAlias(String alias) {
+    return $MealRecordsTable(attachedDatabase, alias);
+  }
+
+  static TypeConverter<DateTime, int> $converteroccurredAt =
+      const UtcTimestampConverter();
+  static TypeConverter<DateTime, int> $convertercreatedAt =
+      const UtcTimestampConverter();
+  static TypeConverter<DateTime, int> $converterupdatedAt =
+      const UtcTimestampConverter();
+}
+
+class MealRecord extends DataClass implements Insertable<MealRecord> {
+  final int id;
+  final String name;
+  final String categoryId;
+  final String categoryLabel;
+  final int? calories;
+  final int? proteinMilligrams;
+  final int? carbohydrateMilligrams;
+  final int? fatMilligrams;
+  final int? quantityMillis;
+  final String? quantityUnit;
+  final int? priceMillis;
+  final String? currency;
+  final String? note;
+  final DateTime occurredAt;
+  final String localDate;
+  final int utcOffsetMinutes;
+  final DateTime createdAt;
+  final DateTime updatedAt;
+  const MealRecord({
+    required this.id,
+    required this.name,
+    required this.categoryId,
+    required this.categoryLabel,
+    this.calories,
+    this.proteinMilligrams,
+    this.carbohydrateMilligrams,
+    this.fatMilligrams,
+    this.quantityMillis,
+    this.quantityUnit,
+    this.priceMillis,
+    this.currency,
+    this.note,
+    required this.occurredAt,
+    required this.localDate,
+    required this.utcOffsetMinutes,
+    required this.createdAt,
+    required this.updatedAt,
+  });
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    map['id'] = Variable<int>(id);
+    map['name'] = Variable<String>(name);
+    map['category_id'] = Variable<String>(categoryId);
+    map['category_label'] = Variable<String>(categoryLabel);
+    if (!nullToAbsent || calories != null) {
+      map['calories'] = Variable<int>(calories);
+    }
+    if (!nullToAbsent || proteinMilligrams != null) {
+      map['protein_milligrams'] = Variable<int>(proteinMilligrams);
+    }
+    if (!nullToAbsent || carbohydrateMilligrams != null) {
+      map['carbohydrate_milligrams'] = Variable<int>(carbohydrateMilligrams);
+    }
+    if (!nullToAbsent || fatMilligrams != null) {
+      map['fat_milligrams'] = Variable<int>(fatMilligrams);
+    }
+    if (!nullToAbsent || quantityMillis != null) {
+      map['quantity_millis'] = Variable<int>(quantityMillis);
+    }
+    if (!nullToAbsent || quantityUnit != null) {
+      map['quantity_unit'] = Variable<String>(quantityUnit);
+    }
+    if (!nullToAbsent || priceMillis != null) {
+      map['price_millis'] = Variable<int>(priceMillis);
+    }
+    if (!nullToAbsent || currency != null) {
+      map['currency'] = Variable<String>(currency);
+    }
+    if (!nullToAbsent || note != null) {
+      map['note'] = Variable<String>(note);
+    }
+    {
+      map['occurred_at'] = Variable<int>(
+        $MealRecordsTable.$converteroccurredAt.toSql(occurredAt),
+      );
+    }
+    map['local_date'] = Variable<String>(localDate);
+    map['utc_offset_minutes'] = Variable<int>(utcOffsetMinutes);
+    {
+      map['created_at'] = Variable<int>(
+        $MealRecordsTable.$convertercreatedAt.toSql(createdAt),
+      );
+    }
+    {
+      map['updated_at'] = Variable<int>(
+        $MealRecordsTable.$converterupdatedAt.toSql(updatedAt),
+      );
+    }
+    return map;
+  }
+
+  MealRecordsCompanion toCompanion(bool nullToAbsent) {
+    return MealRecordsCompanion(
+      id: Value(id),
+      name: Value(name),
+      categoryId: Value(categoryId),
+      categoryLabel: Value(categoryLabel),
+      calories: calories == null && nullToAbsent
+          ? const Value.absent()
+          : Value(calories),
+      proteinMilligrams: proteinMilligrams == null && nullToAbsent
+          ? const Value.absent()
+          : Value(proteinMilligrams),
+      carbohydrateMilligrams: carbohydrateMilligrams == null && nullToAbsent
+          ? const Value.absent()
+          : Value(carbohydrateMilligrams),
+      fatMilligrams: fatMilligrams == null && nullToAbsent
+          ? const Value.absent()
+          : Value(fatMilligrams),
+      quantityMillis: quantityMillis == null && nullToAbsent
+          ? const Value.absent()
+          : Value(quantityMillis),
+      quantityUnit: quantityUnit == null && nullToAbsent
+          ? const Value.absent()
+          : Value(quantityUnit),
+      priceMillis: priceMillis == null && nullToAbsent
+          ? const Value.absent()
+          : Value(priceMillis),
+      currency: currency == null && nullToAbsent
+          ? const Value.absent()
+          : Value(currency),
+      note: note == null && nullToAbsent ? const Value.absent() : Value(note),
+      occurredAt: Value(occurredAt),
+      localDate: Value(localDate),
+      utcOffsetMinutes: Value(utcOffsetMinutes),
+      createdAt: Value(createdAt),
+      updatedAt: Value(updatedAt),
+    );
+  }
+
+  factory MealRecord.fromJson(
+    Map<String, dynamic> json, {
+    ValueSerializer? serializer,
+  }) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return MealRecord(
+      id: serializer.fromJson<int>(json['id']),
+      name: serializer.fromJson<String>(json['name']),
+      categoryId: serializer.fromJson<String>(json['categoryId']),
+      categoryLabel: serializer.fromJson<String>(json['categoryLabel']),
+      calories: serializer.fromJson<int?>(json['calories']),
+      proteinMilligrams: serializer.fromJson<int?>(json['proteinMilligrams']),
+      carbohydrateMilligrams: serializer.fromJson<int?>(
+        json['carbohydrateMilligrams'],
+      ),
+      fatMilligrams: serializer.fromJson<int?>(json['fatMilligrams']),
+      quantityMillis: serializer.fromJson<int?>(json['quantityMillis']),
+      quantityUnit: serializer.fromJson<String?>(json['quantityUnit']),
+      priceMillis: serializer.fromJson<int?>(json['priceMillis']),
+      currency: serializer.fromJson<String?>(json['currency']),
+      note: serializer.fromJson<String?>(json['note']),
+      occurredAt: serializer.fromJson<DateTime>(json['occurredAt']),
+      localDate: serializer.fromJson<String>(json['localDate']),
+      utcOffsetMinutes: serializer.fromJson<int>(json['utcOffsetMinutes']),
+      createdAt: serializer.fromJson<DateTime>(json['createdAt']),
+      updatedAt: serializer.fromJson<DateTime>(json['updatedAt']),
+    );
+  }
+  @override
+  Map<String, dynamic> toJson({ValueSerializer? serializer}) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return <String, dynamic>{
+      'id': serializer.toJson<int>(id),
+      'name': serializer.toJson<String>(name),
+      'categoryId': serializer.toJson<String>(categoryId),
+      'categoryLabel': serializer.toJson<String>(categoryLabel),
+      'calories': serializer.toJson<int?>(calories),
+      'proteinMilligrams': serializer.toJson<int?>(proteinMilligrams),
+      'carbohydrateMilligrams': serializer.toJson<int?>(carbohydrateMilligrams),
+      'fatMilligrams': serializer.toJson<int?>(fatMilligrams),
+      'quantityMillis': serializer.toJson<int?>(quantityMillis),
+      'quantityUnit': serializer.toJson<String?>(quantityUnit),
+      'priceMillis': serializer.toJson<int?>(priceMillis),
+      'currency': serializer.toJson<String?>(currency),
+      'note': serializer.toJson<String?>(note),
+      'occurredAt': serializer.toJson<DateTime>(occurredAt),
+      'localDate': serializer.toJson<String>(localDate),
+      'utcOffsetMinutes': serializer.toJson<int>(utcOffsetMinutes),
+      'createdAt': serializer.toJson<DateTime>(createdAt),
+      'updatedAt': serializer.toJson<DateTime>(updatedAt),
+    };
+  }
+
+  MealRecord copyWith({
+    int? id,
+    String? name,
+    String? categoryId,
+    String? categoryLabel,
+    Value<int?> calories = const Value.absent(),
+    Value<int?> proteinMilligrams = const Value.absent(),
+    Value<int?> carbohydrateMilligrams = const Value.absent(),
+    Value<int?> fatMilligrams = const Value.absent(),
+    Value<int?> quantityMillis = const Value.absent(),
+    Value<String?> quantityUnit = const Value.absent(),
+    Value<int?> priceMillis = const Value.absent(),
+    Value<String?> currency = const Value.absent(),
+    Value<String?> note = const Value.absent(),
+    DateTime? occurredAt,
+    String? localDate,
+    int? utcOffsetMinutes,
+    DateTime? createdAt,
+    DateTime? updatedAt,
+  }) => MealRecord(
+    id: id ?? this.id,
+    name: name ?? this.name,
+    categoryId: categoryId ?? this.categoryId,
+    categoryLabel: categoryLabel ?? this.categoryLabel,
+    calories: calories.present ? calories.value : this.calories,
+    proteinMilligrams: proteinMilligrams.present
+        ? proteinMilligrams.value
+        : this.proteinMilligrams,
+    carbohydrateMilligrams: carbohydrateMilligrams.present
+        ? carbohydrateMilligrams.value
+        : this.carbohydrateMilligrams,
+    fatMilligrams: fatMilligrams.present
+        ? fatMilligrams.value
+        : this.fatMilligrams,
+    quantityMillis: quantityMillis.present
+        ? quantityMillis.value
+        : this.quantityMillis,
+    quantityUnit: quantityUnit.present ? quantityUnit.value : this.quantityUnit,
+    priceMillis: priceMillis.present ? priceMillis.value : this.priceMillis,
+    currency: currency.present ? currency.value : this.currency,
+    note: note.present ? note.value : this.note,
+    occurredAt: occurredAt ?? this.occurredAt,
+    localDate: localDate ?? this.localDate,
+    utcOffsetMinutes: utcOffsetMinutes ?? this.utcOffsetMinutes,
+    createdAt: createdAt ?? this.createdAt,
+    updatedAt: updatedAt ?? this.updatedAt,
+  );
+  MealRecord copyWithCompanion(MealRecordsCompanion data) {
+    return MealRecord(
+      id: data.id.present ? data.id.value : this.id,
+      name: data.name.present ? data.name.value : this.name,
+      categoryId: data.categoryId.present
+          ? data.categoryId.value
+          : this.categoryId,
+      categoryLabel: data.categoryLabel.present
+          ? data.categoryLabel.value
+          : this.categoryLabel,
+      calories: data.calories.present ? data.calories.value : this.calories,
+      proteinMilligrams: data.proteinMilligrams.present
+          ? data.proteinMilligrams.value
+          : this.proteinMilligrams,
+      carbohydrateMilligrams: data.carbohydrateMilligrams.present
+          ? data.carbohydrateMilligrams.value
+          : this.carbohydrateMilligrams,
+      fatMilligrams: data.fatMilligrams.present
+          ? data.fatMilligrams.value
+          : this.fatMilligrams,
+      quantityMillis: data.quantityMillis.present
+          ? data.quantityMillis.value
+          : this.quantityMillis,
+      quantityUnit: data.quantityUnit.present
+          ? data.quantityUnit.value
+          : this.quantityUnit,
+      priceMillis: data.priceMillis.present
+          ? data.priceMillis.value
+          : this.priceMillis,
+      currency: data.currency.present ? data.currency.value : this.currency,
+      note: data.note.present ? data.note.value : this.note,
+      occurredAt: data.occurredAt.present
+          ? data.occurredAt.value
+          : this.occurredAt,
+      localDate: data.localDate.present ? data.localDate.value : this.localDate,
+      utcOffsetMinutes: data.utcOffsetMinutes.present
+          ? data.utcOffsetMinutes.value
+          : this.utcOffsetMinutes,
+      createdAt: data.createdAt.present ? data.createdAt.value : this.createdAt,
+      updatedAt: data.updatedAt.present ? data.updatedAt.value : this.updatedAt,
+    );
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('MealRecord(')
+          ..write('id: $id, ')
+          ..write('name: $name, ')
+          ..write('categoryId: $categoryId, ')
+          ..write('categoryLabel: $categoryLabel, ')
+          ..write('calories: $calories, ')
+          ..write('proteinMilligrams: $proteinMilligrams, ')
+          ..write('carbohydrateMilligrams: $carbohydrateMilligrams, ')
+          ..write('fatMilligrams: $fatMilligrams, ')
+          ..write('quantityMillis: $quantityMillis, ')
+          ..write('quantityUnit: $quantityUnit, ')
+          ..write('priceMillis: $priceMillis, ')
+          ..write('currency: $currency, ')
+          ..write('note: $note, ')
+          ..write('occurredAt: $occurredAt, ')
+          ..write('localDate: $localDate, ')
+          ..write('utcOffsetMinutes: $utcOffsetMinutes, ')
+          ..write('createdAt: $createdAt, ')
+          ..write('updatedAt: $updatedAt')
+          ..write(')'))
+        .toString();
+  }
+
+  @override
+  int get hashCode => Object.hash(
+    id,
+    name,
+    categoryId,
+    categoryLabel,
+    calories,
+    proteinMilligrams,
+    carbohydrateMilligrams,
+    fatMilligrams,
+    quantityMillis,
+    quantityUnit,
+    priceMillis,
+    currency,
+    note,
+    occurredAt,
+    localDate,
+    utcOffsetMinutes,
+    createdAt,
+    updatedAt,
+  );
+  @override
+  bool operator ==(Object other) =>
+      identical(this, other) ||
+      (other is MealRecord &&
+          other.id == this.id &&
+          other.name == this.name &&
+          other.categoryId == this.categoryId &&
+          other.categoryLabel == this.categoryLabel &&
+          other.calories == this.calories &&
+          other.proteinMilligrams == this.proteinMilligrams &&
+          other.carbohydrateMilligrams == this.carbohydrateMilligrams &&
+          other.fatMilligrams == this.fatMilligrams &&
+          other.quantityMillis == this.quantityMillis &&
+          other.quantityUnit == this.quantityUnit &&
+          other.priceMillis == this.priceMillis &&
+          other.currency == this.currency &&
+          other.note == this.note &&
+          other.occurredAt == this.occurredAt &&
+          other.localDate == this.localDate &&
+          other.utcOffsetMinutes == this.utcOffsetMinutes &&
+          other.createdAt == this.createdAt &&
+          other.updatedAt == this.updatedAt);
+}
+
+class MealRecordsCompanion extends UpdateCompanion<MealRecord> {
+  final Value<int> id;
+  final Value<String> name;
+  final Value<String> categoryId;
+  final Value<String> categoryLabel;
+  final Value<int?> calories;
+  final Value<int?> proteinMilligrams;
+  final Value<int?> carbohydrateMilligrams;
+  final Value<int?> fatMilligrams;
+  final Value<int?> quantityMillis;
+  final Value<String?> quantityUnit;
+  final Value<int?> priceMillis;
+  final Value<String?> currency;
+  final Value<String?> note;
+  final Value<DateTime> occurredAt;
+  final Value<String> localDate;
+  final Value<int> utcOffsetMinutes;
+  final Value<DateTime> createdAt;
+  final Value<DateTime> updatedAt;
+  const MealRecordsCompanion({
+    this.id = const Value.absent(),
+    this.name = const Value.absent(),
+    this.categoryId = const Value.absent(),
+    this.categoryLabel = const Value.absent(),
+    this.calories = const Value.absent(),
+    this.proteinMilligrams = const Value.absent(),
+    this.carbohydrateMilligrams = const Value.absent(),
+    this.fatMilligrams = const Value.absent(),
+    this.quantityMillis = const Value.absent(),
+    this.quantityUnit = const Value.absent(),
+    this.priceMillis = const Value.absent(),
+    this.currency = const Value.absent(),
+    this.note = const Value.absent(),
+    this.occurredAt = const Value.absent(),
+    this.localDate = const Value.absent(),
+    this.utcOffsetMinutes = const Value.absent(),
+    this.createdAt = const Value.absent(),
+    this.updatedAt = const Value.absent(),
+  });
+  MealRecordsCompanion.insert({
+    this.id = const Value.absent(),
+    required String name,
+    required String categoryId,
+    required String categoryLabel,
+    this.calories = const Value.absent(),
+    this.proteinMilligrams = const Value.absent(),
+    this.carbohydrateMilligrams = const Value.absent(),
+    this.fatMilligrams = const Value.absent(),
+    this.quantityMillis = const Value.absent(),
+    this.quantityUnit = const Value.absent(),
+    this.priceMillis = const Value.absent(),
+    this.currency = const Value.absent(),
+    this.note = const Value.absent(),
+    required DateTime occurredAt,
+    required String localDate,
+    required int utcOffsetMinutes,
+    required DateTime createdAt,
+    required DateTime updatedAt,
+  }) : name = Value(name),
+       categoryId = Value(categoryId),
+       categoryLabel = Value(categoryLabel),
+       occurredAt = Value(occurredAt),
+       localDate = Value(localDate),
+       utcOffsetMinutes = Value(utcOffsetMinutes),
+       createdAt = Value(createdAt),
+       updatedAt = Value(updatedAt);
+  static Insertable<MealRecord> custom({
+    Expression<int>? id,
+    Expression<String>? name,
+    Expression<String>? categoryId,
+    Expression<String>? categoryLabel,
+    Expression<int>? calories,
+    Expression<int>? proteinMilligrams,
+    Expression<int>? carbohydrateMilligrams,
+    Expression<int>? fatMilligrams,
+    Expression<int>? quantityMillis,
+    Expression<String>? quantityUnit,
+    Expression<int>? priceMillis,
+    Expression<String>? currency,
+    Expression<String>? note,
+    Expression<int>? occurredAt,
+    Expression<String>? localDate,
+    Expression<int>? utcOffsetMinutes,
+    Expression<int>? createdAt,
+    Expression<int>? updatedAt,
+  }) {
+    return RawValuesInsertable({
+      if (id != null) 'id': id,
+      if (name != null) 'name': name,
+      if (categoryId != null) 'category_id': categoryId,
+      if (categoryLabel != null) 'category_label': categoryLabel,
+      if (calories != null) 'calories': calories,
+      if (proteinMilligrams != null) 'protein_milligrams': proteinMilligrams,
+      if (carbohydrateMilligrams != null)
+        'carbohydrate_milligrams': carbohydrateMilligrams,
+      if (fatMilligrams != null) 'fat_milligrams': fatMilligrams,
+      if (quantityMillis != null) 'quantity_millis': quantityMillis,
+      if (quantityUnit != null) 'quantity_unit': quantityUnit,
+      if (priceMillis != null) 'price_millis': priceMillis,
+      if (currency != null) 'currency': currency,
+      if (note != null) 'note': note,
+      if (occurredAt != null) 'occurred_at': occurredAt,
+      if (localDate != null) 'local_date': localDate,
+      if (utcOffsetMinutes != null) 'utc_offset_minutes': utcOffsetMinutes,
+      if (createdAt != null) 'created_at': createdAt,
+      if (updatedAt != null) 'updated_at': updatedAt,
+    });
+  }
+
+  MealRecordsCompanion copyWith({
+    Value<int>? id,
+    Value<String>? name,
+    Value<String>? categoryId,
+    Value<String>? categoryLabel,
+    Value<int?>? calories,
+    Value<int?>? proteinMilligrams,
+    Value<int?>? carbohydrateMilligrams,
+    Value<int?>? fatMilligrams,
+    Value<int?>? quantityMillis,
+    Value<String?>? quantityUnit,
+    Value<int?>? priceMillis,
+    Value<String?>? currency,
+    Value<String?>? note,
+    Value<DateTime>? occurredAt,
+    Value<String>? localDate,
+    Value<int>? utcOffsetMinutes,
+    Value<DateTime>? createdAt,
+    Value<DateTime>? updatedAt,
+  }) {
+    return MealRecordsCompanion(
+      id: id ?? this.id,
+      name: name ?? this.name,
+      categoryId: categoryId ?? this.categoryId,
+      categoryLabel: categoryLabel ?? this.categoryLabel,
+      calories: calories ?? this.calories,
+      proteinMilligrams: proteinMilligrams ?? this.proteinMilligrams,
+      carbohydrateMilligrams:
+          carbohydrateMilligrams ?? this.carbohydrateMilligrams,
+      fatMilligrams: fatMilligrams ?? this.fatMilligrams,
+      quantityMillis: quantityMillis ?? this.quantityMillis,
+      quantityUnit: quantityUnit ?? this.quantityUnit,
+      priceMillis: priceMillis ?? this.priceMillis,
+      currency: currency ?? this.currency,
+      note: note ?? this.note,
+      occurredAt: occurredAt ?? this.occurredAt,
+      localDate: localDate ?? this.localDate,
+      utcOffsetMinutes: utcOffsetMinutes ?? this.utcOffsetMinutes,
+      createdAt: createdAt ?? this.createdAt,
+      updatedAt: updatedAt ?? this.updatedAt,
+    );
+  }
+
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    if (id.present) {
+      map['id'] = Variable<int>(id.value);
+    }
+    if (name.present) {
+      map['name'] = Variable<String>(name.value);
+    }
+    if (categoryId.present) {
+      map['category_id'] = Variable<String>(categoryId.value);
+    }
+    if (categoryLabel.present) {
+      map['category_label'] = Variable<String>(categoryLabel.value);
+    }
+    if (calories.present) {
+      map['calories'] = Variable<int>(calories.value);
+    }
+    if (proteinMilligrams.present) {
+      map['protein_milligrams'] = Variable<int>(proteinMilligrams.value);
+    }
+    if (carbohydrateMilligrams.present) {
+      map['carbohydrate_milligrams'] = Variable<int>(
+        carbohydrateMilligrams.value,
+      );
+    }
+    if (fatMilligrams.present) {
+      map['fat_milligrams'] = Variable<int>(fatMilligrams.value);
+    }
+    if (quantityMillis.present) {
+      map['quantity_millis'] = Variable<int>(quantityMillis.value);
+    }
+    if (quantityUnit.present) {
+      map['quantity_unit'] = Variable<String>(quantityUnit.value);
+    }
+    if (priceMillis.present) {
+      map['price_millis'] = Variable<int>(priceMillis.value);
+    }
+    if (currency.present) {
+      map['currency'] = Variable<String>(currency.value);
+    }
+    if (note.present) {
+      map['note'] = Variable<String>(note.value);
+    }
+    if (occurredAt.present) {
+      map['occurred_at'] = Variable<int>(
+        $MealRecordsTable.$converteroccurredAt.toSql(occurredAt.value),
+      );
+    }
+    if (localDate.present) {
+      map['local_date'] = Variable<String>(localDate.value);
+    }
+    if (utcOffsetMinutes.present) {
+      map['utc_offset_minutes'] = Variable<int>(utcOffsetMinutes.value);
+    }
+    if (createdAt.present) {
+      map['created_at'] = Variable<int>(
+        $MealRecordsTable.$convertercreatedAt.toSql(createdAt.value),
+      );
+    }
+    if (updatedAt.present) {
+      map['updated_at'] = Variable<int>(
+        $MealRecordsTable.$converterupdatedAt.toSql(updatedAt.value),
+      );
+    }
+    return map;
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('MealRecordsCompanion(')
+          ..write('id: $id, ')
+          ..write('name: $name, ')
+          ..write('categoryId: $categoryId, ')
+          ..write('categoryLabel: $categoryLabel, ')
+          ..write('calories: $calories, ')
+          ..write('proteinMilligrams: $proteinMilligrams, ')
+          ..write('carbohydrateMilligrams: $carbohydrateMilligrams, ')
+          ..write('fatMilligrams: $fatMilligrams, ')
+          ..write('quantityMillis: $quantityMillis, ')
+          ..write('quantityUnit: $quantityUnit, ')
+          ..write('priceMillis: $priceMillis, ')
+          ..write('currency: $currency, ')
+          ..write('note: $note, ')
+          ..write('occurredAt: $occurredAt, ')
+          ..write('localDate: $localDate, ')
+          ..write('utcOffsetMinutes: $utcOffsetMinutes, ')
+          ..write('createdAt: $createdAt, ')
+          ..write('updatedAt: $updatedAt')
+          ..write(')'))
+        .toString();
+  }
+}
+
 abstract class _$KokDatabase extends GeneratedDatabase {
   _$KokDatabase(QueryExecutor e) : super(e);
   $KokDatabaseManager get managers => $KokDatabaseManager(this);
   late final $WeightMeasurementsTable weightMeasurements =
       $WeightMeasurementsTable(this);
+  late final $HealthCategoriesTable healthCategories = $HealthCategoriesTable(
+    this,
+  );
+  late final $MealRecordsTable mealRecords = $MealRecordsTable(this);
   late final Index weightMeasurementsMeasuredAtIdx = Index(
     'weight_measurements_measured_at_idx',
     'CREATE INDEX IF NOT EXISTS weight_measurements_measured_at_idx ON weight_measurements (measured_at)',
@@ -531,14 +1829,26 @@ abstract class _$KokDatabase extends GeneratedDatabase {
     'weight_measurements_local_date_idx',
     'CREATE INDEX IF NOT EXISTS weight_measurements_local_date_idx ON weight_measurements (local_date)',
   );
+  late final Index mealRecordsOccurredAtIdx = Index(
+    'meal_records_occurred_at_idx',
+    'CREATE INDEX meal_records_occurred_at_idx ON meal_records (occurred_at, id)',
+  );
+  late final Index mealRecordsLocalDateIdx = Index(
+    'meal_records_local_date_idx',
+    'CREATE INDEX meal_records_local_date_idx ON meal_records (local_date, occurred_at, id)',
+  );
   @override
   Iterable<TableInfo<Table, Object?>> get allTables =>
       allSchemaEntities.whereType<TableInfo<Table, Object?>>();
   @override
   List<DatabaseSchemaEntity> get allSchemaEntities => [
     weightMeasurements,
+    healthCategories,
+    mealRecords,
     weightMeasurementsMeasuredAtIdx,
     weightMeasurementsLocalDateIdx,
+    mealRecordsOccurredAtIdx,
+    mealRecordsLocalDateIdx,
   ];
 }
 
@@ -827,10 +2137,654 @@ typedef $$WeightMeasurementsTableProcessedTableManager =
       WeightMeasurement,
       PrefetchHooks Function()
     >;
+typedef $$HealthCategoriesTableCreateCompanionBuilder =
+    HealthCategoriesCompanion Function({
+      Value<int> id,
+      required String kind,
+      required String label,
+    });
+typedef $$HealthCategoriesTableUpdateCompanionBuilder =
+    HealthCategoriesCompanion Function({
+      Value<int> id,
+      Value<String> kind,
+      Value<String> label,
+    });
+
+class $$HealthCategoriesTableFilterComposer
+    extends Composer<_$KokDatabase, $HealthCategoriesTable> {
+  $$HealthCategoriesTableFilterComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  ColumnFilters<int> get id => $composableBuilder(
+    column: $table.id,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get kind => $composableBuilder(
+    column: $table.kind,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get label => $composableBuilder(
+    column: $table.label,
+    builder: (column) => ColumnFilters(column),
+  );
+}
+
+class $$HealthCategoriesTableOrderingComposer
+    extends Composer<_$KokDatabase, $HealthCategoriesTable> {
+  $$HealthCategoriesTableOrderingComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  ColumnOrderings<int> get id => $composableBuilder(
+    column: $table.id,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get kind => $composableBuilder(
+    column: $table.kind,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get label => $composableBuilder(
+    column: $table.label,
+    builder: (column) => ColumnOrderings(column),
+  );
+}
+
+class $$HealthCategoriesTableAnnotationComposer
+    extends Composer<_$KokDatabase, $HealthCategoriesTable> {
+  $$HealthCategoriesTableAnnotationComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  GeneratedColumn<int> get id =>
+      $composableBuilder(column: $table.id, builder: (column) => column);
+
+  GeneratedColumn<String> get kind =>
+      $composableBuilder(column: $table.kind, builder: (column) => column);
+
+  GeneratedColumn<String> get label =>
+      $composableBuilder(column: $table.label, builder: (column) => column);
+}
+
+class $$HealthCategoriesTableTableManager
+    extends
+        RootTableManager<
+          _$KokDatabase,
+          $HealthCategoriesTable,
+          HealthCategory,
+          $$HealthCategoriesTableFilterComposer,
+          $$HealthCategoriesTableOrderingComposer,
+          $$HealthCategoriesTableAnnotationComposer,
+          $$HealthCategoriesTableCreateCompanionBuilder,
+          $$HealthCategoriesTableUpdateCompanionBuilder,
+          (
+            HealthCategory,
+            BaseReferences<
+              _$KokDatabase,
+              $HealthCategoriesTable,
+              HealthCategory
+            >,
+          ),
+          HealthCategory,
+          PrefetchHooks Function()
+        > {
+  $$HealthCategoriesTableTableManager(
+    _$KokDatabase db,
+    $HealthCategoriesTable table,
+  ) : super(
+        TableManagerState(
+          db: db,
+          table: table,
+          createFilteringComposer: () =>
+              $$HealthCategoriesTableFilterComposer($db: db, $table: table),
+          createOrderingComposer: () =>
+              $$HealthCategoriesTableOrderingComposer($db: db, $table: table),
+          createComputedFieldComposer: () =>
+              $$HealthCategoriesTableAnnotationComposer($db: db, $table: table),
+          updateCompanionCallback: ({
+            Value<int> id = const Value.absent(),
+            Value<String> kind = const Value.absent(),
+            Value<String> label = const Value.absent(),
+          }) => HealthCategoriesCompanion(id: id, kind: kind, label: label),
+          createCompanionCallback:
+              ({
+                Value<int> id = const Value.absent(),
+                required String kind,
+                required String label,
+              }) => HealthCategoriesCompanion.insert(
+                id: id,
+                kind: kind,
+                label: label,
+              ),
+          withReferenceMapper: (p0) => p0
+              .map(
+                (e) => (
+                  e.readTable<$HealthCategoriesTable, HealthCategory>(table),
+                  BaseReferences<
+                    _$KokDatabase,
+                    $HealthCategoriesTable,
+                    HealthCategory
+                  >(db, table, e),
+                ),
+              )
+              .toList(),
+          prefetchHooksCallback: null,
+        ),
+      );
+}
+
+typedef $$HealthCategoriesTableProcessedTableManager =
+    ProcessedTableManager<
+      _$KokDatabase,
+      $HealthCategoriesTable,
+      HealthCategory,
+      $$HealthCategoriesTableFilterComposer,
+      $$HealthCategoriesTableOrderingComposer,
+      $$HealthCategoriesTableAnnotationComposer,
+      $$HealthCategoriesTableCreateCompanionBuilder,
+      $$HealthCategoriesTableUpdateCompanionBuilder,
+      (
+        HealthCategory,
+        BaseReferences<_$KokDatabase, $HealthCategoriesTable, HealthCategory>,
+      ),
+      HealthCategory,
+      PrefetchHooks Function()
+    >;
+typedef $$MealRecordsTableCreateCompanionBuilder =
+    MealRecordsCompanion Function({
+      Value<int> id,
+      required String name,
+      required String categoryId,
+      required String categoryLabel,
+      Value<int?> calories,
+      Value<int?> proteinMilligrams,
+      Value<int?> carbohydrateMilligrams,
+      Value<int?> fatMilligrams,
+      Value<int?> quantityMillis,
+      Value<String?> quantityUnit,
+      Value<int?> priceMillis,
+      Value<String?> currency,
+      Value<String?> note,
+      required DateTime occurredAt,
+      required String localDate,
+      required int utcOffsetMinutes,
+      required DateTime createdAt,
+      required DateTime updatedAt,
+    });
+typedef $$MealRecordsTableUpdateCompanionBuilder =
+    MealRecordsCompanion Function({
+      Value<int> id,
+      Value<String> name,
+      Value<String> categoryId,
+      Value<String> categoryLabel,
+      Value<int?> calories,
+      Value<int?> proteinMilligrams,
+      Value<int?> carbohydrateMilligrams,
+      Value<int?> fatMilligrams,
+      Value<int?> quantityMillis,
+      Value<String?> quantityUnit,
+      Value<int?> priceMillis,
+      Value<String?> currency,
+      Value<String?> note,
+      Value<DateTime> occurredAt,
+      Value<String> localDate,
+      Value<int> utcOffsetMinutes,
+      Value<DateTime> createdAt,
+      Value<DateTime> updatedAt,
+    });
+
+class $$MealRecordsTableFilterComposer
+    extends Composer<_$KokDatabase, $MealRecordsTable> {
+  $$MealRecordsTableFilterComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  ColumnFilters<int> get id => $composableBuilder(
+    column: $table.id,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get name => $composableBuilder(
+    column: $table.name,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get categoryId => $composableBuilder(
+    column: $table.categoryId,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get categoryLabel => $composableBuilder(
+    column: $table.categoryLabel,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<int> get calories => $composableBuilder(
+    column: $table.calories,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<int> get proteinMilligrams => $composableBuilder(
+    column: $table.proteinMilligrams,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<int> get carbohydrateMilligrams => $composableBuilder(
+    column: $table.carbohydrateMilligrams,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<int> get fatMilligrams => $composableBuilder(
+    column: $table.fatMilligrams,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<int> get quantityMillis => $composableBuilder(
+    column: $table.quantityMillis,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get quantityUnit => $composableBuilder(
+    column: $table.quantityUnit,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<int> get priceMillis => $composableBuilder(
+    column: $table.priceMillis,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get currency => $composableBuilder(
+    column: $table.currency,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get note => $composableBuilder(
+    column: $table.note,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnWithTypeConverterFilters<DateTime, DateTime, int> get occurredAt =>
+      $composableBuilder(
+        column: $table.occurredAt,
+        builder: (column) => ColumnWithTypeConverterFilters(column),
+      );
+
+  ColumnFilters<String> get localDate => $composableBuilder(
+    column: $table.localDate,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<int> get utcOffsetMinutes => $composableBuilder(
+    column: $table.utcOffsetMinutes,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnWithTypeConverterFilters<DateTime, DateTime, int> get createdAt =>
+      $composableBuilder(
+        column: $table.createdAt,
+        builder: (column) => ColumnWithTypeConverterFilters(column),
+      );
+
+  ColumnWithTypeConverterFilters<DateTime, DateTime, int> get updatedAt =>
+      $composableBuilder(
+        column: $table.updatedAt,
+        builder: (column) => ColumnWithTypeConverterFilters(column),
+      );
+}
+
+class $$MealRecordsTableOrderingComposer
+    extends Composer<_$KokDatabase, $MealRecordsTable> {
+  $$MealRecordsTableOrderingComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  ColumnOrderings<int> get id => $composableBuilder(
+    column: $table.id,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get name => $composableBuilder(
+    column: $table.name,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get categoryId => $composableBuilder(
+    column: $table.categoryId,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get categoryLabel => $composableBuilder(
+    column: $table.categoryLabel,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<int> get calories => $composableBuilder(
+    column: $table.calories,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<int> get proteinMilligrams => $composableBuilder(
+    column: $table.proteinMilligrams,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<int> get carbohydrateMilligrams => $composableBuilder(
+    column: $table.carbohydrateMilligrams,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<int> get fatMilligrams => $composableBuilder(
+    column: $table.fatMilligrams,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<int> get quantityMillis => $composableBuilder(
+    column: $table.quantityMillis,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get quantityUnit => $composableBuilder(
+    column: $table.quantityUnit,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<int> get priceMillis => $composableBuilder(
+    column: $table.priceMillis,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get currency => $composableBuilder(
+    column: $table.currency,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get note => $composableBuilder(
+    column: $table.note,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<int> get occurredAt => $composableBuilder(
+    column: $table.occurredAt,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get localDate => $composableBuilder(
+    column: $table.localDate,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<int> get utcOffsetMinutes => $composableBuilder(
+    column: $table.utcOffsetMinutes,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<int> get createdAt => $composableBuilder(
+    column: $table.createdAt,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<int> get updatedAt => $composableBuilder(
+    column: $table.updatedAt,
+    builder: (column) => ColumnOrderings(column),
+  );
+}
+
+class $$MealRecordsTableAnnotationComposer
+    extends Composer<_$KokDatabase, $MealRecordsTable> {
+  $$MealRecordsTableAnnotationComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  GeneratedColumn<int> get id =>
+      $composableBuilder(column: $table.id, builder: (column) => column);
+
+  GeneratedColumn<String> get name =>
+      $composableBuilder(column: $table.name, builder: (column) => column);
+
+  GeneratedColumn<String> get categoryId => $composableBuilder(
+    column: $table.categoryId,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<String> get categoryLabel => $composableBuilder(
+    column: $table.categoryLabel,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<int> get calories =>
+      $composableBuilder(column: $table.calories, builder: (column) => column);
+
+  GeneratedColumn<int> get proteinMilligrams => $composableBuilder(
+    column: $table.proteinMilligrams,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<int> get carbohydrateMilligrams => $composableBuilder(
+    column: $table.carbohydrateMilligrams,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<int> get fatMilligrams => $composableBuilder(
+    column: $table.fatMilligrams,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<int> get quantityMillis => $composableBuilder(
+    column: $table.quantityMillis,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<String> get quantityUnit => $composableBuilder(
+    column: $table.quantityUnit,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<int> get priceMillis => $composableBuilder(
+    column: $table.priceMillis,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<String> get currency =>
+      $composableBuilder(column: $table.currency, builder: (column) => column);
+
+  GeneratedColumn<String> get note =>
+      $composableBuilder(column: $table.note, builder: (column) => column);
+
+  GeneratedColumnWithTypeConverter<DateTime, int> get occurredAt =>
+      $composableBuilder(
+        column: $table.occurredAt,
+        builder: (column) => column,
+      );
+
+  GeneratedColumn<String> get localDate =>
+      $composableBuilder(column: $table.localDate, builder: (column) => column);
+
+  GeneratedColumn<int> get utcOffsetMinutes => $composableBuilder(
+    column: $table.utcOffsetMinutes,
+    builder: (column) => column,
+  );
+
+  GeneratedColumnWithTypeConverter<DateTime, int> get createdAt =>
+      $composableBuilder(column: $table.createdAt, builder: (column) => column);
+
+  GeneratedColumnWithTypeConverter<DateTime, int> get updatedAt =>
+      $composableBuilder(column: $table.updatedAt, builder: (column) => column);
+}
+
+class $$MealRecordsTableTableManager
+    extends
+        RootTableManager<
+          _$KokDatabase,
+          $MealRecordsTable,
+          MealRecord,
+          $$MealRecordsTableFilterComposer,
+          $$MealRecordsTableOrderingComposer,
+          $$MealRecordsTableAnnotationComposer,
+          $$MealRecordsTableCreateCompanionBuilder,
+          $$MealRecordsTableUpdateCompanionBuilder,
+          (
+            MealRecord,
+            BaseReferences<_$KokDatabase, $MealRecordsTable, MealRecord>,
+          ),
+          MealRecord,
+          PrefetchHooks Function()
+        > {
+  $$MealRecordsTableTableManager(_$KokDatabase db, $MealRecordsTable table)
+    : super(
+        TableManagerState(
+          db: db,
+          table: table,
+          createFilteringComposer: () =>
+              $$MealRecordsTableFilterComposer($db: db, $table: table),
+          createOrderingComposer: () =>
+              $$MealRecordsTableOrderingComposer($db: db, $table: table),
+          createComputedFieldComposer: () =>
+              $$MealRecordsTableAnnotationComposer($db: db, $table: table),
+          updateCompanionCallback:
+              ({
+                Value<int> id = const Value.absent(),
+                Value<String> name = const Value.absent(),
+                Value<String> categoryId = const Value.absent(),
+                Value<String> categoryLabel = const Value.absent(),
+                Value<int?> calories = const Value.absent(),
+                Value<int?> proteinMilligrams = const Value.absent(),
+                Value<int?> carbohydrateMilligrams = const Value.absent(),
+                Value<int?> fatMilligrams = const Value.absent(),
+                Value<int?> quantityMillis = const Value.absent(),
+                Value<String?> quantityUnit = const Value.absent(),
+                Value<int?> priceMillis = const Value.absent(),
+                Value<String?> currency = const Value.absent(),
+                Value<String?> note = const Value.absent(),
+                Value<DateTime> occurredAt = const Value.absent(),
+                Value<String> localDate = const Value.absent(),
+                Value<int> utcOffsetMinutes = const Value.absent(),
+                Value<DateTime> createdAt = const Value.absent(),
+                Value<DateTime> updatedAt = const Value.absent(),
+              }) => MealRecordsCompanion(
+                id: id,
+                name: name,
+                categoryId: categoryId,
+                categoryLabel: categoryLabel,
+                calories: calories,
+                proteinMilligrams: proteinMilligrams,
+                carbohydrateMilligrams: carbohydrateMilligrams,
+                fatMilligrams: fatMilligrams,
+                quantityMillis: quantityMillis,
+                quantityUnit: quantityUnit,
+                priceMillis: priceMillis,
+                currency: currency,
+                note: note,
+                occurredAt: occurredAt,
+                localDate: localDate,
+                utcOffsetMinutes: utcOffsetMinutes,
+                createdAt: createdAt,
+                updatedAt: updatedAt,
+              ),
+          createCompanionCallback:
+              ({
+                Value<int> id = const Value.absent(),
+                required String name,
+                required String categoryId,
+                required String categoryLabel,
+                Value<int?> calories = const Value.absent(),
+                Value<int?> proteinMilligrams = const Value.absent(),
+                Value<int?> carbohydrateMilligrams = const Value.absent(),
+                Value<int?> fatMilligrams = const Value.absent(),
+                Value<int?> quantityMillis = const Value.absent(),
+                Value<String?> quantityUnit = const Value.absent(),
+                Value<int?> priceMillis = const Value.absent(),
+                Value<String?> currency = const Value.absent(),
+                Value<String?> note = const Value.absent(),
+                required DateTime occurredAt,
+                required String localDate,
+                required int utcOffsetMinutes,
+                required DateTime createdAt,
+                required DateTime updatedAt,
+              }) => MealRecordsCompanion.insert(
+                id: id,
+                name: name,
+                categoryId: categoryId,
+                categoryLabel: categoryLabel,
+                calories: calories,
+                proteinMilligrams: proteinMilligrams,
+                carbohydrateMilligrams: carbohydrateMilligrams,
+                fatMilligrams: fatMilligrams,
+                quantityMillis: quantityMillis,
+                quantityUnit: quantityUnit,
+                priceMillis: priceMillis,
+                currency: currency,
+                note: note,
+                occurredAt: occurredAt,
+                localDate: localDate,
+                utcOffsetMinutes: utcOffsetMinutes,
+                createdAt: createdAt,
+                updatedAt: updatedAt,
+              ),
+          withReferenceMapper: (p0) => p0
+              .map(
+                (e) => (
+                  e.readTable<$MealRecordsTable, MealRecord>(table),
+                  BaseReferences<_$KokDatabase, $MealRecordsTable, MealRecord>(
+                    db,
+                    table,
+                    e,
+                  ),
+                ),
+              )
+              .toList(),
+          prefetchHooksCallback: null,
+        ),
+      );
+}
+
+typedef $$MealRecordsTableProcessedTableManager =
+    ProcessedTableManager<
+      _$KokDatabase,
+      $MealRecordsTable,
+      MealRecord,
+      $$MealRecordsTableFilterComposer,
+      $$MealRecordsTableOrderingComposer,
+      $$MealRecordsTableAnnotationComposer,
+      $$MealRecordsTableCreateCompanionBuilder,
+      $$MealRecordsTableUpdateCompanionBuilder,
+      (
+        MealRecord,
+        BaseReferences<_$KokDatabase, $MealRecordsTable, MealRecord>,
+      ),
+      MealRecord,
+      PrefetchHooks Function()
+    >;
 
 class $KokDatabaseManager {
   final _$KokDatabase _db;
   $KokDatabaseManager(this._db);
   $$WeightMeasurementsTableTableManager get weightMeasurements =>
       $$WeightMeasurementsTableTableManager(_db, _db.weightMeasurements);
+  $$HealthCategoriesTableTableManager get healthCategories =>
+      $$HealthCategoriesTableTableManager(_db, _db.healthCategories);
+  $$MealRecordsTableTableManager get mealRecords =>
+      $$MealRecordsTableTableManager(_db, _db.mealRecords);
 }
