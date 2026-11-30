@@ -1,0 +1,3 @@
+# Interface icons
+
+Use `KokIcon` with `KokIconRole` from `lib/src/resources/icons/kok_icons.dart`. The registry uses the free [Hugeicons Flutter distribution](https://pub.dev/packages/hugeicons) and its [MIT license](https://pub.dev/packages/hugeicons/license). The standard glyph sizes are 16, 24, and 32 dp. Selection tiles use 29 dp glyphs and a 13 dp checkmark. All sizes use a consistent stroke weight of 1.5. The wrapper chooses the corresponding back arrow in RTL. Add localized labels at the owning control, or use `semanticLabel` for a standalone icon that conveys information. Keep interactive targets at 48 dp or more.

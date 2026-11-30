@@ -1,0 +1,583 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>Kok Fit Identity</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Urbanist:wght@500;600;700&family=Inter:wght@400;500;600&family=IBM+Plex+Sans+Arabic:wght@500;600&display=swap">
+<style>
+/* Layout: forest masthead, then ivory guide sections on a 12-col rhythm; mockups sit on soft stone panels. Single committed look. */
+:root{
+  --forest:#172B25; --forest-2:#1F3830; --ivory:#F4F1E8; --pistachio:#C4D4AD; --champagne:#D4B58C; --sage:#729583;
+  --paper:#FAF8F2; --stone:#E7E3D7; --ink:#172B25; --ink-2:#4A5A52; --ink-3:#7E8B84; --line:#DDD8CA;
+  --display:"Urbanist","Avenir Next","Helvetica Neue",Arial,sans-serif;
+  --text:"Inter","Helvetica Neue",Arial,sans-serif;
+  --arabic:"IBM Plex Sans Arabic","Geeza Pro",Tahoma,sans-serif;
+  color-scheme:light;
+}
+*{box-sizing:border-box;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+body{margin:0;background:var(--ivory);color:var(--ink);font:15px/1.55 var(--text);-webkit-font-smoothing:antialiased}
+::selection{background:var(--pistachio);color:var(--forest)}
+.wrap{max-width:1180px;margin:0 auto;padding-left:max(24px,env(safe-area-inset-left,0px));padding-right:max(24px,env(safe-area-inset-right,0px))}
+h1,h2,h3{font-family:var(--display);letter-spacing:-.02em;text-wrap:balance;margin:0}
+h2{font-size:clamp(28px,3.4vw,40px);font-weight:600;line-height:1.1}
+h3{font-size:17px;font-weight:600;letter-spacing:-.01em}
+p{margin:0}
+.lede{color:var(--ink-2);max-width:60ch;margin-top:12px}
+section.block{padding-block:88px 24px}
+.sec-head{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.4fr);gap:32px;align-items:end;margin-bottom:40px}
+.cap{font-size:12px;color:var(--ink-3);letter-spacing:.02em}
+svg{display:block}
+
+/* Masthead */
+.mast{background:var(--forest);color:var(--ivory);margin-top:calc(-1 * env(safe-area-inset-top,0px));padding-top:calc(env(safe-area-inset-top,0px) + 72px);padding-bottom:80px}
+.mast-grid{display:grid;grid-template-columns:auto minmax(0,1fr);gap:56px;align-items:center}
+.mast .tile{width:220px;height:220px;border-radius:50px;box-shadow:0 30px 60px -20px rgba(0,0,0,.5)}
+.wm{font-family:var(--display);font-weight:600;letter-spacing:-.025em;line-height:1}
+.wm b{font-weight:600;color:var(--pistachio)}
+.mast .wm{font-size:clamp(56px,8vw,104px)}
+.mast p{color:#B9C4BC;max-width:46ch;margin-top:20px;font-size:17px}
+.mast .meta{display:flex;gap:28px;margin-top:36px;font-size:12px;color:#8FA197;flex-wrap:wrap}
+
+/* Logo section */
+.logo-grid{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:20px}
+.panel{border-radius:16px;padding:28px;display:flex;flex-direction:column;gap:18px;min-width:0}
+.panel .stage{flex:1;display:grid;place-items:center;min-height:220px}
+.on-forest{background:var(--forest);color:var(--ivory)}
+.on-forest .cap{color:#8FA197}
+.on-paper{background:var(--paper);border:1px solid var(--line)}
+.on-pist{background:var(--pistachio)}
+.on-pist .cap{color:#4A5A52}
+.c4{grid-column:span 4}.c5{grid-column:span 5}.c6{grid-column:span 6}.c7{grid-column:span 7}.c8{grid-column:span 8}.c12{grid-column:span 12}
+.lockup{display:flex;align-items:center;gap:18px}
+.lockup .wm{font-size:44px}
+.lockup .ar{font-family:var(--arabic);font-weight:600;font-size:38px;letter-spacing:0}
+.stack{display:flex;flex-direction:column;align-items:center;gap:14px}
+
+/* Signature */
+.sig{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:20px}
+.sig .big{background:var(--forest);border-radius:16px;padding:40px;display:grid;place-items:center}
+.rules{display:grid;gap:14px;align-content:start}
+.rule{background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:20px 22px}
+.rule p{color:var(--ink-2);margin-top:6px;font-size:14px}
+
+/* Clear space */
+.space-stage{position:relative;width:260px;height:260px}
+.space-stage .guide{position:absolute;inset:0;border:1.5px dashed var(--sage);border-radius:4px}
+.space-stage .x{position:absolute;font:600 12px var(--text);color:var(--sage)}
+.min-row{display:flex;align-items:flex-end;gap:28px;flex-wrap:wrap}
+.min-row figure{margin:0;display:flex;flex-direction:column;align-items:center;gap:8px}
+
+/* Colour */
+.swatches{display:grid;grid-template-columns:2.2fr 1.4fr 1.2fr 1fr 1fr;gap:12px}
+.sw{border-radius:16px;padding:20px;min-height:220px;display:flex;flex-direction:column;justify-content:space-between;min-width:0}
+.sw h3{font-size:18px}
+.sw dl{margin:0;font-size:12px;display:grid;grid-template-columns:auto 1fr;gap:2px 12px;font-variant-numeric:tabular-nums}
+.sw dt{opacity:.6}.sw dd{margin:0}
+.sw .role{font-size:13px;margin-top:6px;opacity:.85}
+.ratio{display:flex;height:14px;border-radius:7px;overflow:hidden;margin-top:20px}
+.ratio-legend{display:flex;justify-content:space-between;font-size:12px;color:var(--ink-3);margin-top:8px;font-variant-numeric:tabular-nums;flex-wrap:wrap;gap:8px}
+
+/* Type */
+.type-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
+.type-card{background:var(--paper);border:1px solid var(--line);border-radius:16px;padding:28px;min-width:0}
+.type-card .specimen{font-size:64px;line-height:1;margin:18px 0 14px}
+.type-card p{color:var(--ink-2);font-size:14px}
+.scale{margin-top:20px;display:grid;gap:10px;border-top:1px solid var(--line);padding-top:16px}
+
+/* Misuse */
+.dont-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:20px}
+.dont{background:var(--paper);border:1px solid var(--line);border-radius:16px;padding:24px;display:flex;flex-direction:column;align-items:center;gap:16px;text-align:center}
+.dont .cap{color:#9A5B3C;font-weight:500}
+
+/* Mockups */
+.mock-grid{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:20px}
+.mock{background:var(--stone);border-radius:20px;padding:32px 24px 22px;display:flex;flex-direction:column;align-items:center;gap:18px;min-width:0;overflow:hidden}
+.mock .cap{align-self:flex-start}
+.mock > :first-child{margin-block:auto}
+.phones{display:flex;gap:24px;justify-content:center;flex-wrap:wrap}
+.phone{width:248px;height:520px;border-radius:44px;background:#0E1311;padding:9px;box-shadow:0 30px 50px -28px rgba(23,43,37,.55);flex:none}
+.screen{width:100%;height:100%;border-radius:36px;overflow:hidden;position:relative;font-family:var(--text)}
+.notch{position:absolute;top:10px;left:50%;transform:translateX(-50%);width:76px;height:22px;border-radius:12px;background:#0E1311;z-index:3}
+.status{display:flex;justify-content:space-between;padding:14px 22px 0;font:600 11px var(--text)}
+
+/* home screen */
+.home{background:#3B5A4E}
+.home .status{color:#fff}
+.apps{display:grid;grid-template-columns:repeat(4,1fr);gap:16px 8px;padding:34px 14px 0}
+.app{display:flex;flex-direction:column;align-items:center;gap:5px}
+.app i{width:42px;height:42px;border-radius:11px;display:block}
+.app span{font-size:9px;color:#fff;opacity:.92}
+.dock{position:absolute;left:10px;right:10px;bottom:12px;height:72px;border-radius:26px;background:rgba(255,255,255,.18);display:flex;justify-content:space-around;align-items:center}
+.dock i{width:42px;height:42px;border-radius:12px;display:block}
+
+/* splash */
+.splash{background:var(--forest);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;color:var(--ivory)}
+.splash .wm{font-size:28px}
+.splash small{position:absolute;bottom:26px;font-size:10px;color:#7F948A;letter-spacing:.04em}
+
+/* dashboard */
+.dash{background:var(--ivory);color:var(--ink)}
+.dash .status{color:var(--ink)}
+.dash-in{padding:16px 16px 0;display:grid;gap:10px}
+.dash-top{display:flex;justify-content:space-between;align-items:center}
+.dash-top .hi{font:600 18px var(--display);letter-spacing:-.01em}
+.dash-top .d{font-size:10px;color:var(--ink-3)}
+.wcard{background:var(--forest);color:var(--ivory);border-radius:20px;padding:14px 14px 10px}
+.wcard .lbl{font-size:10px;color:#9FB0A6}
+.wcard .num{font:600 34px/1 var(--display);letter-spacing:-.02em;margin-top:4px}
+.wcard .num small{font-size:13px;font-weight:500;color:#9FB0A6;margin-left:3px}
+.wcard .delta{font-size:10px;color:var(--pistachio);margin-top:4px}
+.wcard svg{margin-top:6px}
+.wcard .goal{display:flex;justify-content:space-between;font-size:9px;color:#9FB0A6;margin-top:2px}
+.wcard .goal b{color:var(--champagne);font-weight:600}
+.minis{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.mini{background:#fff;border-radius:14px;padding:10px}
+.mini .k{font-size:9px;color:var(--ink-3)}
+.mini .v{font:600 15px var(--display);margin-top:2px;font-variant-numeric:tabular-nums}
+.mini .bar{height:4px;border-radius:2px;background:#E6E3D8;margin-top:6px;overflow:hidden}
+.mini .bar i{display:block;height:100%;background:var(--sage)}
+.logrow{background:#fff;border-radius:14px;padding:10px 12px;display:flex;justify-content:space-between;align-items:center;font-size:11px}
+.logrow span{color:var(--ink-3);font-size:10px}
+.tabbar{position:absolute;left:0;right:0;bottom:0;height:58px;background:#fff;border-top:1px solid #ECE8DC;display:flex;justify-content:space-around;align-items:center;padding-bottom:8px}
+.tabbar i{width:18px;height:18px;border-radius:5px;background:#D9D5C9;display:block}
+.tabbar i.on{background:var(--forest)}
+
+/* lock screen */
+.lock{background:#22382F;color:#fff;text-align:center}
+.lock .t{font:600 58px/1 var(--display);margin-top:40px;letter-spacing:-.02em}
+.lock .dt{font-size:12px;opacity:.8;margin-top:4px}
+.notif{position:absolute;left:10px;right:10px;top:200px;background:rgba(244,241,232,.92);color:var(--ink);border-radius:18px;padding:11px 12px;display:flex;gap:10px;text-align:left}
+.notif .ic{width:34px;height:34px;flex:none}
+.notif b{font-size:11px;display:flex;justify-content:space-between}
+.notif b span{font-weight:400;color:var(--ink-3)}
+.notif p{font-size:11px;line-height:1.35;margin-top:2px;color:var(--ink-2)}
+
+/* watch */
+.watch{width:178px;height:212px;border-radius:52px;background:#0E1311;padding:12px;box-shadow:0 26px 40px -24px rgba(23,43,37,.6);position:relative}
+.watch::after{content:"";position:absolute;right:-7px;top:62px;width:8px;height:34px;border-radius:4px;background:#2A302D}
+.wscreen{width:100%;height:100%;border-radius:42px;background:#000;color:var(--ivory);padding:22px 18px;display:flex;flex-direction:column;gap:6px}
+.wscreen .row{display:flex;align-items:center;gap:7px;font-size:10px;color:#9FB0A6}
+.wscreen .n{font:600 40px/1 var(--display);letter-spacing:-.02em}
+.wscreen .n small{font-size:14px;color:#9FB0A6;font-weight:500}
+.wscreen .g{font-size:10px;color:var(--champagne)}
+.wtrack{height:5px;border-radius:3px;background:#24312C;position:relative;margin-top:6px}
+.wtrack i{position:absolute;left:0;top:0;bottom:0;width:72%;border-radius:3px;background:var(--pistachio)}
+.wtrack b{position:absolute;right:-2px;top:-3px;width:11px;height:11px;border-radius:50%;background:var(--champagne)}
+
+/* store */
+.store{width:100%;max-width:420px;background:#fff;border-radius:18px;padding:18px;display:grid;grid-template-columns:auto 1fr auto;gap:14px;align-items:center}
+.store .n{font:600 17px var(--display)}
+.store .s{font-size:12px;color:var(--ink-3)}
+.get{background:var(--forest);color:var(--ivory);font:600 12px var(--text);border-radius:999px;padding:7px 18px}
+.shots{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;width:100%;max-width:420px}
+.shot{aspect-ratio:9/16;border-radius:12px;padding:12px 10px;display:flex;flex-direction:column;justify-content:space-between;max-width:100%}
+.shot p{font:600 13px/1.15 var(--display);letter-spacing:-.01em}
+
+/* instagram */
+.ig{width:100%;max-width:360px;background:#fff;border-radius:18px;padding:16px;display:grid;gap:12px}
+.ig-head{display:flex;align-items:center;gap:12px}
+.ig-av{width:56px;height:56px;border-radius:50%;overflow:hidden;flex:none}
+.ig-head b{font-size:13px}.ig-head p{font-size:11px;color:var(--ink-3)}
+.ig-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:3px}
+.ig-grid div{aspect-ratio:1;display:grid;place-items:center;max-width:100%}
+
+/* card */
+.cards{display:flex;gap:16px;flex-wrap:wrap;justify-content:center}
+.bcard{width:236px;aspect-ratio:85/55;border-radius:8px;box-shadow:0 18px 30px -20px rgba(23,43,37,.5);position:relative;max-width:100%}
+.bcard.front{background:var(--forest);display:grid;place-items:center}
+.bcard.back{background:var(--ivory);padding:18px;display:flex;flex-direction:column;justify-content:space-between}
+.bcard.back b{font:600 14px var(--display)}
+.bcard.back p{font-size:9.5px;color:var(--ink-2);line-height:1.5}
+
+/* merch */
+.merch{display:flex;gap:36px;align-items:flex-end;justify-content:center;flex-wrap:wrap}
+.bottle{width:92px;display:flex;flex-direction:column;align-items:center}
+.bottle .cap-top{width:46px;height:30px;border-radius:10px 10px 4px 4px;background:var(--champagne)}
+.bottle .neck{width:56px;height:14px;background:#122420}
+.bottle .body{width:92px;height:230px;border-radius:26px 26px 22px 22px;background:var(--forest);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;box-shadow:inset -10px 0 0 rgba(0,0,0,.12)}
+.bottle .body .wm{font-size:15px;color:var(--ivory)}
+.tote{width:200px;display:flex;flex-direction:column;align-items:center}
+.tote .handles{width:120px;height:70px;border:9px solid #CFC7B3;border-bottom:0;border-radius:60px 60px 0 0}
+.tote .bag{width:200px;height:210px;background:#E9E2D0;border-radius:4px 4px 10px 10px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;box-shadow:0 20px 30px -24px rgba(23,43,37,.5)}
+.tote .bag .wm{font-size:24px;color:var(--forest)}
+.tote .bag .wm b{color:var(--sage)}
+.tee{width:210px;height:230px;position:relative}
+
+/* website */
+.browser{width:100%;background:#fff;border-radius:14px;overflow:hidden;box-shadow:0 30px 50px -34px rgba(23,43,37,.6)}
+.bar{height:34px;background:#EFECE3;display:flex;align-items:center;gap:6px;padding:0 14px}
+.bar i{width:9px;height:9px;border-radius:50%;background:#D3CEC0;display:block}
+.bar span{margin-left:14px;background:#fff;border-radius:6px;font-size:10px;color:var(--ink-3);padding:3px 12px}
+.site{background:var(--forest);color:var(--ivory);padding:22px 36px 0;display:grid;gap:30px}
+.nav{display:flex;align-items:center;justify-content:space-between;font-size:12px;color:#B9C4BC}
+.nav .brand{display:flex;align-items:center;gap:10px;color:var(--ivory)}
+.nav .brand .wm{font-size:18px}
+.nav ul{display:flex;gap:22px;list-style:none;margin:0;padding:0}
+.hero{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:30px;align-items:end}
+.hero h4{font:600 clamp(26px,3.4vw,42px)/1.05 var(--display);letter-spacing:-.025em;margin:0}
+.hero h4 b{color:var(--pistachio);font-weight:600}
+.hero p{color:#B9C4BC;font-size:13px;margin-top:14px;max-width:40ch}
+.hero .cta{display:inline-block;margin:20px 0 36px;background:var(--champagne);color:var(--forest);font:600 12px var(--text);border-radius:999px;padding:10px 20px}
+.hero-phone{justify-self:center;width:200px;height:250px;border-radius:30px 30px 0 0;background:#0E1311;padding:8px 8px 0}
+.hero-phone .scr{width:100%;height:100%;border-radius:23px 23px 0 0;background:var(--ivory);padding:22px 12px 0}
+
+footer{padding-block:72px 64px;color:var(--ink-3);font-size:12px;border-top:1px solid var(--line);margin-top:72px}
+
+@media (max-width:960px){
+  .sec-head,.sig,.mast-grid,.hero{grid-template-columns:minmax(0,1fr)}
+  .c4,.c5,.c6,.c7,.c8{grid-column:span 12}
+  .swatches{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .swatches .sw:first-child{grid-column:span 2}
+  .type-grid,.dont-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .nav ul{display:none}
+}
+@media (max-width:560px){
+  .type-grid,.dont-grid{grid-template-columns:minmax(0,1fr)}
+  .mast .tile{width:160px;height:160px;border-radius:36px}
+  .lockup .wm{font-size:34px}.lockup .ar{font-size:30px}
+  .site{padding:18px 18px 0}
+}
+@media (prefers-reduced-motion:no-preference){
+  .mast .tile{animation:rise .9s cubic-bezier(.16,1,.3,1) both}
+  @keyframes rise{from{transform:translateY(14px)}to{transform:none}}
+}
+</style>
+
+<!-- Master geometry. Colours come from CSS variables so one drawing serves every colourway. -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <clipPath id="kbox"><rect x="0" y="260" width="1024" height="504"/></clipPath>
+    <g id="kmark">
+      <g transform="translate(-45 0)">
+        <g clip-path="url(#kbox)">
+          <polyline points="340,510 480,650 600,650 800,850" fill="none" style="stroke:var(--k-leg,#C4D4AD)" stroke-width="100" stroke-linejoin="miter"/>
+          <line x1="340" y1="610" x2="760" y2="190" style="stroke:var(--k-main,#F4F1E8)" stroke-width="100"/>
+          <rect x="290" y="260" width="100" height="504" style="fill:var(--k-main,#F4F1E8)"/>
+        </g>
+        <circle cx="860" cy="734" r="30" style="fill:var(--k-dot,#D4B58C)"/>
+      </g>
+    </g>
+  </defs>
+</svg>
+
+<header class="mast">
+  <div class="wrap mast-grid">
+    <div class="tile" data-icon="tile"></div>
+    <div>
+      <div class="wm">Kok <b>Fit</b></div>
+      <p>Visual identity for a premium personal health, fitness and weight-tracking app. The K carries a descending leg for the weight trend and a champagne dot for the goal it is heading to.</p>
+      <div class="meta"><span>Identity guide · v1.0</span><span>November 2026</span><span>Organic Luxury</span></div>
+    </div>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <section class="block" id="logo">
+    <div class="sec-head">
+      <h2>The mark</h2>
+      <p class="lede">A custom K. The stem and arm stay ivory and steady. The pistachio leg steps down the way a weight curve does, and the champagne dot just beyond it marks the goal.</p>
+    </div>
+    <div class="logo-grid">
+      <div class="panel on-forest c5">
+        <div class="stage"><div data-icon="tile" style="width:200px;height:200px;border-radius:45px;box-shadow:0 0 0 1px rgba(244,241,232,.08)"></div></div>
+        <span class="cap">Primary · app icon on Deep Forest</span>
+      </div>
+      <div class="panel on-paper c7">
+        <div class="stage"><div data-icon="mark-ivory" style="width:240px"></div></div>
+        <span class="cap">Symbol on light grounds · Forest letter, Sage leg, Champagne goal</span>
+      </div>
+      <div class="panel on-forest c7">
+        <div class="stage">
+          <div class="lockup"><div data-icon="mark" style="width:96px"></div><div class="wm">Kok <b>Fit</b></div></div>
+        </div>
+        <span class="cap">Horizontal lockup · English</span>
+      </div>
+      <div class="panel on-paper c5">
+        <div class="stage">
+          <div class="lockup" dir="rtl"><div data-icon="mark-ivory" style="width:86px"></div><div class="ar">كوك فِت</div></div>
+        </div>
+        <span class="cap">Horizontal lockup · Arabic</span>
+      </div>
+      <div class="panel on-pist c4">
+        <div class="stage"><div data-icon="mark-mono" style="width:180px"></div></div>
+        <span class="cap">One colour · Forest on Pistachio</span>
+      </div>
+      <div class="panel on-paper c4">
+        <div class="stage"><div class="stack"><div data-icon="tile" style="width:110px;height:110px;border-radius:25px"></div><div class="wm" style="font-size:30px">Kok <b style="color:var(--sage)">Fit</b></div></div></div>
+        <span class="cap">Stacked lockup · store and social</span>
+      </div>
+      <div class="panel on-forest c4">
+        <div class="stage"><div data-icon="mark-white" style="width:180px"></div></div>
+        <span class="cap">Reversed one colour · Ivory, for embossing and print</span>
+      </div>
+    </div>
+  </section>
+
+  <section class="block" id="signature">
+    <div class="sec-head">
+      <h2>The goal dot</h2>
+      <p class="lede">The dot is the identity's signature. Champagne Sand means “goal” everywhere Kok Fit appears, so it stays rare and it always means the same thing.</p>
+    </div>
+    <div class="sig">
+      <div class="big"><div data-icon="mark" style="width:min(100%,380px)"></div></div>
+      <div class="rules">
+        <div class="rule"><h3>Champagne is reserved for goals</h3><p>Use it for the target weight on a chart, a reached milestone, the primary call to action. Never for body text or decoration.</p></div>
+        <div class="rule"><h3>The leg is the trend</h3><p>In product UI, weight curves take the leg's stepped geometry and its pistachio colour: descent, plateau, descent.</p></div>
+        <div class="rule"><h3>The dot never moves</h3><p>Its size, gap and baseline are fixed to the K. It does not animate away, change colour or sit alone as a logo.</p></div>
+        <div class="rule"><h3>Calm, not loud</h3><p>Large fields of Deep Forest and Ivory carry the brand. Pistachio and Champagne are accents, together under 15% of any layout.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="block" id="space">
+    <div class="sec-head">
+      <h2>Clear space and size</h2>
+      <p class="lede">Keep one stem width (x) clear on every side of the symbol. Below 24 px use the app icon rather than the bare symbol; below 16 px the dot may merge, which is acceptable.</p>
+    </div>
+    <div class="logo-grid">
+      <div class="panel on-paper c6">
+        <div class="stage">
+          <div class="space-stage">
+            <div class="guide"></div>
+            <div data-icon="mark-ivory" style="position:absolute;inset:38px"></div>
+            <span class="x" style="top:12px;left:50%">x</span>
+            <span class="x" style="bottom:12px;left:50%">x</span>
+            <span class="x" style="left:14px;top:48%">x</span>
+            <span class="x" style="right:14px;top:48%">x</span>
+          </div>
+        </div>
+        <span class="cap">x = stem width = 1/5 of the K's height</span>
+      </div>
+      <div class="panel on-paper c6">
+        <div class="stage">
+          <div class="min-row">
+            <figure><div data-icon="tile" style="width:96px;height:96px;border-radius:22px"></div><span class="cap">96 px</span></figure>
+            <figure><div data-icon="tile" style="width:48px;height:48px;border-radius:11px"></div><span class="cap">48 px</span></figure>
+            <figure><div data-icon="tile" style="width:32px;height:32px;border-radius:7px"></div><span class="cap">32 px</span></figure>
+            <figure><div data-icon="tile" style="width:24px;height:24px;border-radius:5px"></div><span class="cap">24 px</span></figure>
+            <figure><div data-icon="tile" style="width:16px;height:16px;border-radius:4px"></div><span class="cap">16 px</span></figure>
+          </div>
+        </div>
+        <span class="cap">Minimum: symbol 24 px / 10 mm, app icon 16 px</span>
+      </div>
+    </div>
+  </section>
+
+  <section class="block" id="colour">
+    <div class="sec-head">
+      <h2>Colour</h2>
+      <p class="lede">A deep, quiet base with two soft accents. Proportion matters as much as hue: mostly Forest and Ivory, a little Pistachio, a touch of Champagne.</p>
+    </div>
+    <div class="swatches">
+      <div class="sw" style="background:var(--forest);color:var(--ivory)"><div><h3>Deep Forest</h3><p class="role">Primary ground, icon, headers</p></div><dl><dt>HEX</dt><dd>#172B25</dd><dt>RGB</dt><dd>23 43 37</dd><dt>CMYK</dt><dd>80 45 70 70</dd></dl></div>
+      <div class="sw" style="background:var(--ivory);color:var(--forest);box-shadow:inset 0 0 0 1px var(--line)"><div><h3>Warm Ivory</h3><p class="role">Letter, light ground, text on dark</p></div><dl><dt>HEX</dt><dd>#F4F1E8</dd><dt>RGB</dt><dd>244 241 232</dd><dt>CMYK</dt><dd>3 3 8 0</dd></dl></div>
+      <div class="sw" style="background:var(--pistachio);color:var(--forest)"><div><h3>Soft Pistachio</h3><p class="role">Trend, progress, “Fit”</p></div><dl><dt>HEX</dt><dd>#C4D4AD</dd><dt>RGB</dt><dd>196 212 173</dd><dt>CMYK</dt><dd>24 6 38 0</dd></dl></div>
+      <div class="sw" style="background:var(--sage);color:var(--ivory)"><div><h3>Botanical Sage</h3><p class="role">Leg on light, secondary UI</p></div><dl><dt>HEX</dt><dd>#729583</dd><dt>RGB</dt><dd>114 149 131</dd><dt>CMYK</dt><dd>55 25 48 5</dd></dl></div>
+      <div class="sw" style="background:var(--champagne);color:var(--forest)"><div><h3>Champagne Sand</h3><p class="role">Goals only</p></div><dl><dt>HEX</dt><dd>#D4B58C</dd><dt>RGB</dt><dd>212 181 140</dd><dt>CMYK</dt><dd>16 28 48 0</dd></dl></div>
+    </div>
+    <div class="ratio" aria-label="Colour proportion">
+      <i style="flex:55;background:var(--forest)"></i><i style="flex:28;background:var(--ivory);box-shadow:inset 0 0 0 1px var(--line)"></i><i style="flex:10;background:var(--pistachio)"></i><i style="flex:4;background:var(--sage)"></i><i style="flex:3;background:var(--champagne)"></i>
+    </div>
+    <div class="ratio-legend"><span>Forest 55%</span><span>Ivory 28%</span><span>Pistachio 10%</span><span>Sage 4%</span><span>Champagne 3%</span></div>
+  </section>
+
+  <section class="block" id="type">
+    <div class="sec-head">
+      <h2>Typography</h2>
+      <p class="lede">A soft geometric display face that echoes the K's even strokes, a precise text face for numbers and labels, and a matching Arabic family.</p>
+    </div>
+    <div class="type-grid">
+      <div class="type-card"><span class="cap">Display · wordmark &amp; headings</span><div class="specimen" style="font-family:var(--display);font-weight:600;letter-spacing:-.03em">Urbanist</div><p>Weights 500–700. Tight tracking (−2%) for headlines and big numbers such as weight readings.</p>
+        <div class="scale"><div style="font:600 30px/1.1 var(--display);letter-spacing:-.02em">78.4 kg</div><div style="font:600 18px var(--display)">Weekly progress</div></div></div>
+      <div class="type-card"><span class="cap">Text · UI &amp; data</span><div class="specimen" style="font-family:var(--text);font-weight:500;letter-spacing:-.02em">Inter</div><p>Weights 400–600, tabular figures for logs, kcal and steps. Body 15/24.</p>
+        <div class="scale"><div style="font:500 15px var(--text)">1,640 kcal · 8,214 steps</div><div style="font:400 13px var(--text);color:var(--ink-2)">Weigh-in logged at 7:12 AM</div></div></div>
+      <div class="type-card" dir="rtl"><span class="cap">العربية · العناوين والواجهة</span><div class="specimen" style="font-family:var(--arabic);font-weight:600;font-size:52px">بلكس عربي</div><p style="font-family:var(--arabic)">IBM Plex Sans Arabic بوزن 500–600، متناسق مع Inter في الأرقام والواجهة.</p>
+        <div class="scale"><div style="font:600 26px var(--arabic)">٧٨٫٤ كغ</div><div style="font:500 14px var(--arabic);color:var(--ink-2)">باقي ٠٫٦ كغ لهدف هالأسبوع</div></div></div>
+    </div>
+  </section>
+
+  <section class="block" id="misuse">
+    <div class="sec-head">
+      <h2>Don't</h2>
+      <p class="lede">The mark only works when its proportions and its colour meanings stay intact.</p>
+    </div>
+    <div class="dont-grid">
+      <div class="dont"><div data-icon="tile" style="width:110px;height:110px;border-radius:25px;transform:rotate(-14deg)"></div><span class="cap">Don't rotate or tilt</span></div>
+      <div class="dont"><div data-icon="tile" style="width:150px;height:96px;border-radius:25px"></div><span class="cap">Don't stretch or squash</span></div>
+      <div class="dont"><div data-icon="tile-wrongdot" style="width:110px;height:110px;border-radius:25px"></div><span class="cap">Don't recolour the goal dot</span></div>
+      <div class="dont"><div data-icon="tile-grad" style="width:110px;height:110px;border-radius:25px"></div><span class="cap">Don't add gradients or effects</span></div>
+    </div>
+  </section>
+
+  <section class="block" id="in-use">
+    <div class="sec-head">
+      <h2>In use</h2>
+      <p class="lede">How the identity carries from the home screen into the product, the wrist, the store and the physical world. All names and figures are examples.</p>
+    </div>
+    <div class="mock-grid">
+
+      <div class="mock c12">
+        <div class="phones">
+          <div class="phone"><div class="screen home"><div class="notch"></div>
+            <div class="status"><span>9:41</span><span>●●● 100%</span></div>
+            <div class="apps" id="apps"></div>
+            <div class="dock"><i style="background:#E9E5DA"></i><i style="background:#9DB6AA"></i><i style="background:#F2EDE1"></i><i style="background:#6E8C80"></i></div>
+          </div></div>
+          <div class="phone"><div class="screen splash"><div class="notch"></div>
+            <div data-icon="mark" style="width:120px"></div>
+            <div class="wm">Kok <b>Fit</b></div>
+            <small>YOUR WEIGHT, YOUR PACE</small>
+          </div></div>
+          <div class="phone"><div class="screen dash"><div class="notch"></div>
+            <div class="status"><span>9:41</span><span>100%</span></div>
+            <div class="dash-in">
+              <div class="dash-top"><div><div class="d">Monday, 30 Nov</div><div class="hi">Good morning</div></div><div data-icon="tile" style="width:30px;height:30px;border-radius:8px"></div></div>
+              <div class="wcard">
+                <div class="lbl">Current weight</div>
+                <div class="num">78.4<small>kg</small></div>
+                <div class="delta">−5.6 kg since September</div>
+                <svg viewBox="0 0 200 70" width="100%" aria-hidden="true">
+                  <line x1="0" y1="58" x2="200" y2="58" stroke="#3A5048" stroke-width="1" stroke-dasharray="3 4"/>
+                  <polyline points="4,10 40,24 70,24 104,38 132,38 160,48" fill="none" stroke="#C4D4AD" stroke-width="6" stroke-linejoin="round" stroke-linecap="round"/>
+                  <circle cx="186" cy="58" r="6" fill="#D4B58C"/>
+                </svg>
+                <div class="goal"><span>Sep</span><span>Goal <b>72.0 kg</b> · 6.4 to go</span></div>
+              </div>
+              <div class="minis">
+                <div class="mini"><div class="k">Calories</div><div class="v">1,640</div><div class="bar"><i style="width:74%"></i></div></div>
+                <div class="mini"><div class="k">Steps</div><div class="v">8,214</div><div class="bar"><i style="width:82%"></i></div></div>
+                <div class="mini"><div class="k">Water</div><div class="v">1.8 L</div><div class="bar"><i style="width:60%"></i></div></div>
+              </div>
+              <div class="logrow"><div>Weigh-in<br><span>Today, 7:12 AM</span></div><b>78.4 kg</b></div>
+            </div>
+            <div class="tabbar"><i class="on"></i><i></i><i></i><i></i></div>
+          </div></div>
+          <div class="phone"><div class="screen lock"><div class="notch"></div>
+            <div class="t">9:41</div><div class="dt">Monday 30 November</div>
+            <div class="notif"><div class="ic" data-icon="tile" style="border-radius:9px;overflow:hidden"></div>
+              <div><b>Kok Fit <span>now</span></b><p>Weigh-in logged: 78.4 kg. You're 0.6 kg from this week's goal.</p></div></div>
+          </div></div>
+        </div>
+        <span class="cap">iPhone · home screen, launch screen, today view, notification</span>
+      </div>
+
+      <div class="mock c4">
+        <div class="watch"><div class="wscreen">
+          <div class="row"><div data-icon="tile" style="width:18px;height:18px;border-radius:5px"></div>KOK FIT</div>
+          <div class="n">78.4<small> kg</small></div>
+          <div class="g">0.6 kg to weekly goal</div>
+          <div class="wtrack"><i></i><b></b></div>
+        </div></div>
+        <span class="cap">Apple Watch · complication view</span>
+      </div>
+
+      <div class="mock c8">
+        <div class="store">
+          <div data-icon="tile" style="width:64px;height:64px;border-radius:15px"></div>
+          <div><div class="n">Kok Fit</div><div class="s">Weight, fitness &amp; calories</div><div class="s">Health &amp; Fitness</div></div>
+          <span class="get">Get</span>
+        </div>
+        <div class="shots">
+          <div class="shot" style="background:var(--forest);color:var(--ivory)"><p>See your weight trend, step by step</p><div data-icon="mark" style="width:60%;align-self:center"></div></div>
+          <div class="shot" style="background:var(--pistachio);color:var(--forest)"><p>Every calorie, logged in seconds</p><div style="font:600 26px var(--display);letter-spacing:-.02em">1,640<span style="font-size:11px"> kcal</span></div></div>
+          <div class="shot" style="background:var(--ivory);color:var(--forest);box-shadow:inset 0 0 0 1px var(--line)"><p>A clear goal you can reach</p><div style="display:flex;align-items:center;gap:6px;font:600 20px var(--display)"><i style="width:12px;height:12px;border-radius:50%;background:var(--champagne);display:block"></i>72 kg</div></div>
+        </div>
+        <span class="cap">App Store · listing and screenshots</span>
+      </div>
+
+      <div class="mock c6">
+        <div class="ig">
+          <div class="ig-head"><div class="ig-av" data-icon="tile"></div><div><b>kokfit</b><p>Personal health, weight &amp; fitness. Your pace, your goal.</p></div></div>
+          <div class="ig-grid">
+            <div style="background:var(--forest)"><div data-icon="mark" style="width:62%"></div></div>
+            <div style="background:var(--ivory)"><div style="text-align:center;font:600 22px/1 var(--display);color:var(--forest);letter-spacing:-.02em">−0.6<span style="display:block;font-size:10px;color:var(--ink-3);font-weight:500;margin-top:4px">kg this week</span></div></div>
+            <div style="background:var(--pistachio)"><div style="font:600 13px/1.15 var(--display);color:var(--forest);padding:10px">Plateaus are part of the curve.</div></div>
+            <div style="background:var(--sage)"><div style="font:600 13px/1.15 var(--display);color:var(--ivory);padding:10px">8,000 steps. Every day.</div></div>
+            <div style="background:var(--forest)"><div style="width:22px;height:22px;border-radius:50%;background:var(--champagne)"></div></div>
+            <div style="background:var(--ivory)"><div data-icon="mark-ivory" style="width:58%"></div></div>
+          </div>
+        </div>
+        <span class="cap">Instagram · profile and grid</span>
+      </div>
+
+      <div class="mock c6">
+        <div class="cards">
+          <div class="bcard front"><div data-icon="mark" style="width:42%"></div></div>
+          <div class="bcard back">
+            <div data-icon="mark-ivory" style="width:44px"></div>
+            <div><b>Maya Saleh</b><p>Nutrition Coach<br>maya@kokfit.app · kokfit.app</p></div>
+          </div>
+        </div>
+        <span class="cap">Business card · 85 × 55 mm, front and back</span>
+      </div>
+
+      <div class="mock c5">
+        <div class="merch">
+          <div class="bottle"><div class="cap-top"></div><div class="neck"></div><div class="body"><div data-icon="mark" style="width:62px"></div><div class="wm">Kok <b>Fit</b></div></div></div>
+          <div class="tote"><div class="handles"></div><div class="bag"><div data-icon="mark-ivory" style="width:96px"></div><div class="wm">Kok <b>Fit</b></div></div></div>
+        </div>
+        <span class="cap">Merchandise · water bottle and canvas tote</span>
+      </div>
+
+      <div class="mock c7">
+        <div class="browser">
+          <div class="bar"><i></i><i></i><i></i><span>kokfit.app</span></div>
+          <div class="site">
+            <div class="nav"><div class="brand"><div data-icon="mark" style="width:34px"></div><span class="wm">Kok <b>Fit</b></span></div><ul><li>How it works</li><li>Coaching</li><li>Pricing</li></ul></div>
+            <div class="hero">
+              <div><h4>Lose weight at your pace. <b>See every step.</b></h4><p>Track weight, calories and movement in one calm place, with a goal that stays in sight.</p><span class="cta">Start free</span></div>
+              <div class="hero-phone"><div class="scr">
+                <div style="font:600 11px var(--text);color:var(--ink-3)">Current weight</div>
+                <div style="font:600 30px/1.1 var(--display);color:var(--forest);letter-spacing:-.02em">78.4<span style="font-size:12px"> kg</span></div>
+                <svg viewBox="0 0 200 90" width="100%" style="margin-top:10px" aria-hidden="true"><line x1="0" y1="74" x2="200" y2="74" stroke="#DDD8CA" stroke-dasharray="3 4"/><polyline points="4,12 40,30 70,30 104,48 132,48 160,60" fill="none" stroke="#729583" stroke-width="7" stroke-linejoin="round" stroke-linecap="round"/><circle cx="186" cy="74" r="7" fill="#D4B58C"/></svg>
+              </div></div>
+            </div>
+          </div>
+        </div>
+        <span class="cap">Website · landing page header</span>
+      </div>
+
+    </div>
+  </section>
+
+  <footer>Kok Fit identity guide v1.0 · The wordmark is set in Urbanist as a placeholder until custom lettering is drawn. Mockup names and figures are examples.</footer>
+</main>
+
+<script>
+(function(){
+  const looks = {
+    "tile":        {bg:"#172B25", main:"#F4F1E8", leg:"#C4D4AD", dot:"#D4B58C"},
+    "tile-wrongdot":{bg:"#172B25", main:"#F4F1E8", leg:"#C4D4AD", dot:"#D9534F"},
+    "tile-grad":   {bg:"url(#badgrad)", main:"#F4F1E8", leg:"#C4D4AD", dot:"#D4B58C"},
+    "mark":        {main:"#F4F1E8", leg:"#C4D4AD", dot:"#D4B58C"},
+    "mark-ivory":  {main:"#172B25", leg:"#729583", dot:"#D4B58C"},
+    "mark-mono":   {main:"#172B25", leg:"#172B25", dot:"#172B25"},
+    "mark-white":  {main:"#F4F1E8", leg:"#F4F1E8", dot:"#F4F1E8"}
+  };
+  const VB_MARK = "235 248 622 528";
+  document.querySelectorAll("[data-icon]").forEach(el => {
+    const k = el.dataset.icon, L = looks[k], tile = k.startsWith("tile");
+    const vars = `--k-main:${L.main};--k-leg:${L.leg};--k-dot:${L.dot}`;
+    const grad = k === "tile-grad" ? `<defs><linearGradient id="badgrad" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#3E7A66"/><stop offset="1" stop-color="#0B1512"/></linearGradient></defs>` : "";
+    el.innerHTML = tile
+      ? `<svg viewBox="0 0 1024 1024" width="100%" height="100%" preserveAspectRatio="none" style="${vars}" role="img" aria-label="Kok Fit app icon">${grad}<rect width="1024" height="1024" rx="${el.style.borderRadius ? 0 : 228}" fill="${L.bg}"/><use href="#kmark"/></svg>`
+      : `<svg viewBox="${VB_MARK}" width="100%" style="${vars}" role="img" aria-label="Kok Fit symbol"><use href="#kmark"/></svg>`;
+    if (tile) el.style.overflow = "hidden";
+  });
+  // home-screen neighbours: neutral placeholders around the Kok Fit icon
+  const tones = ["#E9E5DA","#9DB6AA","#C9BBA4","#F2EDE1","#6E8C80","#D8CFC0","#AFC2B6","#ECE4D2","#8BA597","#E2D6C2","#B9C8BE","#F5F1E6","#7D998B","#DCD3C3","#A6BBAE"];
+  const names = ["Mail","Maps","Photos","Notes","Music","Clock","Wallet","Weather","Files","Camera","Podcasts","Books","Health","News","Store"];
+  const apps = document.getElementById("apps");
+  let html = "";
+  for (let i = 0; i < 16; i++) {
+    if (i === 5) { html += `<div class="app"><i data-k style="overflow:hidden"></i><span>Kok Fit</span></div>`; continue; }
+    const j = i > 5 ? i - 1 : i;
+    html += `<div class="app"><i style="background:${tones[j]}"></i><span>${names[j]}</span></div>`;
+  }
+  apps.innerHTML = html;
+  const k = apps.querySelector("[data-k]"); const L = looks.tile;
+  k.innerHTML = `<svg viewBox="0 0 1024 1024" width="100%" height="100%" style="--k-main:${L.main};--k-leg:${L.leg};--k-dot:${L.dot}"><rect width="1024" height="1024" fill="${L.bg}"/><use href="#kmark"/></svg>`;
+})();
+</script>
+
+</body></html>

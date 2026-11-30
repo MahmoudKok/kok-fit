@@ -1,0 +1,16 @@
+# Implementation roadmap
+
+| Stage | Scope |
+| --- | --- |
+| S0.0 | Flutter project and local Git initialization for Android and iOS |
+| S0.1 | App shell, localization foundation, directory structure, and engineering docs |
+| S0.2 | Catalogue and inspect reference repositories, stage supplied identity and launcher assets, and record typography differences |
+| S1.1 | Import the approved V1 scope, implement the theme foundation and development preview, and record approved typography |
+| S1.2 | Integrate approved font files after checking licenses, weights, glyph coverage, and mixed-script rendering |
+| S1.4 | Implement the approved reusable controls and preview them in the development gallery |
+| S2.1 | Ship the app shell with four stateful tabs, a central Add entry point, and debug gallery access |
+| S2.2 | Connect the central Add action to the quick logging menu |
+| After S2.2 | Deliver confirmed logging and tracking slices with the storage and migrations each slice needs |
+| Before release | Verify offline behavior, historical data integrity, Arabic and English, accessibility, and the supported device layouts |
+
+Bring in stack packages when their first real use lands. Analytics and local reminders are in V1. Their delivery order remains open.
