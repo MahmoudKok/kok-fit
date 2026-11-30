@@ -322,5 +322,12 @@
   "log_quantity": "الكمية",
   "log_quantity_unit": "وحدة الكمية",
   "log_price": "السعر",
-  "log_currency": "رمز العملة (مثل USD)"
+  "log_currency": "رمز العملة (مثل USD)",
+  "log_activity_name": "اسم النشاط",
+  "log_burned": "السعرات المحروقة تقديريًا (سعرة)",
+  "log_distance": "المسافة (كم)",
+  "log_intensity": "شدّة النشاط",
+  "log_intensity_light": "خفيفة",
+  "log_intensity_moderate": "متوسطة",
+  "log_intensity_vigorous": "عالية"
 }

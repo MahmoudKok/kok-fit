@@ -322,5 +322,12 @@
   "log_quantity": "Quantity",
   "log_quantity_unit": "Quantity unit",
   "log_price": "Price",
-  "log_currency": "Currency code (e.g. USD)"
+  "log_currency": "Currency code (e.g. USD)",
+  "log_activity_name": "Activity name",
+  "log_burned": "Estimated calories burned (kcal)",
+  "log_distance": "Distance (km)",
+  "log_intensity": "Intensity",
+  "log_intensity_light": "Light",
+  "log_intensity_moderate": "Moderate",
+  "log_intensity_vigorous": "Vigorous"
 }

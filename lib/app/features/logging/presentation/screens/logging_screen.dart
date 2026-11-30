@@ -5,7 +5,6 @@ import 'package:go_router/go_router.dart';
 import '../../../../../generated/locale_keys.g.dart';
 import '../../../../../src/core/widgets/kok_button.dart';
 import '../../../../../src/core/widgets/kok_selection.dart';
-import '../../../../../src/core/widgets/kok_surfaces.dart';
 import '../../../../../src/resources/icons/kok_icons.dart';
 import '../../../../../src/resources/theme/kok_tokens.dart';
 import '../logging_kind.dart';
@@ -111,21 +110,5 @@ class _LoggingScreenState extends State<LoggingScreen> {
         ),
       ),
     ),
-  );
-}
-
-class PendingLoggingEditor extends StatelessWidget {
-  const PendingLoggingEditor({super.key, required this.kind});
-
-  final LoggingKind kind;
-
-  @override
-  Widget build(BuildContext context) => ListView(
-    padding: const EdgeInsets.all(KokLayout.screenPadding),
-    children: [
-      KokSurfaceCard(child: KokSectionHeader(
-        title: context.tr(kind.labelKey), description: context.tr(LocaleKeys.log_preview),
-      )),
-    ],
   );
 }

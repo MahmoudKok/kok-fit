@@ -1,6 +1,8 @@
 import 'package:get_it/get_it.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
+import '../../../app/features/activity/data/repositories/drift_activity_repository.dart';
+import '../../../app/features/activity/domain/repositories/activity_repository.dart';
 import '../../../app/features/nutrition/data/repositories/drift_meal_repository.dart';
 import '../../../app/features/nutrition/domain/repositories/meal_repository.dart';
 import '../../../app/features/settings/data/datasources/shared_preferences_settings_local_data_source.dart';
@@ -24,6 +26,9 @@ void configurationDependencies() {
   );
   sl.registerLazySingleton<MealRepository>(
     () => DriftMealRepository(sl<KokDatabase>()),
+  );
+  sl.registerLazySingleton<ActivityRepository>(
+    () => DriftActivityRepository(sl<KokDatabase>()),
   );
   sl.registerLazySingleton<SharedPreferencesAsync>(SharedPreferencesAsync.new);
   sl.registerLazySingleton<BaseSettingsRepository>(

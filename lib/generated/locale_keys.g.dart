@@ -325,4 +325,11 @@ abstract final class LocaleKeys {
   static const String log_quantity_unit = 'log_quantity_unit';
   static const String log_price = 'log_price';
   static const String log_currency = 'log_currency';
+  static const String log_activity_name = 'log_activity_name';
+  static const String log_burned = 'log_burned';
+  static const String log_distance = 'log_distance';
+  static const String log_intensity = 'log_intensity';
+  static const String log_intensity_light = 'log_intensity_light';
+  static const String log_intensity_moderate = 'log_intensity_moderate';
+  static const String log_intensity_vigorous = 'log_intensity_vigorous';
 }

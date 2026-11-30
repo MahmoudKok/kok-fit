@@ -3,6 +3,8 @@ import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 
 import '../src/core/di/service_locator.dart';
+import 'features/activity/domain/repositories/activity_repository.dart';
+import 'features/activity/presentation/screens/activity_editor.dart';
 import 'features/dashboard/presentation/screens/daily_overview_screen.dart';
 import 'features/design_system/presentation/screens/theme_preview_screen.dart';
 import 'features/logging/presentation/logging_kind.dart';
@@ -73,7 +75,12 @@ GoRouter createAppRouter() {
                 onComplete: onComplete,
                 onSaving: onSaving,
               ),
-              _ => PendingLoggingEditor(kind: kind),
+              LoggingKind.activity => ActivityEditor(
+                repository: sl<ActivityRepository>(),
+                request: request,
+                onComplete: onComplete,
+                onSaving: onSaving,
+              ),
             },
           ),
         ),
