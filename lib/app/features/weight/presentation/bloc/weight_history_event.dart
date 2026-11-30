@@ -1,0 +1,1 @@
+enum WeightHistoryEvent { watch }

@@ -298,5 +298,16 @@
   "selectors_reset": "مسح الاختيار",
   "selectors_long_label": "عرض اسم طويل",
   "selectors_long_meal": "شوربة عدس منزلية مع عصير الليمون",
-  "selectors_long_activity": "مشي طويل على ضفة النهر بعد الظهر"
+  "selectors_long_activity": "مشي طويل على ضفة النهر بعد الظهر",
+  "log_invalid": "تحقّق من حقول السجل وحاول مجددًا.",
+  "log_missing": "هذا السجل غير موجود.",
+  "log_storage_error": "تعذّر الوصول إلى سجلاتك.",
+  "log_retry": "حاول مجددًا",
+  "log_save": "حفظ السجل",
+  "log_delete": "حذف السجل",
+  "log_delete_question": "هل تريد حذف هذا السجل نهائيًا؟",
+  "log_note": "ملاحظة (اختيارية)",
+  "log_edit": "تعديل السجل",
+  "log_empty": "لا توجد سجلات بعد",
+  "log_weight_history": "سجل الوزن"
 }

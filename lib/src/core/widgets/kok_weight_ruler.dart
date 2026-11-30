@@ -34,6 +34,9 @@ class KokWeightRuler extends StatefulWidget {
     this.feedback,
     this.header,
     this.enabled = true,
+    this.requireSelection = false,
+    this.title,
+    this.footer,
   }) : assert(minimumKilograms > 0),
        assert(maximumKilograms - minimumKilograms >= 0.1 - 1e-9),
        assert(kilograms >= minimumKilograms && kilograms <= maximumKilograms);
@@ -49,6 +52,9 @@ class KokWeightRuler extends StatefulWidget {
   final String? feedback;
   final Widget? header;
   final bool enabled;
+  final bool requireSelection;
+  final String? title;
+  final Widget? footer;
 
   @override
   State<KokWeightRuler> createState() => _KokWeightRulerState();
@@ -61,6 +67,7 @@ class _KokWeightRulerState extends State<KokWeightRuler> {
   int _lastHaptic = -50;
   bool _editing = false;
   bool _invalid = false;
+  bool _selected = false;
   bool _needsEntrySync = true;
   late double _kilograms;
   late KokWeightScale _scale;
@@ -160,10 +167,11 @@ class _KokWeightRulerState extends State<KokWeightRuler> {
     final bounded = _scale.clampIndex(index);
     final kilograms = commitExact || bounded != _index ? _scale.kilogramsAt(bounded) : _kilograms;
     final changed = kilograms != _kilograms;
-    if (!changed && !_invalid) return;
+    if (!changed && !_invalid && (!commitExact || _selected)) return;
     setState(() {
       _kilograms = kilograms;
       _invalid = false;
+      _selected = true;
     });
     if (!_editing) _writeEntry();
     if (changed) {
@@ -275,7 +283,7 @@ class _KokWeightRulerState extends State<KokWeightRuler> {
                 Semantics(
                   header: true,
                   child: Text(
-                    context.tr(LocaleKeys.weight_ruler_today),
+                    widget.title ?? context.tr(LocaleKeys.weight_ruler_today),
                     textAlign: TextAlign.center,
                     style: theme.textTheme.titleLarge,
                   ),
@@ -323,14 +331,20 @@ class _KokWeightRulerState extends State<KokWeightRuler> {
                   const SizedBox(height: KokSpace.s24),
                   _buildComparison(context, previous, arabic),
                 ],
+                if (widget.footer != null) ...[
+                  const SizedBox(height: KokSpace.s20),
+                  widget.footer!,
+                ],
                 if (widget.onSave != null) ...[
                   const SizedBox(height: KokSpace.s20),
                   KokButton(
                     label: context.tr(LocaleKeys.weight_ruler_save),
-                    onPressed: !widget.enabled
+                    onPressed: !widget.enabled || (widget.requireSelection && !_selected && !_editing)
                         ? null
                         : () {
-                            if (_commitEntry()) widget.onSave?.call(_kilograms);
+                            if (_commitEntry() && (!widget.requireSelection || _selected)) {
+                              widget.onSave?.call(_kilograms);
+                            }
                           },
                   ),
                 ],
@@ -388,7 +402,14 @@ class _KokWeightRulerState extends State<KokWeightRuler> {
                   textDirection: TextDirection.ltr,
                   keyboardType: const TextInputType.numberWithOptions(decimal: true),
                   textInputAction: TextInputAction.done,
-                  onChanged: (_) => _editing = true,
+                  onChanged: (_) {
+                    if (_editing) return;
+                    if (widget.requireSelection && !_selected) {
+                      setState(() => _editing = true);
+                    } else {
+                      _editing = true;
+                    }
+                  },
                   onSubmitted: (_) => _commitEntry(),
                   style: FontManager.style(KokTypeRole.metric, isArabic: arabic).copyWith(
                     fontSize: 19,

@@ -2,12 +2,17 @@ import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 
+import '../src/core/di/service_locator.dart';
 import 'features/dashboard/presentation/screens/daily_overview_screen.dart';
 import 'features/design_system/presentation/screens/theme_preview_screen.dart';
 import 'features/logging/presentation/logging_kind.dart';
-import 'features/logging/presentation/screens/logging_placeholder_screen.dart';
+import 'features/logging/presentation/logging_request.dart';
+import 'features/logging/presentation/screens/logging_screen.dart';
 import 'features/navigation/presentation/main_shell.dart';
 import 'features/navigation/presentation/tab_placeholder_screen.dart';
+import 'features/weight/domain/repositories/weight_repository.dart';
+import 'features/weight/presentation/screens/weight_editor.dart';
+import 'features/weight/presentation/screens/weight_history_screen.dart';
 
 GoRouter createAppRouter() {
   final rootNavigatorKey = GlobalKey<NavigatorState>();
@@ -49,8 +54,25 @@ GoRouter createAppRouter() {
       for (final kind in LoggingKind.values)
         GoRoute(
           path: kind.path,
-          builder: (_, _) => LoggingPlaceholderScreen(kind: kind),
+          builder: (_, state) => LoggingScreen(
+            kind: kind,
+            request: state.extra is LoggingRequest
+                ? state.extra! as LoggingRequest : const LoggingRequest(),
+            buildEditor: (kind, request, onComplete, onSaving) => switch (kind) {
+              LoggingKind.weight => WeightEditor(
+                repository: sl<WeightRepository>(),
+                request: request,
+                onComplete: onComplete,
+                onSaving: onSaving,
+              ),
+              _ => PendingLoggingEditor(kind: kind),
+            },
+          ),
         ),
+      GoRoute(
+        path: weightHistoryPath,
+        builder: (_, _) => WeightHistoryScreen(repository: sl<WeightRepository>()),
+      ),
     ],
   );
 }

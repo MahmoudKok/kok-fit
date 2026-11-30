@@ -298,5 +298,16 @@
   "selectors_reset": "Reset selection",
   "selectors_long_label": "Show a long label",
   "selectors_long_meal": "Homemade lentil soup with lemon",
-  "selectors_long_activity": "Long afternoon walk along the river"
+  "selectors_long_activity": "Long afternoon walk along the river",
+  "log_invalid": "Check the record fields and try again.",
+  "log_missing": "This record no longer exists.",
+  "log_storage_error": "Could not access your records.",
+  "log_retry": "Try again",
+  "log_save": "Save record",
+  "log_delete": "Delete record",
+  "log_delete_question": "Permanently delete this record?",
+  "log_note": "Note (optional)",
+  "log_edit": "Edit record",
+  "log_empty": "No records yet",
+  "log_weight_history": "Weight history"
 }

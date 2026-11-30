@@ -301,4 +301,15 @@ abstract final class LocaleKeys {
   static const String selectors_long_label = 'selectors_long_label';
   static const String selectors_long_meal = 'selectors_long_meal';
   static const String selectors_long_activity = 'selectors_long_activity';
+  static const String log_invalid = 'log_invalid';
+  static const String log_missing = 'log_missing';
+  static const String log_storage_error = 'log_storage_error';
+  static const String log_retry = 'log_retry';
+  static const String log_save = 'log_save';
+  static const String log_delete = 'log_delete';
+  static const String log_delete_question = 'log_delete_question';
+  static const String log_note = 'log_note';
+  static const String log_edit = 'log_edit';
+  static const String log_empty = 'log_empty';
+  static const String log_weight_history = 'log_weight_history';
 }
