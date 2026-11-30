@@ -6,6 +6,8 @@ import '../../../app/features/activity/domain/repositories/activity_repository.d
 import '../../../app/features/dashboard/domain/health_feed.dart';
 import '../../../app/features/nutrition/data/repositories/drift_meal_repository.dart';
 import '../../../app/features/nutrition/domain/repositories/meal_repository.dart';
+import '../../../app/features/profile/data/repositories/drift_profile_repository.dart';
+import '../../../app/features/profile/domain/repositories/profile_repository.dart';
 import '../../../app/features/settings/data/datasources/shared_preferences_settings_local_data_source.dart';
 import '../../../app/features/settings/data/repositories/settings_repository_impl.dart';
 import '../../../app/features/settings/domain/repositories/base_settings_repository.dart';
@@ -24,6 +26,9 @@ void configurationDependencies() {
   );
   sl.registerLazySingleton<WeightRepository>(
     () => DriftWeightRepository(sl<KokDatabase>()),
+  );
+  sl.registerLazySingleton<ProfileRepository>(
+    () => DriftProfileRepository(sl<KokDatabase>(), sl<WeightRepository>()),
   );
   sl.registerLazySingleton<MealRepository>(
     () => DriftMealRepository(sl<KokDatabase>()),

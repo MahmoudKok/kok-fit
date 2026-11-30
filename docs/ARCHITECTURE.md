@@ -24,10 +24,11 @@ Use constructor injection for dependencies. The current GetIt registrations are 
 - `measured_at`, `created_at`, and `updated_at` store Unix milliseconds and decode as UTC. Writers supply all three timestamps. Set both audit timestamps on creation, then preserve `created_at` and advance `updated_at` on edits.
 - Capture the measurement's original `local_date` as ASCII `YYYY-MM-DD` and its signed `utc_offset_minutes` east of UTC. Group by the stored date so travel or a device timezone change preserves the original calendar day. `measured_at` and `local_date` have separate non-unique indexes, so a day can contain multiple measurements.
 - Meals and activities use the same time and date conventions. Both tables index occurrence and original calendar date. Calories and duration use whole units. Meal macros use milligrams, quantities and prices use thousandths, and activity distance uses metres. The repositories preserve nullable fields as unknown and retain the category label captured when the record's category was chosen.
+- `personal_profiles` holds at most one explicitly created profile. Height uses whole millimetres and initial weight uses whole grams. Both can be unknown. Birth and journey start dates use calendar text in `YYYY-MM-DD` form. Current weight comes from the latest weight measurement.
 
 ### Migrations
 
-Fresh installations create the current schema in a transaction. The v1-to-v2 upgrade adds meals and custom categories, and v2-to-v3 adds activity. An upgrade from v1 applies both steps in one transaction. Unsupported version changes fail. Verify each upgrade path against representative historical data before release.
+Fresh installations create the current schema in a transaction. The v1-to-v2 upgrade adds meals and custom categories, v2-to-v3 adds activity, and v3-to-v4 adds the empty profile table. Upgrades apply the missing steps in one transaction. Unsupported version changes fail. Verify each upgrade path against representative historical data before release.
 
 After changing the schema, run `flutter pub get` if dependencies changed, then run `dart run build_runner build`. Export the versioned schema with `dart run drift_dev schema dump lib/src/core/database/kok_database.dart docs/database`. Commit the generated database code and the new snapshot alongside the existing snapshots.
 

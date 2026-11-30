@@ -1,3 +1,4 @@
+import 'dart:async';
 import 'dart:convert';
 import 'dart:io';
 
@@ -11,6 +12,8 @@ import 'package:kok_fit/app/features/logging/domain/record_category.dart';
 import 'package:kok_fit/app/features/logging/domain/record_time.dart';
 import 'package:kok_fit/app/features/nutrition/data/repositories/drift_meal_repository.dart';
 import 'package:kok_fit/app/features/nutrition/domain/entities/meal.dart';
+import 'package:kok_fit/app/features/profile/data/repositories/drift_profile_repository.dart';
+import 'package:kok_fit/app/features/profile/domain/entities/personal_profile.dart';
 import 'package:kok_fit/app/features/weight/data/repositories/drift_weight_repository.dart';
 import 'package:kok_fit/app/features/weight/domain/entities/weight_measurement.dart';
 import 'package:kok_fit/src/core/database/kok_database.dart' show KokDatabase;
@@ -19,8 +22,8 @@ final _time = RecordTime(DateTime.utc(2026, 11, 29, 23), 120);
 final _clock = DateTime.utc(2026, 12, 1);
 
 void main() {
-  for (final version in [1, 2]) {
-    test('upgrades v$version to v3 and retains its historical records', () async {
+  for (final version in [1, 2, 3]) {
+    test('upgrades v$version to v4 and retains its historical records', () async {
       final snapshot = jsonDecode(File('docs/database/drift_schema_v$version.json').readAsStringSync())
           as Map<String, dynamic>;
       final db = KokDatabase(NativeDatabase.memory(setup: (raw) {
@@ -35,12 +38,22 @@ void main() {
             (id, weight_grams, note, measured_at, local_date, utc_offset_minutes, created_at, updated_at)
           VALUES (7, 70453, 'historical', $instant, '2026-11-30', 120, $instant, $instant)
         ''');
-        if (version == 2) {
+        if (version >= 2) {
+          raw.execute("INSERT INTO health_categories (kind, label) VALUES ('meal', 'Homemade')");
           raw.execute('''
             INSERT INTO meal_records
               (id, name, category_id, category_label, calories, occurred_at,
                local_date, utc_offset_minutes, created_at, updated_at)
             VALUES (9, 'Soup', 'lunch', 'Lunch', NULL, $instant, '2026-11-30', 120, $instant, $instant)
+          ''');
+        }
+        if (version >= 3) {
+          raw.execute('''
+            INSERT INTO activity_records
+              (id, name, category_id, category_label, duration_minutes, occurred_at,
+               local_date, utc_offset_minutes, created_at, updated_at)
+            VALUES (11, 'Walk', 'walking', 'Walking', 35, $instant,
+                    '2026-11-30', 120, $instant, $instant)
           ''');
         }
         raw.execute('PRAGMA user_version = $version');
@@ -52,12 +65,20 @@ void main() {
       expect(weight.draft.time, _time);
       expect(weight.localDate, '2026-11-30');
       expect(weight.createdAt, _time.utc);
-      if (version == 2) {
-        final meal = await DriftMealRepository(db).read(9);
+      if (version >= 2) {
+        final meals = DriftMealRepository(db);
+        final meal = await meals.read(9);
         expect(meal.draft.category.label, 'Lunch');
         expect(meal.draft.calories, isNull);
+        expect((await meals.categories.watch().first).single.label, 'Homemade');
       }
       final activities = DriftActivityRepository(db);
+      if (version >= 3) {
+        expect((await activities.read(11)).draft.durationMinutes, 35);
+      }
+      final profiles = DriftProfileRepository(db, DriftWeightRepository(db));
+      expect(await profiles.read(), isNull);
+      expect(await profiles.watchCurrentWeightGrams().first, 70453);
       final id = await activities.create(ActivityDraft(
         name: 'Walk', category: RecordCategory('walking', 'Walking'),
         durationMinutes: 20, caloriesBurned: 0, time: _time,
@@ -72,6 +93,63 @@ void main() {
       ]));
     });
   }
+
+  test('profile changes preserve calendar dates and follow recorded weight', () async {
+    final db = KokDatabase(NativeDatabase.memory());
+    final weights = DriftWeightRepository(db);
+    final repository = DriftProfileRepository(db, weights);
+    final profiles = StreamIterator(repository.watch());
+    final currentWeight = StreamIterator(repository.watchCurrentWeightGrams());
+    addTearDown(() async {
+      await profiles.cancel();
+      await currentWeight.cancel();
+      await db.close();
+    });
+
+    expect(await profiles.moveNext(), isTrue);
+    expect(profiles.current, isNull);
+    final initial = PersonalProfile(
+      name: 'Sam',
+      dateOfBirth: '2000-02-29',
+      heightMillimetres: 1745,
+      initialWeightGrams: 71234,
+      journeyStartDate: '2026-11-30',
+      biologicalSex: BiologicalSex.female,
+      activityLevel: ProfileActivityLevel.lightlyActive,
+      preferredWeightUnit: ProfileWeightUnit.kilograms,
+      preferredHeightUnit: ProfileHeightUnit.centimetres,
+      localPictureReference: 'profile/avatar.jpg',
+    );
+    await repository.create(initial);
+    expect(await profiles.moveNext(), isTrue);
+    expect(profiles.current, initial);
+    expect(profiles.current?.preferredCurrency, 'SYP');
+    expect(await currentWeight.moveNext(), isTrue);
+    expect(currentWeight.current, isNull);
+
+    final weightId = await weights.create(WeightDraft(grams: 70912, time: _time));
+    expect(await currentWeight.moveNext(), isTrue);
+    expect(currentWeight.current, 70912);
+
+    final updated = PersonalProfile(
+      name: initial.name,
+      dateOfBirth: initial.dateOfBirth,
+      heightMillimetres: initial.heightMillimetres,
+      initialWeightGrams: initial.initialWeightGrams,
+      journeyStartDate: initial.journeyStartDate,
+      preferredWeightUnit: ProfileWeightUnit.pounds,
+      preferredHeightUnit: ProfileHeightUnit.feetAndInches,
+    );
+    await expectLater(repository.create(updated), throwsA(isA<RecordFailure>()));
+    expect(await repository.read(), initial);
+    await repository.update(updated);
+    expect(await profiles.moveNext(), isTrue);
+    expect(profiles.current, updated);
+
+    await weights.delete(weightId);
+    expect(await currentWeight.moveNext(), isTrue);
+    expect(currentWeight.current, isNull);
+  });
 
   test('fresh database preserves null, zero and historical category labels', () async {
     final db = KokDatabase(NativeDatabase.memory());

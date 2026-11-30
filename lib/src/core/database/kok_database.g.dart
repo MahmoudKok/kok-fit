@@ -2634,6 +2634,781 @@ class ActivityRecordsCompanion extends UpdateCompanion<ActivityRecord> {
   }
 }
 
+class $PersonalProfilesTable extends PersonalProfiles
+    with TableInfo<$PersonalProfilesTable, PersonalProfileRow> {
+  @override
+  final GeneratedDatabase attachedDatabase;
+  final String? _alias;
+  $PersonalProfilesTable(this.attachedDatabase, [this._alias]);
+  static const VerificationMeta _idMeta = const VerificationMeta('id');
+  @override
+  late final GeneratedColumn<int> id = GeneratedColumn<int>(
+    'id',
+    aliasedName,
+    false,
+    type: DriftSqlType.int,
+    requiredDuringInsert: false,
+  );
+  static const VerificationMeta _nameMeta = const VerificationMeta('name');
+  @override
+  late final GeneratedColumn<String> name = GeneratedColumn<String>(
+    'name',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _dateOfBirthMeta = const VerificationMeta(
+    'dateOfBirth',
+  );
+  @override
+  late final GeneratedColumn<String> dateOfBirth = GeneratedColumn<String>(
+    'date_of_birth',
+    aliasedName,
+    true,
+    type: DriftSqlType.string,
+    requiredDuringInsert: false,
+  );
+  static const VerificationMeta _heightMillimetresMeta = const VerificationMeta(
+    'heightMillimetres',
+  );
+  @override
+  late final GeneratedColumn<int> heightMillimetres = GeneratedColumn<int>(
+    'height_millimetres',
+    aliasedName,
+    true,
+    type: DriftSqlType.int,
+    requiredDuringInsert: false,
+  );
+  static const VerificationMeta _initialWeightGramsMeta =
+      const VerificationMeta('initialWeightGrams');
+  @override
+  late final GeneratedColumn<int> initialWeightGrams = GeneratedColumn<int>(
+    'initial_weight_grams',
+    aliasedName,
+    true,
+    type: DriftSqlType.int,
+    requiredDuringInsert: false,
+  );
+  static const VerificationMeta _journeyStartDateMeta = const VerificationMeta(
+    'journeyStartDate',
+  );
+  @override
+  late final GeneratedColumn<String> journeyStartDate = GeneratedColumn<String>(
+    'journey_start_date',
+    aliasedName,
+    true,
+    type: DriftSqlType.string,
+    requiredDuringInsert: false,
+  );
+  static const VerificationMeta _biologicalSexMeta = const VerificationMeta(
+    'biologicalSex',
+  );
+  @override
+  late final GeneratedColumn<String> biologicalSex = GeneratedColumn<String>(
+    'biological_sex',
+    aliasedName,
+    true,
+    type: DriftSqlType.string,
+    requiredDuringInsert: false,
+  );
+  static const VerificationMeta _activityLevelMeta = const VerificationMeta(
+    'activityLevel',
+  );
+  @override
+  late final GeneratedColumn<String> activityLevel = GeneratedColumn<String>(
+    'activity_level',
+    aliasedName,
+    true,
+    type: DriftSqlType.string,
+    requiredDuringInsert: false,
+  );
+  static const VerificationMeta _preferredWeightUnitMeta =
+      const VerificationMeta('preferredWeightUnit');
+  @override
+  late final GeneratedColumn<String> preferredWeightUnit =
+      GeneratedColumn<String>(
+        'preferred_weight_unit',
+        aliasedName,
+        false,
+        type: DriftSqlType.string,
+        requiredDuringInsert: true,
+      );
+  static const VerificationMeta _preferredHeightUnitMeta =
+      const VerificationMeta('preferredHeightUnit');
+  @override
+  late final GeneratedColumn<String> preferredHeightUnit =
+      GeneratedColumn<String>(
+        'preferred_height_unit',
+        aliasedName,
+        false,
+        type: DriftSqlType.string,
+        requiredDuringInsert: true,
+      );
+  static const VerificationMeta _preferredCurrencyMeta = const VerificationMeta(
+    'preferredCurrency',
+  );
+  @override
+  late final GeneratedColumn<String> preferredCurrency =
+      GeneratedColumn<String>(
+        'preferred_currency',
+        aliasedName,
+        false,
+        type: DriftSqlType.string,
+        requiredDuringInsert: false,
+        defaultValue: const Constant('SYP'),
+      );
+  static const VerificationMeta _localPictureReferenceMeta =
+      const VerificationMeta('localPictureReference');
+  @override
+  late final GeneratedColumn<String> localPictureReference =
+      GeneratedColumn<String>(
+        'local_picture_reference',
+        aliasedName,
+        true,
+        type: DriftSqlType.string,
+        requiredDuringInsert: false,
+      );
+  @override
+  List<GeneratedColumn> get $columns => [
+    id,
+    name,
+    dateOfBirth,
+    heightMillimetres,
+    initialWeightGrams,
+    journeyStartDate,
+    biologicalSex,
+    activityLevel,
+    preferredWeightUnit,
+    preferredHeightUnit,
+    preferredCurrency,
+    localPictureReference,
+  ];
+  @override
+  String get aliasedName => _alias ?? actualTableName;
+  @override
+  String get actualTableName => $name;
+  static const String $name = 'personal_profiles';
+  @override
+  VerificationContext validateIntegrity(
+    Insertable<PersonalProfileRow> instance, {
+    bool isInserting = false,
+  }) {
+    final context = VerificationContext();
+    final data = instance.toColumns(true);
+    if (data.containsKey('id')) {
+      context.handle(_idMeta, id.isAcceptableOrUnknown(data['id']!, _idMeta));
+    }
+    if (data.containsKey('name')) {
+      context.handle(
+        _nameMeta,
+        name.isAcceptableOrUnknown(data['name']!, _nameMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_nameMeta);
+    }
+    if (data.containsKey('date_of_birth')) {
+      context.handle(
+        _dateOfBirthMeta,
+        dateOfBirth.isAcceptableOrUnknown(
+          data['date_of_birth']!,
+          _dateOfBirthMeta,
+        ),
+      );
+    }
+    if (data.containsKey('height_millimetres')) {
+      context.handle(
+        _heightMillimetresMeta,
+        heightMillimetres.isAcceptableOrUnknown(
+          data['height_millimetres']!,
+          _heightMillimetresMeta,
+        ),
+      );
+    }
+    if (data.containsKey('initial_weight_grams')) {
+      context.handle(
+        _initialWeightGramsMeta,
+        initialWeightGrams.isAcceptableOrUnknown(
+          data['initial_weight_grams']!,
+          _initialWeightGramsMeta,
+        ),
+      );
+    }
+    if (data.containsKey('journey_start_date')) {
+      context.handle(
+        _journeyStartDateMeta,
+        journeyStartDate.isAcceptableOrUnknown(
+          data['journey_start_date']!,
+          _journeyStartDateMeta,
+        ),
+      );
+    }
+    if (data.containsKey('biological_sex')) {
+      context.handle(
+        _biologicalSexMeta,
+        biologicalSex.isAcceptableOrUnknown(
+          data['biological_sex']!,
+          _biologicalSexMeta,
+        ),
+      );
+    }
+    if (data.containsKey('activity_level')) {
+      context.handle(
+        _activityLevelMeta,
+        activityLevel.isAcceptableOrUnknown(
+          data['activity_level']!,
+          _activityLevelMeta,
+        ),
+      );
+    }
+    if (data.containsKey('preferred_weight_unit')) {
+      context.handle(
+        _preferredWeightUnitMeta,
+        preferredWeightUnit.isAcceptableOrUnknown(
+          data['preferred_weight_unit']!,
+          _preferredWeightUnitMeta,
+        ),
+      );
+    } else if (isInserting) {
+      context.missing(_preferredWeightUnitMeta);
+    }
+    if (data.containsKey('preferred_height_unit')) {
+      context.handle(
+        _preferredHeightUnitMeta,
+        preferredHeightUnit.isAcceptableOrUnknown(
+          data['preferred_height_unit']!,
+          _preferredHeightUnitMeta,
+        ),
+      );
+    } else if (isInserting) {
+      context.missing(_preferredHeightUnitMeta);
+    }
+    if (data.containsKey('preferred_currency')) {
+      context.handle(
+        _preferredCurrencyMeta,
+        preferredCurrency.isAcceptableOrUnknown(
+          data['preferred_currency']!,
+          _preferredCurrencyMeta,
+        ),
+      );
+    }
+    if (data.containsKey('local_picture_reference')) {
+      context.handle(
+        _localPictureReferenceMeta,
+        localPictureReference.isAcceptableOrUnknown(
+          data['local_picture_reference']!,
+          _localPictureReferenceMeta,
+        ),
+      );
+    }
+    return context;
+  }
+
+  @override
+  Set<GeneratedColumn> get $primaryKey => {id};
+  @override
+  PersonalProfileRow map(Map<String, dynamic> data, {String? tablePrefix}) {
+    final effectivePrefix = tablePrefix != null ? '$tablePrefix.' : '';
+    return PersonalProfileRow(
+      id: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}id'],
+      )!,
+      name: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}name'],
+      )!,
+      dateOfBirth: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}date_of_birth'],
+      ),
+      heightMillimetres: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}height_millimetres'],
+      ),
+      initialWeightGrams: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}initial_weight_grams'],
+      ),
+      journeyStartDate: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}journey_start_date'],
+      ),
+      biologicalSex: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}biological_sex'],
+      ),
+      activityLevel: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}activity_level'],
+      ),
+      preferredWeightUnit: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}preferred_weight_unit'],
+      )!,
+      preferredHeightUnit: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}preferred_height_unit'],
+      )!,
+      preferredCurrency: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}preferred_currency'],
+      )!,
+      localPictureReference: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}local_picture_reference'],
+      ),
+    );
+  }
+
+  @override
+  $PersonalProfilesTable createAlias(String alias) {
+    return $PersonalProfilesTable(attachedDatabase, alias);
+  }
+}
+
+class PersonalProfileRow extends DataClass
+    implements Insertable<PersonalProfileRow> {
+  final int id;
+  final String name;
+  final String? dateOfBirth;
+  final int? heightMillimetres;
+  final int? initialWeightGrams;
+  final String? journeyStartDate;
+  final String? biologicalSex;
+  final String? activityLevel;
+  final String preferredWeightUnit;
+  final String preferredHeightUnit;
+  final String preferredCurrency;
+  final String? localPictureReference;
+  const PersonalProfileRow({
+    required this.id,
+    required this.name,
+    this.dateOfBirth,
+    this.heightMillimetres,
+    this.initialWeightGrams,
+    this.journeyStartDate,
+    this.biologicalSex,
+    this.activityLevel,
+    required this.preferredWeightUnit,
+    required this.preferredHeightUnit,
+    required this.preferredCurrency,
+    this.localPictureReference,
+  });
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    map['id'] = Variable<int>(id);
+    map['name'] = Variable<String>(name);
+    if (!nullToAbsent || dateOfBirth != null) {
+      map['date_of_birth'] = Variable<String>(dateOfBirth);
+    }
+    if (!nullToAbsent || heightMillimetres != null) {
+      map['height_millimetres'] = Variable<int>(heightMillimetres);
+    }
+    if (!nullToAbsent || initialWeightGrams != null) {
+      map['initial_weight_grams'] = Variable<int>(initialWeightGrams);
+    }
+    if (!nullToAbsent || journeyStartDate != null) {
+      map['journey_start_date'] = Variable<String>(journeyStartDate);
+    }
+    if (!nullToAbsent || biologicalSex != null) {
+      map['biological_sex'] = Variable<String>(biologicalSex);
+    }
+    if (!nullToAbsent || activityLevel != null) {
+      map['activity_level'] = Variable<String>(activityLevel);
+    }
+    map['preferred_weight_unit'] = Variable<String>(preferredWeightUnit);
+    map['preferred_height_unit'] = Variable<String>(preferredHeightUnit);
+    map['preferred_currency'] = Variable<String>(preferredCurrency);
+    if (!nullToAbsent || localPictureReference != null) {
+      map['local_picture_reference'] = Variable<String>(localPictureReference);
+    }
+    return map;
+  }
+
+  PersonalProfilesCompanion toCompanion(bool nullToAbsent) {
+    return PersonalProfilesCompanion(
+      id: Value(id),
+      name: Value(name),
+      dateOfBirth: dateOfBirth == null && nullToAbsent
+          ? const Value.absent()
+          : Value(dateOfBirth),
+      heightMillimetres: heightMillimetres == null && nullToAbsent
+          ? const Value.absent()
+          : Value(heightMillimetres),
+      initialWeightGrams: initialWeightGrams == null && nullToAbsent
+          ? const Value.absent()
+          : Value(initialWeightGrams),
+      journeyStartDate: journeyStartDate == null && nullToAbsent
+          ? const Value.absent()
+          : Value(journeyStartDate),
+      biologicalSex: biologicalSex == null && nullToAbsent
+          ? const Value.absent()
+          : Value(biologicalSex),
+      activityLevel: activityLevel == null && nullToAbsent
+          ? const Value.absent()
+          : Value(activityLevel),
+      preferredWeightUnit: Value(preferredWeightUnit),
+      preferredHeightUnit: Value(preferredHeightUnit),
+      preferredCurrency: Value(preferredCurrency),
+      localPictureReference: localPictureReference == null && nullToAbsent
+          ? const Value.absent()
+          : Value(localPictureReference),
+    );
+  }
+
+  factory PersonalProfileRow.fromJson(
+    Map<String, dynamic> json, {
+    ValueSerializer? serializer,
+  }) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return PersonalProfileRow(
+      id: serializer.fromJson<int>(json['id']),
+      name: serializer.fromJson<String>(json['name']),
+      dateOfBirth: serializer.fromJson<String?>(json['dateOfBirth']),
+      heightMillimetres: serializer.fromJson<int?>(json['heightMillimetres']),
+      initialWeightGrams: serializer.fromJson<int?>(json['initialWeightGrams']),
+      journeyStartDate: serializer.fromJson<String?>(json['journeyStartDate']),
+      biologicalSex: serializer.fromJson<String?>(json['biologicalSex']),
+      activityLevel: serializer.fromJson<String?>(json['activityLevel']),
+      preferredWeightUnit: serializer.fromJson<String>(
+        json['preferredWeightUnit'],
+      ),
+      preferredHeightUnit: serializer.fromJson<String>(
+        json['preferredHeightUnit'],
+      ),
+      preferredCurrency: serializer.fromJson<String>(json['preferredCurrency']),
+      localPictureReference: serializer.fromJson<String?>(
+        json['localPictureReference'],
+      ),
+    );
+  }
+  @override
+  Map<String, dynamic> toJson({ValueSerializer? serializer}) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return <String, dynamic>{
+      'id': serializer.toJson<int>(id),
+      'name': serializer.toJson<String>(name),
+      'dateOfBirth': serializer.toJson<String?>(dateOfBirth),
+      'heightMillimetres': serializer.toJson<int?>(heightMillimetres),
+      'initialWeightGrams': serializer.toJson<int?>(initialWeightGrams),
+      'journeyStartDate': serializer.toJson<String?>(journeyStartDate),
+      'biologicalSex': serializer.toJson<String?>(biologicalSex),
+      'activityLevel': serializer.toJson<String?>(activityLevel),
+      'preferredWeightUnit': serializer.toJson<String>(preferredWeightUnit),
+      'preferredHeightUnit': serializer.toJson<String>(preferredHeightUnit),
+      'preferredCurrency': serializer.toJson<String>(preferredCurrency),
+      'localPictureReference': serializer.toJson<String?>(
+        localPictureReference,
+      ),
+    };
+  }
+
+  PersonalProfileRow copyWith({
+    int? id,
+    String? name,
+    Value<String?> dateOfBirth = const Value.absent(),
+    Value<int?> heightMillimetres = const Value.absent(),
+    Value<int?> initialWeightGrams = const Value.absent(),
+    Value<String?> journeyStartDate = const Value.absent(),
+    Value<String?> biologicalSex = const Value.absent(),
+    Value<String?> activityLevel = const Value.absent(),
+    String? preferredWeightUnit,
+    String? preferredHeightUnit,
+    String? preferredCurrency,
+    Value<String?> localPictureReference = const Value.absent(),
+  }) => PersonalProfileRow(
+    id: id ?? this.id,
+    name: name ?? this.name,
+    dateOfBirth: dateOfBirth.present ? dateOfBirth.value : this.dateOfBirth,
+    heightMillimetres: heightMillimetres.present
+        ? heightMillimetres.value
+        : this.heightMillimetres,
+    initialWeightGrams: initialWeightGrams.present
+        ? initialWeightGrams.value
+        : this.initialWeightGrams,
+    journeyStartDate: journeyStartDate.present
+        ? journeyStartDate.value
+        : this.journeyStartDate,
+    biologicalSex: biologicalSex.present
+        ? biologicalSex.value
+        : this.biologicalSex,
+    activityLevel: activityLevel.present
+        ? activityLevel.value
+        : this.activityLevel,
+    preferredWeightUnit: preferredWeightUnit ?? this.preferredWeightUnit,
+    preferredHeightUnit: preferredHeightUnit ?? this.preferredHeightUnit,
+    preferredCurrency: preferredCurrency ?? this.preferredCurrency,
+    localPictureReference: localPictureReference.present
+        ? localPictureReference.value
+        : this.localPictureReference,
+  );
+  PersonalProfileRow copyWithCompanion(PersonalProfilesCompanion data) {
+    return PersonalProfileRow(
+      id: data.id.present ? data.id.value : this.id,
+      name: data.name.present ? data.name.value : this.name,
+      dateOfBirth: data.dateOfBirth.present
+          ? data.dateOfBirth.value
+          : this.dateOfBirth,
+      heightMillimetres: data.heightMillimetres.present
+          ? data.heightMillimetres.value
+          : this.heightMillimetres,
+      initialWeightGrams: data.initialWeightGrams.present
+          ? data.initialWeightGrams.value
+          : this.initialWeightGrams,
+      journeyStartDate: data.journeyStartDate.present
+          ? data.journeyStartDate.value
+          : this.journeyStartDate,
+      biologicalSex: data.biologicalSex.present
+          ? data.biologicalSex.value
+          : this.biologicalSex,
+      activityLevel: data.activityLevel.present
+          ? data.activityLevel.value
+          : this.activityLevel,
+      preferredWeightUnit: data.preferredWeightUnit.present
+          ? data.preferredWeightUnit.value
+          : this.preferredWeightUnit,
+      preferredHeightUnit: data.preferredHeightUnit.present
+          ? data.preferredHeightUnit.value
+          : this.preferredHeightUnit,
+      preferredCurrency: data.preferredCurrency.present
+          ? data.preferredCurrency.value
+          : this.preferredCurrency,
+      localPictureReference: data.localPictureReference.present
+          ? data.localPictureReference.value
+          : this.localPictureReference,
+    );
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('PersonalProfileRow(')
+          ..write('id: $id, ')
+          ..write('name: $name, ')
+          ..write('dateOfBirth: $dateOfBirth, ')
+          ..write('heightMillimetres: $heightMillimetres, ')
+          ..write('initialWeightGrams: $initialWeightGrams, ')
+          ..write('journeyStartDate: $journeyStartDate, ')
+          ..write('biologicalSex: $biologicalSex, ')
+          ..write('activityLevel: $activityLevel, ')
+          ..write('preferredWeightUnit: $preferredWeightUnit, ')
+          ..write('preferredHeightUnit: $preferredHeightUnit, ')
+          ..write('preferredCurrency: $preferredCurrency, ')
+          ..write('localPictureReference: $localPictureReference')
+          ..write(')'))
+        .toString();
+  }
+
+  @override
+  int get hashCode => Object.hash(
+    id,
+    name,
+    dateOfBirth,
+    heightMillimetres,
+    initialWeightGrams,
+    journeyStartDate,
+    biologicalSex,
+    activityLevel,
+    preferredWeightUnit,
+    preferredHeightUnit,
+    preferredCurrency,
+    localPictureReference,
+  );
+  @override
+  bool operator ==(Object other) =>
+      identical(this, other) ||
+      (other is PersonalProfileRow &&
+          other.id == this.id &&
+          other.name == this.name &&
+          other.dateOfBirth == this.dateOfBirth &&
+          other.heightMillimetres == this.heightMillimetres &&
+          other.initialWeightGrams == this.initialWeightGrams &&
+          other.journeyStartDate == this.journeyStartDate &&
+          other.biologicalSex == this.biologicalSex &&
+          other.activityLevel == this.activityLevel &&
+          other.preferredWeightUnit == this.preferredWeightUnit &&
+          other.preferredHeightUnit == this.preferredHeightUnit &&
+          other.preferredCurrency == this.preferredCurrency &&
+          other.localPictureReference == this.localPictureReference);
+}
+
+class PersonalProfilesCompanion extends UpdateCompanion<PersonalProfileRow> {
+  final Value<int> id;
+  final Value<String> name;
+  final Value<String?> dateOfBirth;
+  final Value<int?> heightMillimetres;
+  final Value<int?> initialWeightGrams;
+  final Value<String?> journeyStartDate;
+  final Value<String?> biologicalSex;
+  final Value<String?> activityLevel;
+  final Value<String> preferredWeightUnit;
+  final Value<String> preferredHeightUnit;
+  final Value<String> preferredCurrency;
+  final Value<String?> localPictureReference;
+  const PersonalProfilesCompanion({
+    this.id = const Value.absent(),
+    this.name = const Value.absent(),
+    this.dateOfBirth = const Value.absent(),
+    this.heightMillimetres = const Value.absent(),
+    this.initialWeightGrams = const Value.absent(),
+    this.journeyStartDate = const Value.absent(),
+    this.biologicalSex = const Value.absent(),
+    this.activityLevel = const Value.absent(),
+    this.preferredWeightUnit = const Value.absent(),
+    this.preferredHeightUnit = const Value.absent(),
+    this.preferredCurrency = const Value.absent(),
+    this.localPictureReference = const Value.absent(),
+  });
+  PersonalProfilesCompanion.insert({
+    this.id = const Value.absent(),
+    required String name,
+    this.dateOfBirth = const Value.absent(),
+    this.heightMillimetres = const Value.absent(),
+    this.initialWeightGrams = const Value.absent(),
+    this.journeyStartDate = const Value.absent(),
+    this.biologicalSex = const Value.absent(),
+    this.activityLevel = const Value.absent(),
+    required String preferredWeightUnit,
+    required String preferredHeightUnit,
+    this.preferredCurrency = const Value.absent(),
+    this.localPictureReference = const Value.absent(),
+  }) : name = Value(name),
+       preferredWeightUnit = Value(preferredWeightUnit),
+       preferredHeightUnit = Value(preferredHeightUnit);
+  static Insertable<PersonalProfileRow> custom({
+    Expression<int>? id,
+    Expression<String>? name,
+    Expression<String>? dateOfBirth,
+    Expression<int>? heightMillimetres,
+    Expression<int>? initialWeightGrams,
+    Expression<String>? journeyStartDate,
+    Expression<String>? biologicalSex,
+    Expression<String>? activityLevel,
+    Expression<String>? preferredWeightUnit,
+    Expression<String>? preferredHeightUnit,
+    Expression<String>? preferredCurrency,
+    Expression<String>? localPictureReference,
+  }) {
+    return RawValuesInsertable({
+      if (id != null) 'id': id,
+      if (name != null) 'name': name,
+      if (dateOfBirth != null) 'date_of_birth': dateOfBirth,
+      if (heightMillimetres != null) 'height_millimetres': heightMillimetres,
+      if (initialWeightGrams != null)
+        'initial_weight_grams': initialWeightGrams,
+      if (journeyStartDate != null) 'journey_start_date': journeyStartDate,
+      if (biologicalSex != null) 'biological_sex': biologicalSex,
+      if (activityLevel != null) 'activity_level': activityLevel,
+      if (preferredWeightUnit != null)
+        'preferred_weight_unit': preferredWeightUnit,
+      if (preferredHeightUnit != null)
+        'preferred_height_unit': preferredHeightUnit,
+      if (preferredCurrency != null) 'preferred_currency': preferredCurrency,
+      if (localPictureReference != null)
+        'local_picture_reference': localPictureReference,
+    });
+  }
+
+  PersonalProfilesCompanion copyWith({
+    Value<int>? id,
+    Value<String>? name,
+    Value<String?>? dateOfBirth,
+    Value<int?>? heightMillimetres,
+    Value<int?>? initialWeightGrams,
+    Value<String?>? journeyStartDate,
+    Value<String?>? biologicalSex,
+    Value<String?>? activityLevel,
+    Value<String>? preferredWeightUnit,
+    Value<String>? preferredHeightUnit,
+    Value<String>? preferredCurrency,
+    Value<String?>? localPictureReference,
+  }) {
+    return PersonalProfilesCompanion(
+      id: id ?? this.id,
+      name: name ?? this.name,
+      dateOfBirth: dateOfBirth ?? this.dateOfBirth,
+      heightMillimetres: heightMillimetres ?? this.heightMillimetres,
+      initialWeightGrams: initialWeightGrams ?? this.initialWeightGrams,
+      journeyStartDate: journeyStartDate ?? this.journeyStartDate,
+      biologicalSex: biologicalSex ?? this.biologicalSex,
+      activityLevel: activityLevel ?? this.activityLevel,
+      preferredWeightUnit: preferredWeightUnit ?? this.preferredWeightUnit,
+      preferredHeightUnit: preferredHeightUnit ?? this.preferredHeightUnit,
+      preferredCurrency: preferredCurrency ?? this.preferredCurrency,
+      localPictureReference:
+          localPictureReference ?? this.localPictureReference,
+    );
+  }
+
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    if (id.present) {
+      map['id'] = Variable<int>(id.value);
+    }
+    if (name.present) {
+      map['name'] = Variable<String>(name.value);
+    }
+    if (dateOfBirth.present) {
+      map['date_of_birth'] = Variable<String>(dateOfBirth.value);
+    }
+    if (heightMillimetres.present) {
+      map['height_millimetres'] = Variable<int>(heightMillimetres.value);
+    }
+    if (initialWeightGrams.present) {
+      map['initial_weight_grams'] = Variable<int>(initialWeightGrams.value);
+    }
+    if (journeyStartDate.present) {
+      map['journey_start_date'] = Variable<String>(journeyStartDate.value);
+    }
+    if (biologicalSex.present) {
+      map['biological_sex'] = Variable<String>(biologicalSex.value);
+    }
+    if (activityLevel.present) {
+      map['activity_level'] = Variable<String>(activityLevel.value);
+    }
+    if (preferredWeightUnit.present) {
+      map['preferred_weight_unit'] = Variable<String>(
+        preferredWeightUnit.value,
+      );
+    }
+    if (preferredHeightUnit.present) {
+      map['preferred_height_unit'] = Variable<String>(
+        preferredHeightUnit.value,
+      );
+    }
+    if (preferredCurrency.present) {
+      map['preferred_currency'] = Variable<String>(preferredCurrency.value);
+    }
+    if (localPictureReference.present) {
+      map['local_picture_reference'] = Variable<String>(
+        localPictureReference.value,
+      );
+    }
+    return map;
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('PersonalProfilesCompanion(')
+          ..write('id: $id, ')
+          ..write('name: $name, ')
+          ..write('dateOfBirth: $dateOfBirth, ')
+          ..write('heightMillimetres: $heightMillimetres, ')
+          ..write('initialWeightGrams: $initialWeightGrams, ')
+          ..write('journeyStartDate: $journeyStartDate, ')
+          ..write('biologicalSex: $biologicalSex, ')
+          ..write('activityLevel: $activityLevel, ')
+          ..write('preferredWeightUnit: $preferredWeightUnit, ')
+          ..write('preferredHeightUnit: $preferredHeightUnit, ')
+          ..write('preferredCurrency: $preferredCurrency, ')
+          ..write('localPictureReference: $localPictureReference')
+          ..write(')'))
+        .toString();
+  }
+}
+
 abstract class _$KokDatabase extends GeneratedDatabase {
   _$KokDatabase(QueryExecutor e) : super(e);
   $KokDatabaseManager get managers => $KokDatabaseManager(this);
@@ -2644,6 +3419,9 @@ abstract class _$KokDatabase extends GeneratedDatabase {
   );
   late final $MealRecordsTable mealRecords = $MealRecordsTable(this);
   late final $ActivityRecordsTable activityRecords = $ActivityRecordsTable(
+    this,
+  );
+  late final $PersonalProfilesTable personalProfiles = $PersonalProfilesTable(
     this,
   );
   late final Index weightMeasurementsMeasuredAtIdx = Index(
@@ -2679,6 +3457,7 @@ abstract class _$KokDatabase extends GeneratedDatabase {
     healthCategories,
     mealRecords,
     activityRecords,
+    personalProfiles,
     weightMeasurementsMeasuredAtIdx,
     weightMeasurementsLocalDateIdx,
     mealRecordsOccurredAtIdx,
@@ -4011,6 +4790,374 @@ typedef $$ActivityRecordsTableProcessedTableManager =
       ActivityRecord,
       PrefetchHooks Function()
     >;
+typedef $$PersonalProfilesTableCreateCompanionBuilder =
+    PersonalProfilesCompanion Function({
+      Value<int> id,
+      required String name,
+      Value<String?> dateOfBirth,
+      Value<int?> heightMillimetres,
+      Value<int?> initialWeightGrams,
+      Value<String?> journeyStartDate,
+      Value<String?> biologicalSex,
+      Value<String?> activityLevel,
+      required String preferredWeightUnit,
+      required String preferredHeightUnit,
+      Value<String> preferredCurrency,
+      Value<String?> localPictureReference,
+    });
+typedef $$PersonalProfilesTableUpdateCompanionBuilder =
+    PersonalProfilesCompanion Function({
+      Value<int> id,
+      Value<String> name,
+      Value<String?> dateOfBirth,
+      Value<int?> heightMillimetres,
+      Value<int?> initialWeightGrams,
+      Value<String?> journeyStartDate,
+      Value<String?> biologicalSex,
+      Value<String?> activityLevel,
+      Value<String> preferredWeightUnit,
+      Value<String> preferredHeightUnit,
+      Value<String> preferredCurrency,
+      Value<String?> localPictureReference,
+    });
+
+class $$PersonalProfilesTableFilterComposer
+    extends Composer<_$KokDatabase, $PersonalProfilesTable> {
+  $$PersonalProfilesTableFilterComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  ColumnFilters<int> get id => $composableBuilder(
+    column: $table.id,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get name => $composableBuilder(
+    column: $table.name,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get dateOfBirth => $composableBuilder(
+    column: $table.dateOfBirth,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<int> get heightMillimetres => $composableBuilder(
+    column: $table.heightMillimetres,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<int> get initialWeightGrams => $composableBuilder(
+    column: $table.initialWeightGrams,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get journeyStartDate => $composableBuilder(
+    column: $table.journeyStartDate,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get biologicalSex => $composableBuilder(
+    column: $table.biologicalSex,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get activityLevel => $composableBuilder(
+    column: $table.activityLevel,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get preferredWeightUnit => $composableBuilder(
+    column: $table.preferredWeightUnit,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get preferredHeightUnit => $composableBuilder(
+    column: $table.preferredHeightUnit,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get preferredCurrency => $composableBuilder(
+    column: $table.preferredCurrency,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get localPictureReference => $composableBuilder(
+    column: $table.localPictureReference,
+    builder: (column) => ColumnFilters(column),
+  );
+}
+
+class $$PersonalProfilesTableOrderingComposer
+    extends Composer<_$KokDatabase, $PersonalProfilesTable> {
+  $$PersonalProfilesTableOrderingComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  ColumnOrderings<int> get id => $composableBuilder(
+    column: $table.id,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get name => $composableBuilder(
+    column: $table.name,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get dateOfBirth => $composableBuilder(
+    column: $table.dateOfBirth,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<int> get heightMillimetres => $composableBuilder(
+    column: $table.heightMillimetres,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<int> get initialWeightGrams => $composableBuilder(
+    column: $table.initialWeightGrams,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get journeyStartDate => $composableBuilder(
+    column: $table.journeyStartDate,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get biologicalSex => $composableBuilder(
+    column: $table.biologicalSex,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get activityLevel => $composableBuilder(
+    column: $table.activityLevel,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get preferredWeightUnit => $composableBuilder(
+    column: $table.preferredWeightUnit,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get preferredHeightUnit => $composableBuilder(
+    column: $table.preferredHeightUnit,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get preferredCurrency => $composableBuilder(
+    column: $table.preferredCurrency,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get localPictureReference => $composableBuilder(
+    column: $table.localPictureReference,
+    builder: (column) => ColumnOrderings(column),
+  );
+}
+
+class $$PersonalProfilesTableAnnotationComposer
+    extends Composer<_$KokDatabase, $PersonalProfilesTable> {
+  $$PersonalProfilesTableAnnotationComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  GeneratedColumn<int> get id =>
+      $composableBuilder(column: $table.id, builder: (column) => column);
+
+  GeneratedColumn<String> get name =>
+      $composableBuilder(column: $table.name, builder: (column) => column);
+
+  GeneratedColumn<String> get dateOfBirth => $composableBuilder(
+    column: $table.dateOfBirth,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<int> get heightMillimetres => $composableBuilder(
+    column: $table.heightMillimetres,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<int> get initialWeightGrams => $composableBuilder(
+    column: $table.initialWeightGrams,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<String> get journeyStartDate => $composableBuilder(
+    column: $table.journeyStartDate,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<String> get biologicalSex => $composableBuilder(
+    column: $table.biologicalSex,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<String> get activityLevel => $composableBuilder(
+    column: $table.activityLevel,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<String> get preferredWeightUnit => $composableBuilder(
+    column: $table.preferredWeightUnit,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<String> get preferredHeightUnit => $composableBuilder(
+    column: $table.preferredHeightUnit,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<String> get preferredCurrency => $composableBuilder(
+    column: $table.preferredCurrency,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<String> get localPictureReference => $composableBuilder(
+    column: $table.localPictureReference,
+    builder: (column) => column,
+  );
+}
+
+class $$PersonalProfilesTableTableManager
+    extends
+        RootTableManager<
+          _$KokDatabase,
+          $PersonalProfilesTable,
+          PersonalProfileRow,
+          $$PersonalProfilesTableFilterComposer,
+          $$PersonalProfilesTableOrderingComposer,
+          $$PersonalProfilesTableAnnotationComposer,
+          $$PersonalProfilesTableCreateCompanionBuilder,
+          $$PersonalProfilesTableUpdateCompanionBuilder,
+          (
+            PersonalProfileRow,
+            BaseReferences<
+              _$KokDatabase,
+              $PersonalProfilesTable,
+              PersonalProfileRow
+            >,
+          ),
+          PersonalProfileRow,
+          PrefetchHooks Function()
+        > {
+  $$PersonalProfilesTableTableManager(
+    _$KokDatabase db,
+    $PersonalProfilesTable table,
+  ) : super(
+        TableManagerState(
+          db: db,
+          table: table,
+          createFilteringComposer: () =>
+              $$PersonalProfilesTableFilterComposer($db: db, $table: table),
+          createOrderingComposer: () =>
+              $$PersonalProfilesTableOrderingComposer($db: db, $table: table),
+          createComputedFieldComposer: () =>
+              $$PersonalProfilesTableAnnotationComposer($db: db, $table: table),
+          updateCompanionCallback:
+              ({
+                Value<int> id = const Value.absent(),
+                Value<String> name = const Value.absent(),
+                Value<String?> dateOfBirth = const Value.absent(),
+                Value<int?> heightMillimetres = const Value.absent(),
+                Value<int?> initialWeightGrams = const Value.absent(),
+                Value<String?> journeyStartDate = const Value.absent(),
+                Value<String?> biologicalSex = const Value.absent(),
+                Value<String?> activityLevel = const Value.absent(),
+                Value<String> preferredWeightUnit = const Value.absent(),
+                Value<String> preferredHeightUnit = const Value.absent(),
+                Value<String> preferredCurrency = const Value.absent(),
+                Value<String?> localPictureReference = const Value.absent(),
+              }) => PersonalProfilesCompanion(
+                id: id,
+                name: name,
+                dateOfBirth: dateOfBirth,
+                heightMillimetres: heightMillimetres,
+                initialWeightGrams: initialWeightGrams,
+                journeyStartDate: journeyStartDate,
+                biologicalSex: biologicalSex,
+                activityLevel: activityLevel,
+                preferredWeightUnit: preferredWeightUnit,
+                preferredHeightUnit: preferredHeightUnit,
+                preferredCurrency: preferredCurrency,
+                localPictureReference: localPictureReference,
+              ),
+          createCompanionCallback:
+              ({
+                Value<int> id = const Value.absent(),
+                required String name,
+                Value<String?> dateOfBirth = const Value.absent(),
+                Value<int?> heightMillimetres = const Value.absent(),
+                Value<int?> initialWeightGrams = const Value.absent(),
+                Value<String?> journeyStartDate = const Value.absent(),
+                Value<String?> biologicalSex = const Value.absent(),
+                Value<String?> activityLevel = const Value.absent(),
+                required String preferredWeightUnit,
+                required String preferredHeightUnit,
+                Value<String> preferredCurrency = const Value.absent(),
+                Value<String?> localPictureReference = const Value.absent(),
+              }) => PersonalProfilesCompanion.insert(
+                id: id,
+                name: name,
+                dateOfBirth: dateOfBirth,
+                heightMillimetres: heightMillimetres,
+                initialWeightGrams: initialWeightGrams,
+                journeyStartDate: journeyStartDate,
+                biologicalSex: biologicalSex,
+                activityLevel: activityLevel,
+                preferredWeightUnit: preferredWeightUnit,
+                preferredHeightUnit: preferredHeightUnit,
+                preferredCurrency: preferredCurrency,
+                localPictureReference: localPictureReference,
+              ),
+          withReferenceMapper: (p0) => p0
+              .map(
+                (e) => (
+                  e.readTable<$PersonalProfilesTable, PersonalProfileRow>(
+                    table,
+                  ),
+                  BaseReferences<
+                    _$KokDatabase,
+                    $PersonalProfilesTable,
+                    PersonalProfileRow
+                  >(db, table, e),
+                ),
+              )
+              .toList(),
+          prefetchHooksCallback: null,
+        ),
+      );
+}
+
+typedef $$PersonalProfilesTableProcessedTableManager =
+    ProcessedTableManager<
+      _$KokDatabase,
+      $PersonalProfilesTable,
+      PersonalProfileRow,
+      $$PersonalProfilesTableFilterComposer,
+      $$PersonalProfilesTableOrderingComposer,
+      $$PersonalProfilesTableAnnotationComposer,
+      $$PersonalProfilesTableCreateCompanionBuilder,
+      $$PersonalProfilesTableUpdateCompanionBuilder,
+      (
+        PersonalProfileRow,
+        BaseReferences<
+          _$KokDatabase,
+          $PersonalProfilesTable,
+          PersonalProfileRow
+        >,
+      ),
+      PersonalProfileRow,
+      PrefetchHooks Function()
+    >;
 
 class $KokDatabaseManager {
   final _$KokDatabase _db;
@@ -4023,4 +5170,6 @@ class $KokDatabaseManager {
       $$MealRecordsTableTableManager(_db, _db.mealRecords);
   $$ActivityRecordsTableTableManager get activityRecords =>
       $$ActivityRecordsTableTableManager(_db, _db.activityRecords);
+  $$PersonalProfilesTableTableManager get personalProfiles =>
+      $$PersonalProfilesTableTableManager(_db, _db.personalProfiles);
 }

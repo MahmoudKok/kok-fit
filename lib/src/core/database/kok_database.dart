@@ -4,18 +4,25 @@ import 'package:drift_flutter/drift_flutter.dart';
 import 'tables/activity_records.dart';
 import 'tables/health_categories.dart';
 import 'tables/meal_records.dart';
+import 'tables/personal_profiles.dart';
 import 'tables/weight_measurements.dart';
 
 part 'kok_database.g.dart';
 
-@DriftDatabase(tables: [WeightMeasurements, HealthCategories, MealRecords, ActivityRecords])
+@DriftDatabase(tables: [
+  WeightMeasurements,
+  HealthCategories,
+  MealRecords,
+  ActivityRecords,
+  PersonalProfiles,
+])
 class KokDatabase extends _$KokDatabase {
   KokDatabase(QueryExecutor executor) : super(executor);
 
   KokDatabase.native() : this(driftDatabase(name: 'kok_fit'));
 
   @override
-  int get schemaVersion => 3;
+  int get schemaVersion => 4;
 
   @override
   MigrationStrategy get migration => MigrationStrategy(
@@ -26,6 +33,7 @@ class KokDatabase extends _$KokDatabase {
       }
       if (from == 1) await _upgradeTo2(migrator);
       if (from <= 2) await _upgradeTo3(migrator);
+      if (from <= 3) await migrator.createTable(personalProfiles);
     }),
   );
 
