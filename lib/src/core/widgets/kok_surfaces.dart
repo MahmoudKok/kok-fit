@@ -49,6 +49,7 @@ class KokSurfaceCard extends StatelessWidget {
     required this.child,
     this.variant = KokSurfaceVariant.standard,
     this.padding = const EdgeInsets.all(KokSpace.s20),
+    this.backgroundColor,
     this.onTap,
     this.enabled = true,
     this.selected = false,
@@ -57,6 +58,7 @@ class KokSurfaceCard extends StatelessWidget {
   final Widget child;
   final KokSurfaceVariant variant;
   final EdgeInsetsGeometry padding;
+  final Color? backgroundColor;
   final VoidCallback? onTap;
   final bool enabled;
   final bool selected;
@@ -69,7 +71,7 @@ class KokSurfaceCard extends StatelessWidget {
         ? colors.disabledSurface
         : selected
         ? colors.selected
-        : switch (variant) {
+        : backgroundColor ?? switch (variant) {
             KokSurfaceVariant.standard => scheme.surface,
             KokSurfaceVariant.elevated => colors.elevatedSurface,
             KokSurfaceVariant.tonal => scheme.surfaceContainerHigh,

@@ -9,7 +9,7 @@
 | S1.2 | Integrate approved font files after checking licenses, weights, glyph coverage, and mixed-script rendering |
 | S1.4 | Implement the approved reusable controls and preview them in the development gallery |
 | S2.1 | Ship the app shell with four stateful tabs, a central Add entry point, and debug gallery access |
-| S2.2 | Connect the central Add action to the quick logging menu |
+| S2.2 | Implement the approved Today dashboard, Journal quick actions, floating Add panel, and preview routes for meal, activity, and weight logging |
 | After S2.2 | Deliver confirmed logging and tracking slices with the storage and migrations each slice needs |
 | Before release | Verify offline behavior, historical data integrity, Arabic and English, accessibility, and the supported device layouts |
 
