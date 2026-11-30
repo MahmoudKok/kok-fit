@@ -16,6 +16,20 @@ Presentation uses event-driven BLoC with one immutable Equatable state per BLoC 
 
 Use constructor injection for dependencies. The current GetIt registrations are explicit in `src/core/di/service_locator.dart`. Integrate Injectable when there are enough registrations to benefit from generation. Adopt GoRouter when there is a production route graph. Use Drift and SQLite for product records. Preserve historical meaning through explicit migrations, keep storage values independent of language and presentation, and keep missing values distinct from zero.
 
+## Local database
+
+`KokDatabase` lives in `lib/src/core/database/`. The service locator owns one lazy instance and closes it when the registration is disposed. On native platforms, `driftDatabase` keeps `kok_fit.sqlite` in the application documents directory. An alternate `QueryExecutor` can be supplied through the database constructor.
+
+- `weight_measurements` uses an auto-incrementing ID and stores positive whole grams. Convert display units at the feature boundary. Notes are nullable.
+- `measured_at`, `created_at`, and `updated_at` store Unix milliseconds and decode as UTC. Writers supply all three timestamps. Set both audit timestamps on creation, then preserve `created_at` and advance `updated_at` on edits.
+- Capture the measurement's original `local_date` as ASCII `YYYY-MM-DD` and its signed `utc_offset_minutes` east of UTC. Group by the stored date so travel or a device timezone change preserves the original calendar day. `measured_at` and `local_date` have separate non-unique indexes, so a day can contain multiple measurements.
+
+### Migrations
+
+Schema version 1 creates the schema in a transaction on first open. Unsupported version changes fail without resetting the database. For future versions, increment `schemaVersion` and add explicit, transactional migration steps from each supported prior version. Preserve record IDs and historical meaning through explicit data transformations when storage changes. Verify the upgrade paths against representative historical data before release. Never drop user data or recreate the database as a fallback.
+
+After changing the schema, run `flutter pub get` if dependencies changed, then run `dart run build_runner build`. Export the versioned schema with `dart run drift_dev schema dump lib/src/core/database/kok_database.dart docs/database`. Commit the generated database code and the new snapshot alongside the existing snapshots.
+
 ## Assets and localization
 
 Register grouped asset directories in `pubspec.yaml`. Runtime marks live directly under `assets/brand/`. Nested masters and launcher inputs remain available for integration. Fonts are registered in `pubspec.yaml` when licensed files are supplied for S1.2.

@@ -6,10 +6,15 @@ import '../../../app/features/settings/data/repositories/settings_repository_imp
 import '../../../app/features/settings/domain/repositories/base_settings_repository.dart';
 import '../../../app/features/settings/domain/usecases/read_theme_mode_usecase.dart';
 import '../../../app/features/settings/domain/usecases/update_theme_mode_usecase.dart';
+import '../database/kok_database.dart';
 
 final sl = GetIt.instance;
 
 void configurationDependencies() {
+  sl.registerLazySingleton<KokDatabase>(
+    KokDatabase.native,
+    dispose: (database) => database.close(),
+  );
   sl.registerLazySingleton<SharedPreferencesAsync>(SharedPreferencesAsync.new);
   sl.registerLazySingleton<BaseSettingsRepository>(
     () => SettingsRepositoryImpl(
