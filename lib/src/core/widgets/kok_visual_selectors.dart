@@ -15,7 +15,7 @@ class KokSelectionCategory {
   const KokSelectionCategory({
     required this.id,
     required String label,
-    this.icon = KokIconRole.category,
+    this.icon = fallbackIcon,
   }) : _label = label,
        labelKey = null;
 
@@ -25,6 +25,8 @@ class KokSelectionCategory {
     required this.icon,
   }) : _label = null,
        labelKey = labelKey;
+
+  static const fallbackIcon = KokIconRole.category;
 
   final String id;
   final String? _label;
@@ -45,6 +47,9 @@ class KokMealTypeSelector extends _KokCategorySelector {
     super.maxColumns,
     super.minTileWidth,
   }) : super(groupKey: LocaleKeys.selectors_meal_type, customKey: LocaleKeys.selectors_custom_meal);
+
+  static KokSelectionCategory? categoryFor(String id) =>
+      defaults.where((category) => category.id == id).firstOrNull;
 
   static const defaults = [
     KokSelectionCategory.localized(

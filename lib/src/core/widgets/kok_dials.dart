@@ -19,6 +19,7 @@ class KokCalorieDial extends StatelessWidget {
     this.enabled = true, this.haptics = true,
     this.onChangeStart, this.onChangeEnd,
     this.entryController,
+    this.dialWidth = 280,
   });
 
   final int? value;
@@ -31,13 +32,14 @@ class KokCalorieDial extends StatelessWidget {
   final ValueChanged<int?>? onChangeStart;
   final ValueChanged<int?>? onChangeEnd;
   final KokDialEntryController? entryController;
+  final double dialWidth;
 
   @override
   Widget build(BuildContext context) => _DialCard(
     value: value, minimum: minimum, maximum: maximum, increment: increment,
     enabled: enabled, haptics: haptics, energy: true,
     onChanged: onChanged, onChangeStart: onChangeStart, onChangeEnd: onChangeEnd,
-    entryController: entryController,
+    entryController: entryController, dialWidth: dialWidth,
   );
 }
 
@@ -79,6 +81,7 @@ class _DialCard extends StatefulWidget {
     required this.energy, required this.onChanged,
     required this.onChangeStart, required this.onChangeEnd,
     this.entryController,
+    this.dialWidth = 280,
   });
 
   final int? value;
@@ -92,6 +95,7 @@ class _DialCard extends StatefulWidget {
   final ValueChanged<int?>? onChangeStart;
   final ValueChanged<int?>? onChangeEnd;
   final KokDialEntryController? entryController;
+  final double dialWidth;
 
   @override
   State<_DialCard> createState() => _DialCardState();
@@ -232,19 +236,22 @@ class _DialCardState extends State<_DialCard> {
             Text(title, textAlign: TextAlign.center,
               style: theme.textTheme.labelMedium?.copyWith(color: palette.muted)),
             Center(
-              child: KokRadialControl(
-                value: _value, minimum: widget.minimum, maximum: widget.maximum,
-                increment: widget.increment, label: title, unit: unit,
-                enabled: widget.enabled, haptics: widget.haptics, energy: widget.energy,
-                onChanged: _change,
-                onChangeStart: (value) {
-                  _knownBeforeGesture = _known;
-                  widget.onChangeStart?.call(value);
-                },
-                onChangeEnd: (value) {
-                  if (value == null) _known = _knownBeforeGesture;
-                  widget.onChangeEnd?.call(value);
-                },
+              child: ConstrainedBox(
+                constraints: BoxConstraints(maxWidth: widget.dialWidth),
+                child: KokRadialControl(
+                  value: _value, minimum: widget.minimum, maximum: widget.maximum,
+                  increment: widget.increment, label: title, unit: unit,
+                  enabled: widget.enabled, haptics: widget.haptics, energy: widget.energy,
+                  onChanged: _change,
+                  onChangeStart: (value) {
+                    _knownBeforeGesture = _known;
+                    widget.onChangeStart?.call(value);
+                  },
+                  onChangeEnd: (value) {
+                    if (value == null) _known = _knownBeforeGesture;
+                    widget.onChangeEnd?.call(value);
+                  },
+                ),
               ),
             ),
             TextFieldTapRegion(

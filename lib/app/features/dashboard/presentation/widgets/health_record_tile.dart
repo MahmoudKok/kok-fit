@@ -13,6 +13,7 @@ import '../../../activity/presentation/screens/activity_editor.dart' show intens
 import '../../../logging/domain/record_category.dart';
 import '../../../logging/presentation/logging_kind.dart';
 import '../../../logging/presentation/logging_request.dart';
+import '../../../nutrition/presentation/widgets/meal_quantity_unit_field.dart';
 import '../../../weight/presentation/screens/weight_history_screen.dart' show formatWeight;
 import '../../domain/health_records.dart';
 import '../bloc/health_feed_bloc.dart';
@@ -52,7 +53,11 @@ class HealthRecordTile extends StatelessWidget {
         LocaleKeys.record_category_time,
         namedArgs: {'category': category, 'time': when},
       ),
-      icon: kind.icon,
+      icon: switch (entry) {
+        MealEntry(:final meal) => KokMealTypeSelector.categoryFor(meal.draft.category.id)?.icon
+            ?? KokSelectionCategory.fallbackIcon,
+        _ => kind.icon,
+      },
       tone: kind.tone,
       value: switch (entry) {
         MealEntry(:final meal) => meal.draft.calories == null
@@ -102,7 +107,13 @@ class HealthRecordTile extends StatelessWidget {
             (LocaleKeys.log_carbohydrate, _number(context, mg / 1000)),
           if (d.fatMilligrams case final mg?) (LocaleKeys.log_fat, _number(context, mg / 1000)),
           if (d.quantityMillis case final quantity?)
-            (LocaleKeys.log_quantity, '${_number(context, quantity / 1000)} ${d.quantityUnit}'),
+            (LocaleKeys.log_quantity, context.tr(
+              LocaleKeys.weight_ruler_measurement,
+              namedArgs: {
+                'value': _number(context, quantity / 1000),
+                'unit': mealQuantityUnitLabel(context, d.quantityUnit!),
+              },
+            )),
           if (d.priceMillis case final price?)
             (LocaleKeys.log_price, '${_number(context, price / 1000)} ${d.currency}'),
           if (d.note case final note?) (LocaleKeys.record_note, note),

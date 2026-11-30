@@ -47,7 +47,7 @@ class JournalScreen extends StatelessWidget {
                         spacing: KokSpace.s12,
                         children: [
                           OverviewHeader(date: date, headingKey: LocaleKeys.journal_heading),
-                          _JournalDateSelector(date: date, onSelected: (value) {
+                          _JournalWeekStrip(date: date, onSelected: (value) {
                             bloc.add(FeedDateSelected(value));
                           }),
                           QuickLogActions(onSelected: open),
@@ -104,47 +104,152 @@ class JournalScreen extends StatelessWidget {
   );
 }
 
-class _JournalDateSelector extends StatelessWidget {
-  const _JournalDateSelector({required this.date, required this.onSelected});
+class _JournalWeekStrip extends StatelessWidget {
+  const _JournalWeekStrip({required this.date, required this.onSelected});
 
   final DateTime date;
   final ValueChanged<DateTime> onSelected;
 
   @override
   Widget build(BuildContext context) {
+    final locale = context.locale.toLanguageTag();
     final first = DateTime.utc(1);
     final last = DateTime.utc(9999, 12, 31);
+    const weekLength = DateTime.daysPerWeek;
+    const week = Duration(days: weekLength);
+    final firstWeekday = MaterialLocalizations.of(context).firstDayOfWeekIndex;
+    final offset = (date.weekday % weekLength - firstWeekday) % weekLength;
+    final start = date.subtract(Duration(days: offset));
+    final end = start.add(const Duration(days: weekLength - 1));
+    final previous = date.subtract(week);
+    final next = date.add(week);
+
     return KokSurfaceCard(
       padding: const EdgeInsets.all(KokSpace.s8),
-      child: Row(
+      child: Column(
+        spacing: KokSpace.s4,
         children: [
-          KokIconButton(
-            icon: KokIconRole.back,
-            label: context.tr(LocaleKeys.journal_previous_day),
-            onPressed: date.isAfter(first) ? () => onSelected(date.subtract(const Duration(days: 1))) : null,
+          Row(
+            children: [
+              KokIconButton(
+                icon: KokIconRole.back,
+                label: context.tr(LocaleKeys.journal_previous_week),
+                onPressed: start.isAfter(first)
+                    ? () => onSelected(previous.isBefore(first) ? first : previous)
+                    : null,
+              ),
+              Expanded(
+                child: KokButton(
+                  label: DateFormat.yMMMd(locale).format(date),
+                  icon: KokIconRole.calendar,
+                  variant: KokButtonVariant.text,
+                  onPressed: () async {
+                    final selected = await showDatePicker(
+                      context: context,
+                      initialDate: DateTime(date.year, date.month, date.day),
+                      firstDate: DateTime(1),
+                      lastDate: DateTime(9999, 12, 31),
+                    );
+                    if (selected != null && context.mounted) onSelected(selected);
+                  },
+                ),
+              ),
+              KokIconButton(
+                icon: KokIconRole.forward,
+                label: context.tr(LocaleKeys.journal_next_week),
+                onPressed: end.isBefore(last)
+                    ? () => onSelected(next.isAfter(last) ? last : next)
+                    : null,
+              ),
+            ],
           ),
-          Expanded(
-            child: KokButton(
-              label: DateFormat.yMMMd(context.locale.toLanguageTag()).format(date),
-              icon: KokIconRole.calendar,
-              variant: KokButtonVariant.text,
-              onPressed: () async {
-                final selected = await showDatePicker(
-                  context: context,
-                  initialDate: DateTime(date.year, date.month, date.day),
-                  firstDate: DateTime(1),
-                  lastDate: DateTime(9999, 12, 31),
+          LayoutBuilder(
+            builder: (context, constraints) {
+              final scale = MediaQuery.textScalerOf(context).scale(12) / 12;
+              final columns = constraints.maxWidth >= weekLength * KokSpace.s40 * scale
+                  ? weekLength
+                  : 4;
+              final days = List<Widget>.generate(weekLength, (index) {
+                final day = start.add(Duration(days: index));
+                if (day.isBefore(first) || day.isAfter(last)) return const SizedBox.shrink();
+                return _JournalDayButton(
+                  date: day,
+                  selected: day == date,
+                  onPressed: () => onSelected(day),
                 );
-                if (selected != null && context.mounted) onSelected(selected);
-              },
-            ),
-          ),
-          KokIconButton(
-            icon: KokIconRole.forward,
-            label: context.tr(LocaleKeys.journal_next_day),
-            onPressed: date.isBefore(last) ? () => onSelected(date.add(const Duration(days: 1))) : null,
+              });
+              return Table(
+                children: [
+                  for (var row = 0; row < weekLength; row += columns)
+                    TableRow(
+                      children: [
+                        for (var index = row; index < row + columns; index++)
+                          index < days.length ? days[index] : const SizedBox.shrink(),
+                      ],
+                    ),
+                ],
+              );
+            },
           ),
         ],
+      ),
+    );
+  }
+}
+
+class _JournalDayButton extends StatelessWidget {
+  const _JournalDayButton({
+    required this.date,
+    required this.selected,
+    required this.onPressed,
+  });
+
+  final DateTime date;
+  final bool selected;
+  final VoidCallback onPressed;
+
+  @override
+  Widget build(BuildContext context) {
+    final locale = context.locale.toLanguageTag();
+    final theme = Theme.of(context);
+    final scheme = theme.colorScheme;
+    final foreground = selected ? scheme.onPrimary : scheme.onSurface;
+    return Semantics(
+      label: DateFormat.yMMMMEEEEd(locale).format(date),
+      selected: selected,
+      child: TextButton(
+        onPressed: onPressed,
+        style: TextButton.styleFrom(
+          minimumSize: const Size(0, KokLayout.minTarget),
+          padding: const EdgeInsets.symmetric(vertical: KokSpace.s8, horizontal: 2),
+          shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(KokRadius.r12)),
+          backgroundColor: selected ? scheme.primary : null,
+          foregroundColor: foreground,
+          animationDuration: KokMotion.durationOf(context, KokMotion.fast),
+          splashFactory: MediaQuery.disableAnimationsOf(context) ? NoSplash.splashFactory : null,
+        ),
+        child: ExcludeSemantics(
+          child: Column(
+            mainAxisSize: MainAxisSize.min,
+            spacing: KokSpace.s4,
+            children: [
+              FittedBox(
+                fit: BoxFit.scaleDown,
+                child: Text(
+                  DateFormat.E(locale).format(date),
+                  style: theme.textTheme.labelSmall?.copyWith(color: foreground),
+                ),
+              ),
+              FittedBox(
+                fit: BoxFit.scaleDown,
+                child: Text(
+                  DateFormat.d(locale).format(date),
+                  style: theme.textTheme.titleSmall?.copyWith(color: foreground),
+                ),
+              ),
+            ],
+          ),
+        ),
       ),
     );
   }

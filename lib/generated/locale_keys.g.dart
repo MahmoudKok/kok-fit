@@ -388,8 +388,22 @@ abstract final class LocaleKeys {
   static const String log_fat = 'log_fat';
   static const String log_quantity = 'log_quantity';
   static const String log_quantity_unit = 'log_quantity_unit';
+  static const String log_custom_unit = 'log_custom_unit';
+  static const String log_unit_required = 'log_unit_required';
+  static const String log_unit_gram = 'log_unit_gram';
+  static const String log_unit_kilogram = 'log_unit_kilogram';
+  static const String log_unit_milliliter = 'log_unit_milliliter';
+  static const String log_unit_liter = 'log_unit_liter';
+  static const String log_unit_piece = 'log_unit_piece';
+  static const String log_unit_serving = 'log_unit_serving';
+  static const String log_unit_cup = 'log_unit_cup';
+  static const String log_unit_tablespoon = 'log_unit_tablespoon';
+  static const String log_unit_teaspoon = 'log_unit_teaspoon';
   static const String log_price = 'log_price';
   static const String log_currency = 'log_currency';
+  static const String log_date = 'log_date';
+  static const String log_time = 'log_time';
+  static const String log_picker_done = 'log_picker_done';
   static const String log_activity_name = 'log_activity_name';
   static const String log_burned = 'log_burned';
   static const String log_distance = 'log_distance';
@@ -418,6 +432,6 @@ abstract final class LocaleKeys {
   static const String journal_all_records = 'journal_all_records';
   static const String journal_empty_day = 'journal_empty_day';
   static const String journal_empty_filter = 'journal_empty_filter';
-  static const String journal_previous_day = 'journal_previous_day';
-  static const String journal_next_day = 'journal_next_day';
+  static const String journal_previous_week = 'journal_previous_week';
+  static const String journal_next_week = 'journal_next_week';
 }
