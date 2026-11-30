@@ -2,8 +2,10 @@ import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
+import 'package:shared_preferences/shared_preferences.dart';
 
 import '../src/core/di/service_locator.dart';
+import '../src/localization/app_languages.dart';
 import 'features/activity/domain/repositories/activity_repository.dart';
 import 'features/activity/presentation/screens/activity_editor.dart';
 import 'features/dashboard/domain/health_feed.dart';
@@ -18,6 +20,12 @@ import 'features/navigation/presentation/main_shell.dart';
 import 'features/navigation/presentation/tab_placeholder_screen.dart';
 import 'features/nutrition/domain/repositories/meal_repository.dart';
 import 'features/nutrition/presentation/screens/meal_editor.dart';
+import 'features/profile/domain/entities/personal_profile.dart';
+import 'features/profile/domain/repositories/profile_repository.dart';
+import 'features/profile/presentation/bloc/profile_bloc.dart';
+import 'features/profile/presentation/bloc/profile_form.dart';
+import 'features/profile/presentation/screens/profile_flow_screen.dart';
+import 'features/profile/presentation/screens/profile_screen.dart';
 import 'features/weight/domain/repositories/weight_repository.dart';
 import 'features/weight/presentation/screens/weight_editor.dart';
 import 'features/weight/presentation/screens/weight_history_screen.dart';
@@ -25,10 +33,26 @@ import 'features/weight/presentation/screens/weight_history_screen.dart';
 GoRouter createAppRouter() {
   final rootNavigatorKey = GlobalKey<NavigatorState>();
 
+  ProfileBloc profileBloc(ProfileMode mode, {ProfileSection? section, PersonalProfile? profile}) =>
+      ProfileBloc(sl<ProfileRepository>(), sl<SharedPreferencesAsync>(),
+        mode: mode, section: section, original: profile);
+
+  Widget onboarding(BuildContext context, ProfileMode mode) => BlocProvider(
+    create: (_) => profileBloc(mode),
+    child: ProfileFlowScreen(onFinished: () {
+      if (mode == ProfileMode.onboarding && context.canPop()) {
+        context.pop();
+      } else {
+        context.go(mode == ProfileMode.startup ? AppTab.today.path : AppTab.profile.path);
+      }
+    }),
+  );
+
   return GoRouter(
     navigatorKey: rootNavigatorKey,
     routes: [
-      GoRoute(path: '/', redirect: (_, _) => AppTab.today.path),
+      GoRoute(path: '/', builder: (context, _) => onboarding(context, ProfileMode.startup)),
+      GoRoute(path: '/onboarding', builder: (context, _) => onboarding(context, ProfileMode.onboarding)),
       StatefulShellRoute.indexedStack(
         builder: (_, _, navigationShell) => BlocProvider(
           create: (_) => HealthFeedBloc(sl<HealthFeed>(), isToday: false),
@@ -49,7 +73,23 @@ GoRouter createAppRouter() {
                       ),
                     ),
                     AppTab.journal => const JournalScreen(),
-                    AppTab.progress || AppTab.profile => TabPlaceholderScreen(tab: tab),
+                    AppTab.progress => TabPlaceholderScreen(tab: tab),
+                    AppTab.profile => BlocProvider(
+                      create: (_) => profileBloc(ProfileMode.dashboard),
+                      child: ProfileScreen(
+                        onSetup: () => context.push('/onboarding'),
+                        onEdit: (section, profile) {
+                          Navigator.of(context, rootNavigator: true).push(MaterialPageRoute<void>(
+                            builder: (routeContext) => BlocProvider(
+                              create: (_) => profileBloc(ProfileMode.editor, section: section, profile: profile),
+                              child: ProfileFlowScreen(onFinished: () => Navigator.pop(routeContext)),
+                            ),
+                          ));
+                        },
+                        readLanguage: () => AppLanguages.load(sl<SharedPreferencesAsync>()),
+                        onGallery: () => context.pushNamed(designGalleryRoute),
+                      ),
+                    ),
                   },
                   routes: [
                     if (kDebugMode && tab == AppTab.profile)

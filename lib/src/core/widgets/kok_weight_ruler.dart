@@ -31,6 +31,7 @@ class KokWeightRuler extends StatefulWidget {
     this.maximumKilograms = 300,
     this.previousKilograms,
     this.onSave,
+    this.saveLabel,
     this.feedback,
     this.header,
     this.enabled = true,
@@ -50,6 +51,7 @@ class KokWeightRuler extends StatefulWidget {
   final ValueChanged<double> onChanged;
   final ValueChanged<KokWeightUnit> onUnitChanged;
   final ValueChanged<double>? onSave;
+  final String? saveLabel;
   final String? feedback;
   final Widget? header;
   final bool enabled;
@@ -339,7 +341,7 @@ class _KokWeightRulerState extends State<KokWeightRuler> {
                 if (widget.onSave != null) ...[
                   const SizedBox(height: KokSpace.s20),
                   KokButton(
-                    label: context.tr(LocaleKeys.weight_ruler_save),
+                    label: widget.saveLabel ?? context.tr(LocaleKeys.weight_ruler_save),
                     loading: widget.saving,
                     onPressed: !widget.enabled || (widget.requireSelection && !_selected && !_editing)
                         ? null
