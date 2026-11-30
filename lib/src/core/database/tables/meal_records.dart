@@ -22,11 +22,11 @@ class MealRecords extends Table {
   IntColumn get priceMillis => integer().nullable()();
   TextColumn get currency => text().nullable()();
   TextColumn get note => text().nullable()();
-  Column<DateTime> get occurredAt => integer().map(const UtcTimestampConverter())();
+  IntColumn get occurredAt => integer().map(const UtcTimestampConverter())();
   TextColumn get localDate => text()();
   IntColumn get utcOffsetMinutes => integer()();
-  Column<DateTime> get createdAt => integer().map(const UtcTimestampConverter())();
-  Column<DateTime> get updatedAt => integer().map(const UtcTimestampConverter())();
+  IntColumn get createdAt => integer().map(const UtcTimestampConverter())();
+  IntColumn get updatedAt => integer().map(const UtcTimestampConverter())();
 
   @override
   List<String> get customConstraints => [

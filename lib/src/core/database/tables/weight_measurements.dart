@@ -15,7 +15,7 @@ class WeightMeasurements extends Table {
     "NOT NULL CHECK (typeof(weight_grams) = 'integer' AND weight_grams > 0)",
   )();
 
-  Column<DateTime> get measuredAt =>
+  IntColumn get measuredAt =>
       integer().map(const UtcTimestampConverter())();
 
   TextColumn get localDate => text().customConstraint(
@@ -28,10 +28,10 @@ class WeightMeasurements extends Table {
 
   TextColumn get note => text().nullable()();
 
-  Column<DateTime> get createdAt =>
+  IntColumn get createdAt =>
       integer().map(const UtcTimestampConverter())();
 
-  Column<DateTime> get updatedAt =>
+  IntColumn get updatedAt =>
       integer().map(const UtcTimestampConverter())();
 }
 

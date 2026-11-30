@@ -17,7 +17,7 @@ abstract final class KokTheme {
   static ThemeData dark({required bool isArabic}) =>
       isArabic ? _arabicDark : _latinDark;
 
-  static const _lightScheme = ColorScheme(
+  static final _lightScheme = ColorScheme(
     brightness: Brightness.light,
     primary: KokBrand.deepForest,
     onPrimary: KokBrand.warmIvory,
@@ -55,7 +55,7 @@ abstract final class KokTheme {
     surfaceTint: Colors.transparent,
   );
 
-  static const _darkScheme = ColorScheme(
+  static final _darkScheme = ColorScheme(
     brightness: Brightness.dark,
     primary: KokBrand.softPistachio,
     onPrimary: KokBrand.midnightForest,

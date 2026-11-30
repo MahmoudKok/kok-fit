@@ -68,7 +68,7 @@ class _LoggingScreenState extends State<LoggingScreen> {
                 if (widget.request.id == null)
                   Padding(
                     padding: const EdgeInsets.symmetric(horizontal: KokLayout.screenPadding),
-                    child: KokSegmentedControl(
+                    child: KokSegmentedControl<LoggingKind>(
                       labels: {for (final option in LoggingKind.values) option: context.tr(option.labelKey)},
                       value: _kind,
                       onChanged: _saving ? null : (option) {

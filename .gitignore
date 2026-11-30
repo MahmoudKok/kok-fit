@@ -33,6 +33,9 @@ migrate_working_dir/
 /build/
 /coverage/
 
+# Generated Dart files
+*.g.dart
+
 # Symbolication related
 app.*.symbols
 
@@ -47,6 +50,5 @@ app.*.map.json
 # Widget Preview related
 .widget_preview/
 
-# Local reference clones
-/references/repositories/*
-!/references/repositories/README.md
+# Local references
+/references/
