@@ -66,7 +66,9 @@ class RecordTimePicker extends StatelessWidget {
       ),
     );
     if (time == null || !context.mounted ||
-        (time.hour == wall.hour && time.minute == wall.minute)) return;
+        (time.hour == wall.hour && time.minute == wall.minute)) {
+      return;
+    }
     if (keepOffset) {
       final entered = DateTime.utc(wall.year, wall.month, wall.day, time.hour, time.minute);
       final offset = value.utcOffsetMinutes;

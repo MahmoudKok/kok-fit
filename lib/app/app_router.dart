@@ -23,6 +23,7 @@ import 'features/logging/presentation/logging_kind.dart';
 import 'features/logging/presentation/logging_request.dart';
 import 'features/logging/presentation/screens/logging_screen.dart';
 import 'features/navigation/presentation/main_shell.dart';
+import 'features/navigation/presentation/tab_placeholder_screen.dart' show designGalleryRoute;
 import 'features/nutrition/domain/repositories/meal_repository.dart';
 import 'features/nutrition/domain/repositories/meal_template_repository.dart';
 import 'features/nutrition/presentation/bloc/meal_templates_bloc.dart';

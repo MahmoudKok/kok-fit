@@ -14,17 +14,15 @@ import 'kok_selection_tile.dart';
 class KokSelectionCategory {
   const KokSelectionCategory({
     required this.id,
-    required String label,
+    required String this._label,
     this.icon = fallbackIcon,
-  }) : _label = label,
-       labelKey = null;
+  }) : labelKey = null;
 
   const KokSelectionCategory.localized({
     required this.id,
-    required String labelKey,
+    required String this.labelKey,
     required this.icon,
-  }) : _label = null,
-       labelKey = labelKey;
+  }) : _label = null;
 
   static const fallbackIcon = KokIconRole.category;
 
@@ -91,6 +89,9 @@ class KokActivityPicker extends _KokCategorySelector {
     super.maxColumns,
     super.minTileWidth,
   }) : super(groupKey: LocaleKeys.selectors_activity_type, customKey: LocaleKeys.selectors_custom_activity);
+
+  static KokSelectionCategory? categoryFor(String id) =>
+      defaults.where((category) => category.id == id).firstOrNull;
 
   static const defaults = [
     KokSelectionCategory.localized(

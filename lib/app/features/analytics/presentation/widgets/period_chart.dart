@@ -109,7 +109,7 @@ class _PeriodChartState extends State<PeriodChart> {
             IconButton(
               tooltip: context.tr(LocaleKeys.progress_previous_sample),
               icon: const KokIcon(KokIconRole.back, size: KokIconSize.compact),
-              onPressed: index! == 0 ? null : () => setState(() => _index = index! - 1),
+              onPressed: index! == 0 ? null : () => setState(() => _index = index - 1),
             ),
           Expanded(child: Semantics(liveRegion: true, child: Text(selected.description,
             textAlign: TextAlign.center))),

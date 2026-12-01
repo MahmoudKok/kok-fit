@@ -1,5 +1,3 @@
-import 'dart:ui' show FontVariation;
-
 import 'package:flutter/material.dart';
 
 import '../../resources/icons/kok_icons.dart';
@@ -10,12 +8,11 @@ import '../../resources/theme/kok_tokens.dart';
 class KokSelectionTile extends StatefulWidget {
   const KokSelectionTile({
     super.key,
-    required String value,
+    required String this._value,
     required this.label,
     required this.icon,
     this.enabled = true,
-  }) : _value = value,
-       _onPressed = null,
+  }) : _onPressed = null,
        _semanticLabel = null;
 
   const KokSelectionTile.action({
@@ -23,10 +20,9 @@ class KokSelectionTile extends StatefulWidget {
     required this.label,
     required this.icon,
     required VoidCallback? onPressed,
-    String? semanticLabel,
+    this._semanticLabel,
   }) : _value = null,
        _onPressed = onPressed,
-       _semanticLabel = semanticLabel,
        enabled = onPressed != null;
 
   static const double labelSize = 13;

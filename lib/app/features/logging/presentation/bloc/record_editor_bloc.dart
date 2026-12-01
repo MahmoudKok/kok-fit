@@ -29,7 +29,9 @@ class RecordEditorBloc<D, R> extends Bloc<RecordEditorEvent<D>, RecordEditorStat
         return;
       }
       if ((id != null && state.record == null) ||
-          (id == null && event is EditorDeleted<D>)) return;
+          (id == null && event is EditorDeleted<D>)) {
+        return;
+      }
       emit(state.copyWith(saving: true));
       try {
         switch (event) {

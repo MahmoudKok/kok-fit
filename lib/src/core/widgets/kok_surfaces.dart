@@ -175,7 +175,7 @@ class KokSectionHeader extends StatelessWidget {
             ],
           ],
         ),
-        if (action != null) action!,
+        ?action,
       ],
     );
   }
