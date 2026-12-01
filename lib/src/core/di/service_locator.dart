@@ -15,6 +15,10 @@ import '../../../app/features/nutrition/domain/repositories/meal_repository.dart
 import '../../../app/features/nutrition/domain/repositories/meal_template_repository.dart';
 import '../../../app/features/profile/data/repositories/drift_profile_repository.dart';
 import '../../../app/features/profile/domain/repositories/profile_repository.dart';
+import '../../../app/features/reminders/data/drift_reminder_repository.dart';
+import '../../../app/features/reminders/data/local_reminder_notifications.dart';
+import '../../../app/features/reminders/domain/reminder_notifications.dart';
+import '../../../app/features/reminders/domain/reminder_repository.dart';
 import '../../../app/features/settings/data/datasources/shared_preferences_settings_local_data_source.dart';
 import '../../../app/features/settings/data/repositories/settings_repository_impl.dart';
 import '../../../app/features/settings/domain/repositories/base_settings_repository.dart';
@@ -31,6 +35,13 @@ void configurationDependencies() {
   sl.registerLazySingleton<KokDatabase>(
     KokDatabase.native,
     dispose: (database) => database.close(),
+  );
+  sl.registerLazySingleton<ReminderRepository>(
+    () => DriftReminderRepository(sl<KokDatabase>()),
+  );
+  sl.registerLazySingleton<ReminderNotifications>(
+    LocalReminderNotifications.new,
+    dispose: (notifications) => (notifications as LocalReminderNotifications).dispose(),
   );
   sl.registerLazySingleton<WeightRepository>(
     () => DriftWeightRepository(sl<KokDatabase>()),

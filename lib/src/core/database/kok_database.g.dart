@@ -4895,6 +4895,418 @@ class MealTemplatesCompanion extends UpdateCompanion<MealTemplateRow> {
   }
 }
 
+class $LocalRemindersTable extends LocalReminders
+    with TableInfo<$LocalRemindersTable, LocalReminder> {
+  @override
+  final GeneratedDatabase attachedDatabase;
+  final String? _alias;
+  $LocalRemindersTable(this.attachedDatabase, [this._alias]);
+  static const VerificationMeta _idMeta = const VerificationMeta('id');
+  @override
+  late final GeneratedColumn<int> id = GeneratedColumn<int>(
+    'id',
+    aliasedName,
+    false,
+    hasAutoIncrement: true,
+    type: DriftSqlType.int,
+    requiredDuringInsert: false,
+    defaultConstraints: GeneratedColumn.constraintIsAlways(
+      'PRIMARY KEY AUTOINCREMENT',
+    ),
+  );
+  static const VerificationMeta _categoryMeta = const VerificationMeta(
+    'category',
+  );
+  @override
+  late final GeneratedColumn<String> category = GeneratedColumn<String>(
+    'category',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _titleMeta = const VerificationMeta('title');
+  @override
+  late final GeneratedColumn<String> title = GeneratedColumn<String>(
+    'title',
+    aliasedName,
+    true,
+    type: DriftSqlType.string,
+    requiredDuringInsert: false,
+  );
+  static const VerificationMeta _minuteOfDayMeta = const VerificationMeta(
+    'minuteOfDay',
+  );
+  @override
+  late final GeneratedColumn<int> minuteOfDay = GeneratedColumn<int>(
+    'minute_of_day',
+    aliasedName,
+    false,
+    check: () => ComparableExpr(minuteOfDay).isBetweenValues(0, 1439),
+    type: DriftSqlType.int,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _weekdayMaskMeta = const VerificationMeta(
+    'weekdayMask',
+  );
+  @override
+  late final GeneratedColumn<int> weekdayMask = GeneratedColumn<int>(
+    'weekday_mask',
+    aliasedName,
+    false,
+    check: () => ComparableExpr(weekdayMask).isBetweenValues(1, 127),
+    type: DriftSqlType.int,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _enabledMeta = const VerificationMeta(
+    'enabled',
+  );
+  @override
+  late final GeneratedColumn<bool> enabled = GeneratedColumn<bool>(
+    'enabled',
+    aliasedName,
+    false,
+    type: DriftSqlType.bool,
+    requiredDuringInsert: false,
+    defaultConstraints: GeneratedColumn.constraintIsAlways(
+      'CHECK ("enabled" IN (0, 1))',
+    ),
+    defaultValue: const Constant(false),
+  );
+  @override
+  List<GeneratedColumn> get $columns => [
+    id,
+    category,
+    title,
+    minuteOfDay,
+    weekdayMask,
+    enabled,
+  ];
+  @override
+  String get aliasedName => _alias ?? actualTableName;
+  @override
+  String get actualTableName => $name;
+  static const String $name = 'local_reminders';
+  @override
+  VerificationContext validateIntegrity(
+    Insertable<LocalReminder> instance, {
+    bool isInserting = false,
+  }) {
+    final context = VerificationContext();
+    final data = instance.toColumns(true);
+    if (data.containsKey('id')) {
+      context.handle(_idMeta, id.isAcceptableOrUnknown(data['id']!, _idMeta));
+    }
+    if (data.containsKey('category')) {
+      context.handle(
+        _categoryMeta,
+        category.isAcceptableOrUnknown(data['category']!, _categoryMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_categoryMeta);
+    }
+    if (data.containsKey('title')) {
+      context.handle(
+        _titleMeta,
+        title.isAcceptableOrUnknown(data['title']!, _titleMeta),
+      );
+    }
+    if (data.containsKey('minute_of_day')) {
+      context.handle(
+        _minuteOfDayMeta,
+        minuteOfDay.isAcceptableOrUnknown(
+          data['minute_of_day']!,
+          _minuteOfDayMeta,
+        ),
+      );
+    } else if (isInserting) {
+      context.missing(_minuteOfDayMeta);
+    }
+    if (data.containsKey('weekday_mask')) {
+      context.handle(
+        _weekdayMaskMeta,
+        weekdayMask.isAcceptableOrUnknown(
+          data['weekday_mask']!,
+          _weekdayMaskMeta,
+        ),
+      );
+    } else if (isInserting) {
+      context.missing(_weekdayMaskMeta);
+    }
+    if (data.containsKey('enabled')) {
+      context.handle(
+        _enabledMeta,
+        enabled.isAcceptableOrUnknown(data['enabled']!, _enabledMeta),
+      );
+    }
+    return context;
+  }
+
+  @override
+  Set<GeneratedColumn> get $primaryKey => {id};
+  @override
+  LocalReminder map(Map<String, dynamic> data, {String? tablePrefix}) {
+    final effectivePrefix = tablePrefix != null ? '$tablePrefix.' : '';
+    return LocalReminder(
+      id: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}id'],
+      )!,
+      category: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}category'],
+      )!,
+      title: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}title'],
+      ),
+      minuteOfDay: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}minute_of_day'],
+      )!,
+      weekdayMask: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}weekday_mask'],
+      )!,
+      enabled: attachedDatabase.typeMapping.read(
+        DriftSqlType.bool,
+        data['${effectivePrefix}enabled'],
+      )!,
+    );
+  }
+
+  @override
+  $LocalRemindersTable createAlias(String alias) {
+    return $LocalRemindersTable(attachedDatabase, alias);
+  }
+}
+
+class LocalReminder extends DataClass implements Insertable<LocalReminder> {
+  final int id;
+  final String category;
+  final String? title;
+  final int minuteOfDay;
+  final int weekdayMask;
+  final bool enabled;
+  const LocalReminder({
+    required this.id,
+    required this.category,
+    this.title,
+    required this.minuteOfDay,
+    required this.weekdayMask,
+    required this.enabled,
+  });
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    map['id'] = Variable<int>(id);
+    map['category'] = Variable<String>(category);
+    if (!nullToAbsent || title != null) {
+      map['title'] = Variable<String>(title);
+    }
+    map['minute_of_day'] = Variable<int>(minuteOfDay);
+    map['weekday_mask'] = Variable<int>(weekdayMask);
+    map['enabled'] = Variable<bool>(enabled);
+    return map;
+  }
+
+  LocalRemindersCompanion toCompanion(bool nullToAbsent) {
+    return LocalRemindersCompanion(
+      id: Value(id),
+      category: Value(category),
+      title: title == null && nullToAbsent
+          ? const Value.absent()
+          : Value(title),
+      minuteOfDay: Value(minuteOfDay),
+      weekdayMask: Value(weekdayMask),
+      enabled: Value(enabled),
+    );
+  }
+
+  factory LocalReminder.fromJson(
+    Map<String, dynamic> json, {
+    ValueSerializer? serializer,
+  }) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return LocalReminder(
+      id: serializer.fromJson<int>(json['id']),
+      category: serializer.fromJson<String>(json['category']),
+      title: serializer.fromJson<String?>(json['title']),
+      minuteOfDay: serializer.fromJson<int>(json['minuteOfDay']),
+      weekdayMask: serializer.fromJson<int>(json['weekdayMask']),
+      enabled: serializer.fromJson<bool>(json['enabled']),
+    );
+  }
+  @override
+  Map<String, dynamic> toJson({ValueSerializer? serializer}) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return <String, dynamic>{
+      'id': serializer.toJson<int>(id),
+      'category': serializer.toJson<String>(category),
+      'title': serializer.toJson<String?>(title),
+      'minuteOfDay': serializer.toJson<int>(minuteOfDay),
+      'weekdayMask': serializer.toJson<int>(weekdayMask),
+      'enabled': serializer.toJson<bool>(enabled),
+    };
+  }
+
+  LocalReminder copyWith({
+    int? id,
+    String? category,
+    Value<String?> title = const Value.absent(),
+    int? minuteOfDay,
+    int? weekdayMask,
+    bool? enabled,
+  }) => LocalReminder(
+    id: id ?? this.id,
+    category: category ?? this.category,
+    title: title.present ? title.value : this.title,
+    minuteOfDay: minuteOfDay ?? this.minuteOfDay,
+    weekdayMask: weekdayMask ?? this.weekdayMask,
+    enabled: enabled ?? this.enabled,
+  );
+  LocalReminder copyWithCompanion(LocalRemindersCompanion data) {
+    return LocalReminder(
+      id: data.id.present ? data.id.value : this.id,
+      category: data.category.present ? data.category.value : this.category,
+      title: data.title.present ? data.title.value : this.title,
+      minuteOfDay: data.minuteOfDay.present
+          ? data.minuteOfDay.value
+          : this.minuteOfDay,
+      weekdayMask: data.weekdayMask.present
+          ? data.weekdayMask.value
+          : this.weekdayMask,
+      enabled: data.enabled.present ? data.enabled.value : this.enabled,
+    );
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('LocalReminder(')
+          ..write('id: $id, ')
+          ..write('category: $category, ')
+          ..write('title: $title, ')
+          ..write('minuteOfDay: $minuteOfDay, ')
+          ..write('weekdayMask: $weekdayMask, ')
+          ..write('enabled: $enabled')
+          ..write(')'))
+        .toString();
+  }
+
+  @override
+  int get hashCode =>
+      Object.hash(id, category, title, minuteOfDay, weekdayMask, enabled);
+  @override
+  bool operator ==(Object other) =>
+      identical(this, other) ||
+      (other is LocalReminder &&
+          other.id == this.id &&
+          other.category == this.category &&
+          other.title == this.title &&
+          other.minuteOfDay == this.minuteOfDay &&
+          other.weekdayMask == this.weekdayMask &&
+          other.enabled == this.enabled);
+}
+
+class LocalRemindersCompanion extends UpdateCompanion<LocalReminder> {
+  final Value<int> id;
+  final Value<String> category;
+  final Value<String?> title;
+  final Value<int> minuteOfDay;
+  final Value<int> weekdayMask;
+  final Value<bool> enabled;
+  const LocalRemindersCompanion({
+    this.id = const Value.absent(),
+    this.category = const Value.absent(),
+    this.title = const Value.absent(),
+    this.minuteOfDay = const Value.absent(),
+    this.weekdayMask = const Value.absent(),
+    this.enabled = const Value.absent(),
+  });
+  LocalRemindersCompanion.insert({
+    this.id = const Value.absent(),
+    required String category,
+    this.title = const Value.absent(),
+    required int minuteOfDay,
+    required int weekdayMask,
+    this.enabled = const Value.absent(),
+  }) : category = Value(category),
+       minuteOfDay = Value(minuteOfDay),
+       weekdayMask = Value(weekdayMask);
+  static Insertable<LocalReminder> custom({
+    Expression<int>? id,
+    Expression<String>? category,
+    Expression<String>? title,
+    Expression<int>? minuteOfDay,
+    Expression<int>? weekdayMask,
+    Expression<bool>? enabled,
+  }) {
+    return RawValuesInsertable({
+      if (id != null) 'id': id,
+      if (category != null) 'category': category,
+      if (title != null) 'title': title,
+      if (minuteOfDay != null) 'minute_of_day': minuteOfDay,
+      if (weekdayMask != null) 'weekday_mask': weekdayMask,
+      if (enabled != null) 'enabled': enabled,
+    });
+  }
+
+  LocalRemindersCompanion copyWith({
+    Value<int>? id,
+    Value<String>? category,
+    Value<String?>? title,
+    Value<int>? minuteOfDay,
+    Value<int>? weekdayMask,
+    Value<bool>? enabled,
+  }) {
+    return LocalRemindersCompanion(
+      id: id ?? this.id,
+      category: category ?? this.category,
+      title: title ?? this.title,
+      minuteOfDay: minuteOfDay ?? this.minuteOfDay,
+      weekdayMask: weekdayMask ?? this.weekdayMask,
+      enabled: enabled ?? this.enabled,
+    );
+  }
+
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    if (id.present) {
+      map['id'] = Variable<int>(id.value);
+    }
+    if (category.present) {
+      map['category'] = Variable<String>(category.value);
+    }
+    if (title.present) {
+      map['title'] = Variable<String>(title.value);
+    }
+    if (minuteOfDay.present) {
+      map['minute_of_day'] = Variable<int>(minuteOfDay.value);
+    }
+    if (weekdayMask.present) {
+      map['weekday_mask'] = Variable<int>(weekdayMask.value);
+    }
+    if (enabled.present) {
+      map['enabled'] = Variable<bool>(enabled.value);
+    }
+    return map;
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('LocalRemindersCompanion(')
+          ..write('id: $id, ')
+          ..write('category: $category, ')
+          ..write('title: $title, ')
+          ..write('minuteOfDay: $minuteOfDay, ')
+          ..write('weekdayMask: $weekdayMask, ')
+          ..write('enabled: $enabled')
+          ..write(')'))
+        .toString();
+  }
+}
+
 abstract class _$KokDatabase extends GeneratedDatabase {
   _$KokDatabase(QueryExecutor e) : super(e);
   $KokDatabaseManager get managers => $KokDatabaseManager(this);
@@ -4912,6 +5324,7 @@ abstract class _$KokDatabase extends GeneratedDatabase {
   );
   late final $GoalRevisionsTable goalRevisions = $GoalRevisionsTable(this);
   late final $MealTemplatesTable mealTemplates = $MealTemplatesTable(this);
+  late final $LocalRemindersTable localReminders = $LocalRemindersTable(this);
   late final Index weightMeasurementsMeasuredAtIdx = Index(
     'weight_measurements_measured_at_idx',
     'CREATE INDEX IF NOT EXISTS weight_measurements_measured_at_idx ON weight_measurements (measured_at)',
@@ -4952,6 +5365,7 @@ abstract class _$KokDatabase extends GeneratedDatabase {
     personalProfiles,
     goalRevisions,
     mealTemplates,
+    localReminders,
     weightMeasurementsMeasuredAtIdx,
     weightMeasurementsLocalDateIdx,
     mealRecordsOccurredAtIdx,
@@ -7354,6 +7768,234 @@ typedef $$MealTemplatesTableProcessedTableManager =
       MealTemplateRow,
       PrefetchHooks Function()
     >;
+typedef $$LocalRemindersTableCreateCompanionBuilder =
+    LocalRemindersCompanion Function({
+      Value<int> id,
+      required String category,
+      Value<String?> title,
+      required int minuteOfDay,
+      required int weekdayMask,
+      Value<bool> enabled,
+    });
+typedef $$LocalRemindersTableUpdateCompanionBuilder =
+    LocalRemindersCompanion Function({
+      Value<int> id,
+      Value<String> category,
+      Value<String?> title,
+      Value<int> minuteOfDay,
+      Value<int> weekdayMask,
+      Value<bool> enabled,
+    });
+
+class $$LocalRemindersTableFilterComposer
+    extends Composer<_$KokDatabase, $LocalRemindersTable> {
+  $$LocalRemindersTableFilterComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  ColumnFilters<int> get id => $composableBuilder(
+    column: $table.id,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get category => $composableBuilder(
+    column: $table.category,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get title => $composableBuilder(
+    column: $table.title,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<int> get minuteOfDay => $composableBuilder(
+    column: $table.minuteOfDay,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<int> get weekdayMask => $composableBuilder(
+    column: $table.weekdayMask,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<bool> get enabled => $composableBuilder(
+    column: $table.enabled,
+    builder: (column) => ColumnFilters(column),
+  );
+}
+
+class $$LocalRemindersTableOrderingComposer
+    extends Composer<_$KokDatabase, $LocalRemindersTable> {
+  $$LocalRemindersTableOrderingComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  ColumnOrderings<int> get id => $composableBuilder(
+    column: $table.id,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get category => $composableBuilder(
+    column: $table.category,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get title => $composableBuilder(
+    column: $table.title,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<int> get minuteOfDay => $composableBuilder(
+    column: $table.minuteOfDay,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<int> get weekdayMask => $composableBuilder(
+    column: $table.weekdayMask,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<bool> get enabled => $composableBuilder(
+    column: $table.enabled,
+    builder: (column) => ColumnOrderings(column),
+  );
+}
+
+class $$LocalRemindersTableAnnotationComposer
+    extends Composer<_$KokDatabase, $LocalRemindersTable> {
+  $$LocalRemindersTableAnnotationComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  GeneratedColumn<int> get id =>
+      $composableBuilder(column: $table.id, builder: (column) => column);
+
+  GeneratedColumn<String> get category =>
+      $composableBuilder(column: $table.category, builder: (column) => column);
+
+  GeneratedColumn<String> get title =>
+      $composableBuilder(column: $table.title, builder: (column) => column);
+
+  GeneratedColumn<int> get minuteOfDay => $composableBuilder(
+    column: $table.minuteOfDay,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<int> get weekdayMask => $composableBuilder(
+    column: $table.weekdayMask,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<bool> get enabled =>
+      $composableBuilder(column: $table.enabled, builder: (column) => column);
+}
+
+class $$LocalRemindersTableTableManager
+    extends
+        RootTableManager<
+          _$KokDatabase,
+          $LocalRemindersTable,
+          LocalReminder,
+          $$LocalRemindersTableFilterComposer,
+          $$LocalRemindersTableOrderingComposer,
+          $$LocalRemindersTableAnnotationComposer,
+          $$LocalRemindersTableCreateCompanionBuilder,
+          $$LocalRemindersTableUpdateCompanionBuilder,
+          (
+            LocalReminder,
+            BaseReferences<_$KokDatabase, $LocalRemindersTable, LocalReminder>,
+          ),
+          LocalReminder,
+          PrefetchHooks Function()
+        > {
+  $$LocalRemindersTableTableManager(
+    _$KokDatabase db,
+    $LocalRemindersTable table,
+  ) : super(
+        TableManagerState(
+          db: db,
+          table: table,
+          createFilteringComposer: () =>
+              $$LocalRemindersTableFilterComposer($db: db, $table: table),
+          createOrderingComposer: () =>
+              $$LocalRemindersTableOrderingComposer($db: db, $table: table),
+          createComputedFieldComposer: () =>
+              $$LocalRemindersTableAnnotationComposer($db: db, $table: table),
+          updateCompanionCallback:
+              ({
+                Value<int> id = const Value.absent(),
+                Value<String> category = const Value.absent(),
+                Value<String?> title = const Value.absent(),
+                Value<int> minuteOfDay = const Value.absent(),
+                Value<int> weekdayMask = const Value.absent(),
+                Value<bool> enabled = const Value.absent(),
+              }) => LocalRemindersCompanion(
+                id: id,
+                category: category,
+                title: title,
+                minuteOfDay: minuteOfDay,
+                weekdayMask: weekdayMask,
+                enabled: enabled,
+              ),
+          createCompanionCallback:
+              ({
+                Value<int> id = const Value.absent(),
+                required String category,
+                Value<String?> title = const Value.absent(),
+                required int minuteOfDay,
+                required int weekdayMask,
+                Value<bool> enabled = const Value.absent(),
+              }) => LocalRemindersCompanion.insert(
+                id: id,
+                category: category,
+                title: title,
+                minuteOfDay: minuteOfDay,
+                weekdayMask: weekdayMask,
+                enabled: enabled,
+              ),
+          withReferenceMapper: (p0) => p0
+              .map(
+                (e) => (
+                  e.readTable<$LocalRemindersTable, LocalReminder>(table),
+                  BaseReferences<
+                    _$KokDatabase,
+                    $LocalRemindersTable,
+                    LocalReminder
+                  >(db, table, e),
+                ),
+              )
+              .toList(),
+          prefetchHooksCallback: null,
+        ),
+      );
+}
+
+typedef $$LocalRemindersTableProcessedTableManager =
+    ProcessedTableManager<
+      _$KokDatabase,
+      $LocalRemindersTable,
+      LocalReminder,
+      $$LocalRemindersTableFilterComposer,
+      $$LocalRemindersTableOrderingComposer,
+      $$LocalRemindersTableAnnotationComposer,
+      $$LocalRemindersTableCreateCompanionBuilder,
+      $$LocalRemindersTableUpdateCompanionBuilder,
+      (
+        LocalReminder,
+        BaseReferences<_$KokDatabase, $LocalRemindersTable, LocalReminder>,
+      ),
+      LocalReminder,
+      PrefetchHooks Function()
+    >;
 
 class $KokDatabaseManager {
   final _$KokDatabase _db;
@@ -7372,4 +8014,6 @@ class $KokDatabaseManager {
       $$GoalRevisionsTableTableManager(_db, _db.goalRevisions);
   $$MealTemplatesTableTableManager get mealTemplates =>
       $$MealTemplatesTableTableManager(_db, _db.mealTemplates);
+  $$LocalRemindersTableTableManager get localReminders =>
+      $$LocalRemindersTableTableManager(_db, _db.localReminders);
 }

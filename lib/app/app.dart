@@ -7,6 +7,9 @@ import '../src/localization/app_languages.dart';
 import 'features/goals/domain/repositories/goal_repository.dart';
 import 'features/goals/presentation/bloc/goals_bloc.dart';
 import 'features/init_app/presentation/bloc/init_app_bloc.dart';
+import 'features/reminders/domain/reminder_notifications.dart';
+import 'features/reminders/domain/reminder_repository.dart';
+import 'features/reminders/presentation/reminders_bloc.dart';
 import 'features/profile/domain/repositories/profile_repository.dart';
 import 'features/settings/domain/entities/app_theme_mode.dart';
 import 'features/settings/domain/usecases/update_theme_mode_usecase.dart';
@@ -35,6 +38,7 @@ class KokFitApp extends StatelessWidget {
       providers: [
         BlocProvider(create: (_) => InitAppBloc(sl<UpdateThemeModeUseCase>(), themeMode)),
         BlocProvider(create: (_) => GoalsBloc(sl<GoalRepository>(), sl<ProfileRepository>())),
+        BlocProvider(create: (_) => RemindersBloc(sl<ReminderRepository>(), sl<ReminderNotifications>())),
       ],
       child: const MainApp(),
     ),

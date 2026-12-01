@@ -30,6 +30,7 @@ class ProfileScreen extends StatelessWidget {
     super.key,
     required this.onSetup,
     required this.onGoals,
+    required this.onReminders,
     required this.onEdit,
     required this.readLanguage,
     required this.onGallery,
@@ -37,6 +38,7 @@ class ProfileScreen extends StatelessWidget {
 
   final VoidCallback onSetup;
   final VoidCallback onGoals;
+  final VoidCallback onReminders;
   final void Function(ProfileSection section, PersonalProfile profile) onEdit;
   final Future<AppLanguages> Function() readLanguage;
   final VoidCallback onGallery;
@@ -135,6 +137,8 @@ class ProfileScreen extends StatelessWidget {
                     _SettingRow(icon: icon, label: context.tr(profileSectionKey(section)),
                       detail: section == ProfileSection.currency ? profile.preferredCurrency : null,
                       onTap: () => onEdit(section, profile)),
+                _SettingRow(icon: KokIconRole.reminders, label: context.tr(LocaleKeys.reminders_title),
+                  onTap: onReminders),
                 _SettingRow(icon: KokIconRole.journal, label: context.tr(LocaleKeys.profile_language),
                   onTap: () => _chooseLanguage(context)),
                 _SettingRow(icon: KokIconRole.lightMode, label: context.tr(LocaleKeys.profile_appearance),

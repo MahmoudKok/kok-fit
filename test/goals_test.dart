@@ -237,7 +237,7 @@ void main() {
       final version = await db
           .customSelect('PRAGMA user_version')
           .getSingle();
-      expect(version.read<int>('user_version'), 6);
+      expect(version.read<int>('user_version'), 7);
     });
 
     test('creates goal revisions on a clean install', () async {

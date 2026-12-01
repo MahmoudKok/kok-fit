@@ -18,6 +18,7 @@ import 'package:kok_fit/app/features/nutrition/data/repositories/drift_meal_temp
 import 'package:kok_fit/app/features/nutrition/domain/entities/meal.dart';
 import 'package:kok_fit/app/features/profile/data/repositories/drift_profile_repository.dart';
 import 'package:kok_fit/app/features/profile/domain/entities/personal_profile.dart';
+import 'package:kok_fit/app/features/reminders/data/drift_reminder_repository.dart';
 import 'package:kok_fit/app/features/weight/data/repositories/drift_weight_repository.dart';
 import 'package:kok_fit/app/features/weight/domain/entities/weight_measurement.dart';
 import 'package:kok_fit/src/core/database/kok_database.dart' show KokDatabase;
@@ -38,7 +39,7 @@ Map<String, String> _schemaSql(int version) {
 
 Future<void> _expectCurrentSchema(KokDatabase db) async {
   final version = await db.customSelect('PRAGMA user_version').getSingle();
-  expect(version.read<int>('user_version'), 6);
+  expect(version.read<int>('user_version'), 7);
   final rows = await db.customSelect('''
     SELECT name, sql FROM sqlite_master
     WHERE sql IS NOT NULL AND substr(name, 1, 7) <> 'sqlite_'
@@ -46,7 +47,7 @@ Future<void> _expectCurrentSchema(KokDatabase db) async {
   expect({
     for (final row in rows) row.read<String>('name'): row.read<String>('sql'),
   }, {
-    for (final entry in _schemaSql(6).entries)
+    for (final entry in _schemaSql(7).entries)
       entry.key: entry.value.replaceFirst('IF NOT EXISTS ', '').replaceFirst(RegExp(r';$'), ''),
   });
   final integrity = await db.customSelect('PRAGMA integrity_check').getSingle();
@@ -54,14 +55,14 @@ Future<void> _expectCurrentSchema(KokDatabase db) async {
 }
 
 void main() {
-  test('fresh install matches the exported v6 schema', () async {
+  test('fresh install matches the exported v7 schema', () async {
     final db = KokDatabase(NativeDatabase.memory());
     addTearDown(db.close);
     await _expectCurrentSchema(db);
   });
 
-  for (final version in [1, 2, 3, 4, 5]) {
-    test('upgrades v$version to v6 and retains its historical records', () async {
+  for (final version in [1, 2, 3, 4, 5, 6]) {
+    test('upgrades v$version to v7 and retains its historical records', () async {
       final db = KokDatabase(NativeDatabase.memory(setup: (raw) {
         for (final sql in _schemaSql(version).values) {
           raw.execute(sql);
@@ -106,6 +107,13 @@ void main() {
                    (4, '2026-11-30', $instant, 'lose', 68000, 70453, 2100)
           ''');
         }
+        if (version >= 6) {
+          raw.execute('''
+            INSERT INTO meal_templates
+              (id, name, category_id, category_label, favorite, created_at, updated_at)
+            VALUES (5, 'Saved soup', 'lunch', 'Lunch', 1, $instant, $instant)
+          ''');
+        }
         raw.userVersion = version;
       }));
       addTearDown(db.close);
@@ -146,7 +154,13 @@ void main() {
         durationMinutes: 20, caloriesBurned: 0, time: _time,
       ));
       expect((await activities.read(id)).draft.caloriesBurned, 0);
-      expect(await DriftMealTemplateRepository(db).watch().first, isEmpty);
+      final templates = DriftMealTemplateRepository(db);
+      if (version >= 6) {
+        expect((await templates.watch(favoritesOnly: true).first).single.id, 5);
+      } else {
+        expect(await templates.watch().first, isEmpty);
+      }
+      expect(await DriftReminderRepository(db).readAll(), isEmpty);
       final goals = DriftGoalRepository(db, DriftWeightRepository(db));
       final history = await goals.watchHistory().first;
       if (version >= 5) {

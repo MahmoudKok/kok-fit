@@ -35,6 +35,7 @@ import 'features/profile/presentation/bloc/profile_bloc.dart';
 import 'features/profile/presentation/bloc/profile_form.dart';
 import 'features/profile/presentation/screens/profile_flow_screen.dart';
 import 'features/profile/presentation/screens/profile_screen.dart';
+import 'features/reminders/presentation/reminders_screen.dart';
 import 'features/weight/domain/repositories/weight_repository.dart';
 import 'features/weight/presentation/screens/weight_editor.dart';
 import 'features/weight/presentation/screens/weight_history_screen.dart';
@@ -91,6 +92,7 @@ GoRouter createAppRouter() {
                       child: ProfileScreen(
                         onSetup: () => context.push('/onboarding'),
                         onGoals: () => context.push(goalsPath),
+                        onReminders: () => context.push(remindersPath),
                         onEdit: (section, profile) {
                           Navigator.of(context, rootNavigator: true).push(MaterialPageRoute<void>(
                             builder: (routeContext) => BlocProvider(
@@ -118,6 +120,7 @@ GoRouter createAppRouter() {
             ),
         ],
       ),
+      GoRoute(path: remindersPath, builder: (_, _) => const RemindersScreen()),
       GoRoute(
         path: goalsPath,
         builder: (_, _) => BlocProvider(
