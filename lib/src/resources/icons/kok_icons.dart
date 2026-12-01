@@ -32,6 +32,7 @@ enum KokIconRole {
   lightMode(HugeIcons.strokeRoundedSun01),
   darkMode(HugeIcons.strokeRoundedMoon02),
   search(HugeIcons.strokeRoundedSearch01),
+  favorite(HugeIcons.strokeRoundedBookmark01),
   confirm(HugeIcons.strokeRoundedTick01),
   close(HugeIcons.strokeRoundedCancel01),
   back(HugeIcons.strokeRoundedArrowLeft01),

@@ -5,6 +5,7 @@ import 'tables/activity_records.dart';
 import 'tables/goal_revisions.dart';
 import 'tables/health_categories.dart';
 import 'tables/meal_records.dart';
+import 'tables/meal_templates.dart';
 import 'tables/personal_profiles.dart';
 import 'tables/weight_measurements.dart';
 
@@ -17,6 +18,7 @@ part 'kok_database.g.dart';
   ActivityRecords,
   PersonalProfiles,
   GoalRevisions,
+  MealTemplates,
 ])
 class KokDatabase extends _$KokDatabase {
   KokDatabase(super.executor);
@@ -24,7 +26,7 @@ class KokDatabase extends _$KokDatabase {
   KokDatabase.native() : this(driftDatabase(name: 'kok_fit'));
 
   @override
-  int get schemaVersion => 5;
+  int get schemaVersion => 6;
 
   @override
   MigrationStrategy get migration => MigrationStrategy(
@@ -37,6 +39,7 @@ class KokDatabase extends _$KokDatabase {
       if (from <= 2) await _upgradeTo3(migrator);
       if (from <= 3) await migrator.createTable(personalProfiles);
       if (from <= 4) await _upgradeTo5(migrator);
+      if (from <= 5) await migrator.createTable(mealTemplates);
     }),
   );
 

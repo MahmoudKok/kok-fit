@@ -7,8 +7,8 @@ Branch `feat/goals-analytics-and-favorites`. Baseline `f720056` snapshots the go
 | S4.3.2 Goals | Independent targets, weight ruler and optional date, illustrated journey, eligibility and energy estimates, revision history, live Today and Profile, save guard and retry | `4c73895` | Pending |
 | S5.1 Analytics | Inclusive calendar periods, nutrition coverage and effective goals, activity, currency-grouped expenses | `8acc655` | Pending |
 | S5.2 Weight | Daily latest weights, moving averages and contributing counts, extrema, change and goal metrics | `775e5fa` | Pending |
-| S5.3 Progress | Shared period navigation, four analytics sections, chart inspection and localized summaries | See Git subject `feat(progress): implement interactive health analytics dashboard` | Pending |
-| S6.1 Templates | Additive schema, management and favorites, editable new meal drafts | Pending | Pending |
+| S5.3 Progress | Shared period navigation, four analytics sections, chart inspection and localized summaries | `9c110c9` | Pending |
+| S6.1 Templates | Additive schema, management and favorites, editable new meal drafts | See Git subject `feat(nutrition): implement meal favorites and reusable templates` | Pending |
 | S6.2 Journal | Composable localized search, date and category filters, editable repeat drafts | Pending | Pending |
 
 ## S4.3.2
@@ -28,3 +28,9 @@ Trend samples use the latest instant per stored date, then the greatest ID for t
 ## S5.3
 
 Used the supplied Progress reference to guide the period controls and metric selector. Native charts share a calendar axis, render gaps and localized selected-point descriptions, and accept touch and button navigation. Cached FL Chart 1.1.1 and 1.2.0 require Equatable 2, while Kok Fit uses Equatable 3. The charts use no new package. Reviewed tab routing, snapshot replacement, empty and partial values, date controls, RTL and responsive layouts in source. Visual checks are pending.
+
+## S6.1
+
+Schema v6 adds only `meal_templates`; existing table and index definitions and previous snapshots were checked against v5. Templates store copies with nullable amounts, original currency and category label, and no record time. Add Meal applies a template with the current time and the date from the logging route. The shared form confirms replacement of an edited draft and uses the existing record save guard. The saved meals screen supports creation, editing, confirmed deletion, favorites, and local search. Reviewed the open, prefill, save and return routes and added migration coverage for v1 through v5 and a template isolation fixture.
+
+The original cached Flutter package configuration matched the baseline lockfile. The sandboxed build-runner invocation encountered a Dart telemetry timestamp permission error while compiling its builder. The approved cached build-runner invocation succeeded, followed by the cached Drift schema dump. The app and written tests still require a validation session.

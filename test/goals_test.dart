@@ -149,8 +149,8 @@ void main() {
     });
   });
 
-  group('schema v5', () {
-    test('upgrades v4 to v5 and retains existing records', () async {
+  group('goal schema migrations', () {
+    test('upgrades v4 through goal and template schemas and retains existing records', () async {
       final snapshot =
           jsonDecode(
                 File(
@@ -200,7 +200,7 @@ void main() {
       final version = await db
           .customSelect('PRAGMA user_version')
           .getSingle();
-      expect(version.read<int>('user_version'), 5);
+      expect(version.read<int>('user_version'), 6);
     });
 
     test('creates goal revisions on a clean install', () async {

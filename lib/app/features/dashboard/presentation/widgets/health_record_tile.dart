@@ -13,6 +13,7 @@ import '../../../activity/presentation/screens/activity_editor.dart' show intens
 import '../../../logging/domain/record_category.dart';
 import '../../../logging/presentation/logging_kind.dart';
 import '../../../logging/presentation/logging_request.dart';
+import '../../../nutrition/presentation/bloc/meal_templates_bloc.dart';
 import '../../../nutrition/presentation/widgets/meal_quantity_unit_field.dart';
 import '../../../weight/presentation/screens/weight_history_screen.dart' show formatWeight;
 import '../../domain/health_records.dart';
@@ -170,6 +171,11 @@ class HealthRecordTile extends StatelessWidget {
           onPressed: bloc.state.deleting ? null
               : () => Navigator.of(dialog).pop(_RecordAction.delete),
         ),
+        if (entry is MealEntry)
+          KokButton(
+            label: dialog.tr(LocaleKeys.template_save_favorite), variant: KokButtonVariant.text,
+            onPressed: () => Navigator.of(dialog).pop(_RecordAction.favorite),
+          ),
         KokButton(
           label: dialog.tr(LocaleKeys.log_edit),
           onPressed: () => Navigator.of(dialog).pop(_RecordAction.edit),
@@ -177,6 +183,12 @@ class HealthRecordTile extends StatelessWidget {
       ],
     );
     if (action == null || !context.mounted) return;
+    if (action == _RecordAction.favorite) {
+      if (entry case MealEntry(:final meal)) {
+        context.read<MealTemplatesBloc>().add(MealTemplateSavedFromMeal(meal));
+      }
+      return;
+    }
     if (action == _RecordAction.edit) {
       context.push(kind.path, extra: LoggingRequest(id: entry.id));
       return;
@@ -200,4 +212,4 @@ class HealthRecordTile extends StatelessWidget {
   }
 }
 
-enum _RecordAction { edit, delete }
+enum _RecordAction { edit, delete, favorite }

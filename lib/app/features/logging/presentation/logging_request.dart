@@ -1,10 +1,12 @@
+import '../../nutrition/domain/entities/meal.dart';
 import '../domain/record_time.dart';
 
 class LoggingRequest {
-  const LoggingRequest({this.date, this.id});
+  const LoggingRequest({this.date, this.id, this.mealSeed});
 
   final DateTime? date;
   final int? id;
+  final MealDetails? mealSeed;
 
   RecordTime initialTime() {
     final now = DateTime.now();

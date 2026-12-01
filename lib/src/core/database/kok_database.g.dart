@@ -3954,6 +3954,947 @@ class GoalRevisionsCompanion extends UpdateCompanion<GoalRevisionRow> {
   }
 }
 
+class $MealTemplatesTable extends MealTemplates
+    with TableInfo<$MealTemplatesTable, MealTemplateRow> {
+  @override
+  final GeneratedDatabase attachedDatabase;
+  final String? _alias;
+  $MealTemplatesTable(this.attachedDatabase, [this._alias]);
+  static const VerificationMeta _idMeta = const VerificationMeta('id');
+  @override
+  late final GeneratedColumn<int> id = GeneratedColumn<int>(
+    'id',
+    aliasedName,
+    false,
+    hasAutoIncrement: true,
+    type: DriftSqlType.int,
+    requiredDuringInsert: false,
+    defaultConstraints: GeneratedColumn.constraintIsAlways(
+      'PRIMARY KEY AUTOINCREMENT',
+    ),
+  );
+  static const VerificationMeta _nameMeta = const VerificationMeta('name');
+  @override
+  late final GeneratedColumn<String> name = GeneratedColumn<String>(
+    'name',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _categoryIdMeta = const VerificationMeta(
+    'categoryId',
+  );
+  @override
+  late final GeneratedColumn<String> categoryId = GeneratedColumn<String>(
+    'category_id',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _categoryLabelMeta = const VerificationMeta(
+    'categoryLabel',
+  );
+  @override
+  late final GeneratedColumn<String> categoryLabel = GeneratedColumn<String>(
+    'category_label',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _caloriesMeta = const VerificationMeta(
+    'calories',
+  );
+  @override
+  late final GeneratedColumn<int> calories = GeneratedColumn<int>(
+    'calories',
+    aliasedName,
+    true,
+    type: DriftSqlType.int,
+    requiredDuringInsert: false,
+  );
+  static const VerificationMeta _proteinMilligramsMeta = const VerificationMeta(
+    'proteinMilligrams',
+  );
+  @override
+  late final GeneratedColumn<int> proteinMilligrams = GeneratedColumn<int>(
+    'protein_milligrams',
+    aliasedName,
+    true,
+    type: DriftSqlType.int,
+    requiredDuringInsert: false,
+  );
+  static const VerificationMeta _carbohydrateMilligramsMeta =
+      const VerificationMeta('carbohydrateMilligrams');
+  @override
+  late final GeneratedColumn<int> carbohydrateMilligrams = GeneratedColumn<int>(
+    'carbohydrate_milligrams',
+    aliasedName,
+    true,
+    type: DriftSqlType.int,
+    requiredDuringInsert: false,
+  );
+  static const VerificationMeta _fatMilligramsMeta = const VerificationMeta(
+    'fatMilligrams',
+  );
+  @override
+  late final GeneratedColumn<int> fatMilligrams = GeneratedColumn<int>(
+    'fat_milligrams',
+    aliasedName,
+    true,
+    type: DriftSqlType.int,
+    requiredDuringInsert: false,
+  );
+  static const VerificationMeta _quantityMillisMeta = const VerificationMeta(
+    'quantityMillis',
+  );
+  @override
+  late final GeneratedColumn<int> quantityMillis = GeneratedColumn<int>(
+    'quantity_millis',
+    aliasedName,
+    true,
+    type: DriftSqlType.int,
+    requiredDuringInsert: false,
+  );
+  static const VerificationMeta _quantityUnitMeta = const VerificationMeta(
+    'quantityUnit',
+  );
+  @override
+  late final GeneratedColumn<String> quantityUnit = GeneratedColumn<String>(
+    'quantity_unit',
+    aliasedName,
+    true,
+    type: DriftSqlType.string,
+    requiredDuringInsert: false,
+  );
+  static const VerificationMeta _priceMillisMeta = const VerificationMeta(
+    'priceMillis',
+  );
+  @override
+  late final GeneratedColumn<int> priceMillis = GeneratedColumn<int>(
+    'price_millis',
+    aliasedName,
+    true,
+    type: DriftSqlType.int,
+    requiredDuringInsert: false,
+  );
+  static const VerificationMeta _currencyMeta = const VerificationMeta(
+    'currency',
+  );
+  @override
+  late final GeneratedColumn<String> currency = GeneratedColumn<String>(
+    'currency',
+    aliasedName,
+    true,
+    type: DriftSqlType.string,
+    requiredDuringInsert: false,
+  );
+  static const VerificationMeta _noteMeta = const VerificationMeta('note');
+  @override
+  late final GeneratedColumn<String> note = GeneratedColumn<String>(
+    'note',
+    aliasedName,
+    true,
+    type: DriftSqlType.string,
+    requiredDuringInsert: false,
+  );
+  static const VerificationMeta _favoriteMeta = const VerificationMeta(
+    'favorite',
+  );
+  @override
+  late final GeneratedColumn<bool> favorite = GeneratedColumn<bool>(
+    'favorite',
+    aliasedName,
+    false,
+    type: DriftSqlType.bool,
+    requiredDuringInsert: false,
+    defaultConstraints: GeneratedColumn.constraintIsAlways(
+      'CHECK ("favorite" IN (0, 1))',
+    ),
+    defaultValue: const Constant(false),
+  );
+  @override
+  late final GeneratedColumnWithTypeConverter<DateTime, int> createdAt =
+      GeneratedColumn<int>(
+        'created_at',
+        aliasedName,
+        false,
+        type: DriftSqlType.int,
+        requiredDuringInsert: true,
+      ).withConverter<DateTime>($MealTemplatesTable.$convertercreatedAt);
+  @override
+  late final GeneratedColumnWithTypeConverter<DateTime, int> updatedAt =
+      GeneratedColumn<int>(
+        'updated_at',
+        aliasedName,
+        false,
+        type: DriftSqlType.int,
+        requiredDuringInsert: true,
+      ).withConverter<DateTime>($MealTemplatesTable.$converterupdatedAt);
+  @override
+  List<GeneratedColumn> get $columns => [
+    id,
+    name,
+    categoryId,
+    categoryLabel,
+    calories,
+    proteinMilligrams,
+    carbohydrateMilligrams,
+    fatMilligrams,
+    quantityMillis,
+    quantityUnit,
+    priceMillis,
+    currency,
+    note,
+    favorite,
+    createdAt,
+    updatedAt,
+  ];
+  @override
+  String get aliasedName => _alias ?? actualTableName;
+  @override
+  String get actualTableName => $name;
+  static const String $name = 'meal_templates';
+  @override
+  VerificationContext validateIntegrity(
+    Insertable<MealTemplateRow> instance, {
+    bool isInserting = false,
+  }) {
+    final context = VerificationContext();
+    final data = instance.toColumns(true);
+    if (data.containsKey('id')) {
+      context.handle(_idMeta, id.isAcceptableOrUnknown(data['id']!, _idMeta));
+    }
+    if (data.containsKey('name')) {
+      context.handle(
+        _nameMeta,
+        name.isAcceptableOrUnknown(data['name']!, _nameMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_nameMeta);
+    }
+    if (data.containsKey('category_id')) {
+      context.handle(
+        _categoryIdMeta,
+        categoryId.isAcceptableOrUnknown(data['category_id']!, _categoryIdMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_categoryIdMeta);
+    }
+    if (data.containsKey('category_label')) {
+      context.handle(
+        _categoryLabelMeta,
+        categoryLabel.isAcceptableOrUnknown(
+          data['category_label']!,
+          _categoryLabelMeta,
+        ),
+      );
+    } else if (isInserting) {
+      context.missing(_categoryLabelMeta);
+    }
+    if (data.containsKey('calories')) {
+      context.handle(
+        _caloriesMeta,
+        calories.isAcceptableOrUnknown(data['calories']!, _caloriesMeta),
+      );
+    }
+    if (data.containsKey('protein_milligrams')) {
+      context.handle(
+        _proteinMilligramsMeta,
+        proteinMilligrams.isAcceptableOrUnknown(
+          data['protein_milligrams']!,
+          _proteinMilligramsMeta,
+        ),
+      );
+    }
+    if (data.containsKey('carbohydrate_milligrams')) {
+      context.handle(
+        _carbohydrateMilligramsMeta,
+        carbohydrateMilligrams.isAcceptableOrUnknown(
+          data['carbohydrate_milligrams']!,
+          _carbohydrateMilligramsMeta,
+        ),
+      );
+    }
+    if (data.containsKey('fat_milligrams')) {
+      context.handle(
+        _fatMilligramsMeta,
+        fatMilligrams.isAcceptableOrUnknown(
+          data['fat_milligrams']!,
+          _fatMilligramsMeta,
+        ),
+      );
+    }
+    if (data.containsKey('quantity_millis')) {
+      context.handle(
+        _quantityMillisMeta,
+        quantityMillis.isAcceptableOrUnknown(
+          data['quantity_millis']!,
+          _quantityMillisMeta,
+        ),
+      );
+    }
+    if (data.containsKey('quantity_unit')) {
+      context.handle(
+        _quantityUnitMeta,
+        quantityUnit.isAcceptableOrUnknown(
+          data['quantity_unit']!,
+          _quantityUnitMeta,
+        ),
+      );
+    }
+    if (data.containsKey('price_millis')) {
+      context.handle(
+        _priceMillisMeta,
+        priceMillis.isAcceptableOrUnknown(
+          data['price_millis']!,
+          _priceMillisMeta,
+        ),
+      );
+    }
+    if (data.containsKey('currency')) {
+      context.handle(
+        _currencyMeta,
+        currency.isAcceptableOrUnknown(data['currency']!, _currencyMeta),
+      );
+    }
+    if (data.containsKey('note')) {
+      context.handle(
+        _noteMeta,
+        note.isAcceptableOrUnknown(data['note']!, _noteMeta),
+      );
+    }
+    if (data.containsKey('favorite')) {
+      context.handle(
+        _favoriteMeta,
+        favorite.isAcceptableOrUnknown(data['favorite']!, _favoriteMeta),
+      );
+    }
+    return context;
+  }
+
+  @override
+  Set<GeneratedColumn> get $primaryKey => {id};
+  @override
+  MealTemplateRow map(Map<String, dynamic> data, {String? tablePrefix}) {
+    final effectivePrefix = tablePrefix != null ? '$tablePrefix.' : '';
+    return MealTemplateRow(
+      id: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}id'],
+      )!,
+      name: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}name'],
+      )!,
+      categoryId: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}category_id'],
+      )!,
+      categoryLabel: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}category_label'],
+      )!,
+      calories: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}calories'],
+      ),
+      proteinMilligrams: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}protein_milligrams'],
+      ),
+      carbohydrateMilligrams: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}carbohydrate_milligrams'],
+      ),
+      fatMilligrams: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}fat_milligrams'],
+      ),
+      quantityMillis: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}quantity_millis'],
+      ),
+      quantityUnit: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}quantity_unit'],
+      ),
+      priceMillis: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}price_millis'],
+      ),
+      currency: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}currency'],
+      ),
+      note: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}note'],
+      ),
+      favorite: attachedDatabase.typeMapping.read(
+        DriftSqlType.bool,
+        data['${effectivePrefix}favorite'],
+      )!,
+      createdAt: $MealTemplatesTable.$convertercreatedAt.fromSql(
+        attachedDatabase.typeMapping.read(
+          DriftSqlType.int,
+          data['${effectivePrefix}created_at'],
+        )!,
+      ),
+      updatedAt: $MealTemplatesTable.$converterupdatedAt.fromSql(
+        attachedDatabase.typeMapping.read(
+          DriftSqlType.int,
+          data['${effectivePrefix}updated_at'],
+        )!,
+      ),
+    );
+  }
+
+  @override
+  $MealTemplatesTable createAlias(String alias) {
+    return $MealTemplatesTable(attachedDatabase, alias);
+  }
+
+  static TypeConverter<DateTime, int> $convertercreatedAt =
+      const UtcTimestampConverter();
+  static TypeConverter<DateTime, int> $converterupdatedAt =
+      const UtcTimestampConverter();
+}
+
+class MealTemplateRow extends DataClass implements Insertable<MealTemplateRow> {
+  final int id;
+  final String name;
+  final String categoryId;
+  final String categoryLabel;
+  final int? calories;
+  final int? proteinMilligrams;
+  final int? carbohydrateMilligrams;
+  final int? fatMilligrams;
+  final int? quantityMillis;
+  final String? quantityUnit;
+  final int? priceMillis;
+  final String? currency;
+  final String? note;
+  final bool favorite;
+  final DateTime createdAt;
+  final DateTime updatedAt;
+  const MealTemplateRow({
+    required this.id,
+    required this.name,
+    required this.categoryId,
+    required this.categoryLabel,
+    this.calories,
+    this.proteinMilligrams,
+    this.carbohydrateMilligrams,
+    this.fatMilligrams,
+    this.quantityMillis,
+    this.quantityUnit,
+    this.priceMillis,
+    this.currency,
+    this.note,
+    required this.favorite,
+    required this.createdAt,
+    required this.updatedAt,
+  });
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    map['id'] = Variable<int>(id);
+    map['name'] = Variable<String>(name);
+    map['category_id'] = Variable<String>(categoryId);
+    map['category_label'] = Variable<String>(categoryLabel);
+    if (!nullToAbsent || calories != null) {
+      map['calories'] = Variable<int>(calories);
+    }
+    if (!nullToAbsent || proteinMilligrams != null) {
+      map['protein_milligrams'] = Variable<int>(proteinMilligrams);
+    }
+    if (!nullToAbsent || carbohydrateMilligrams != null) {
+      map['carbohydrate_milligrams'] = Variable<int>(carbohydrateMilligrams);
+    }
+    if (!nullToAbsent || fatMilligrams != null) {
+      map['fat_milligrams'] = Variable<int>(fatMilligrams);
+    }
+    if (!nullToAbsent || quantityMillis != null) {
+      map['quantity_millis'] = Variable<int>(quantityMillis);
+    }
+    if (!nullToAbsent || quantityUnit != null) {
+      map['quantity_unit'] = Variable<String>(quantityUnit);
+    }
+    if (!nullToAbsent || priceMillis != null) {
+      map['price_millis'] = Variable<int>(priceMillis);
+    }
+    if (!nullToAbsent || currency != null) {
+      map['currency'] = Variable<String>(currency);
+    }
+    if (!nullToAbsent || note != null) {
+      map['note'] = Variable<String>(note);
+    }
+    map['favorite'] = Variable<bool>(favorite);
+    {
+      map['created_at'] = Variable<int>(
+        $MealTemplatesTable.$convertercreatedAt.toSql(createdAt),
+      );
+    }
+    {
+      map['updated_at'] = Variable<int>(
+        $MealTemplatesTable.$converterupdatedAt.toSql(updatedAt),
+      );
+    }
+    return map;
+  }
+
+  MealTemplatesCompanion toCompanion(bool nullToAbsent) {
+    return MealTemplatesCompanion(
+      id: Value(id),
+      name: Value(name),
+      categoryId: Value(categoryId),
+      categoryLabel: Value(categoryLabel),
+      calories: calories == null && nullToAbsent
+          ? const Value.absent()
+          : Value(calories),
+      proteinMilligrams: proteinMilligrams == null && nullToAbsent
+          ? const Value.absent()
+          : Value(proteinMilligrams),
+      carbohydrateMilligrams: carbohydrateMilligrams == null && nullToAbsent
+          ? const Value.absent()
+          : Value(carbohydrateMilligrams),
+      fatMilligrams: fatMilligrams == null && nullToAbsent
+          ? const Value.absent()
+          : Value(fatMilligrams),
+      quantityMillis: quantityMillis == null && nullToAbsent
+          ? const Value.absent()
+          : Value(quantityMillis),
+      quantityUnit: quantityUnit == null && nullToAbsent
+          ? const Value.absent()
+          : Value(quantityUnit),
+      priceMillis: priceMillis == null && nullToAbsent
+          ? const Value.absent()
+          : Value(priceMillis),
+      currency: currency == null && nullToAbsent
+          ? const Value.absent()
+          : Value(currency),
+      note: note == null && nullToAbsent ? const Value.absent() : Value(note),
+      favorite: Value(favorite),
+      createdAt: Value(createdAt),
+      updatedAt: Value(updatedAt),
+    );
+  }
+
+  factory MealTemplateRow.fromJson(
+    Map<String, dynamic> json, {
+    ValueSerializer? serializer,
+  }) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return MealTemplateRow(
+      id: serializer.fromJson<int>(json['id']),
+      name: serializer.fromJson<String>(json['name']),
+      categoryId: serializer.fromJson<String>(json['categoryId']),
+      categoryLabel: serializer.fromJson<String>(json['categoryLabel']),
+      calories: serializer.fromJson<int?>(json['calories']),
+      proteinMilligrams: serializer.fromJson<int?>(json['proteinMilligrams']),
+      carbohydrateMilligrams: serializer.fromJson<int?>(
+        json['carbohydrateMilligrams'],
+      ),
+      fatMilligrams: serializer.fromJson<int?>(json['fatMilligrams']),
+      quantityMillis: serializer.fromJson<int?>(json['quantityMillis']),
+      quantityUnit: serializer.fromJson<String?>(json['quantityUnit']),
+      priceMillis: serializer.fromJson<int?>(json['priceMillis']),
+      currency: serializer.fromJson<String?>(json['currency']),
+      note: serializer.fromJson<String?>(json['note']),
+      favorite: serializer.fromJson<bool>(json['favorite']),
+      createdAt: serializer.fromJson<DateTime>(json['createdAt']),
+      updatedAt: serializer.fromJson<DateTime>(json['updatedAt']),
+    );
+  }
+  @override
+  Map<String, dynamic> toJson({ValueSerializer? serializer}) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return <String, dynamic>{
+      'id': serializer.toJson<int>(id),
+      'name': serializer.toJson<String>(name),
+      'categoryId': serializer.toJson<String>(categoryId),
+      'categoryLabel': serializer.toJson<String>(categoryLabel),
+      'calories': serializer.toJson<int?>(calories),
+      'proteinMilligrams': serializer.toJson<int?>(proteinMilligrams),
+      'carbohydrateMilligrams': serializer.toJson<int?>(carbohydrateMilligrams),
+      'fatMilligrams': serializer.toJson<int?>(fatMilligrams),
+      'quantityMillis': serializer.toJson<int?>(quantityMillis),
+      'quantityUnit': serializer.toJson<String?>(quantityUnit),
+      'priceMillis': serializer.toJson<int?>(priceMillis),
+      'currency': serializer.toJson<String?>(currency),
+      'note': serializer.toJson<String?>(note),
+      'favorite': serializer.toJson<bool>(favorite),
+      'createdAt': serializer.toJson<DateTime>(createdAt),
+      'updatedAt': serializer.toJson<DateTime>(updatedAt),
+    };
+  }
+
+  MealTemplateRow copyWith({
+    int? id,
+    String? name,
+    String? categoryId,
+    String? categoryLabel,
+    Value<int?> calories = const Value.absent(),
+    Value<int?> proteinMilligrams = const Value.absent(),
+    Value<int?> carbohydrateMilligrams = const Value.absent(),
+    Value<int?> fatMilligrams = const Value.absent(),
+    Value<int?> quantityMillis = const Value.absent(),
+    Value<String?> quantityUnit = const Value.absent(),
+    Value<int?> priceMillis = const Value.absent(),
+    Value<String?> currency = const Value.absent(),
+    Value<String?> note = const Value.absent(),
+    bool? favorite,
+    DateTime? createdAt,
+    DateTime? updatedAt,
+  }) => MealTemplateRow(
+    id: id ?? this.id,
+    name: name ?? this.name,
+    categoryId: categoryId ?? this.categoryId,
+    categoryLabel: categoryLabel ?? this.categoryLabel,
+    calories: calories.present ? calories.value : this.calories,
+    proteinMilligrams: proteinMilligrams.present
+        ? proteinMilligrams.value
+        : this.proteinMilligrams,
+    carbohydrateMilligrams: carbohydrateMilligrams.present
+        ? carbohydrateMilligrams.value
+        : this.carbohydrateMilligrams,
+    fatMilligrams: fatMilligrams.present
+        ? fatMilligrams.value
+        : this.fatMilligrams,
+    quantityMillis: quantityMillis.present
+        ? quantityMillis.value
+        : this.quantityMillis,
+    quantityUnit: quantityUnit.present ? quantityUnit.value : this.quantityUnit,
+    priceMillis: priceMillis.present ? priceMillis.value : this.priceMillis,
+    currency: currency.present ? currency.value : this.currency,
+    note: note.present ? note.value : this.note,
+    favorite: favorite ?? this.favorite,
+    createdAt: createdAt ?? this.createdAt,
+    updatedAt: updatedAt ?? this.updatedAt,
+  );
+  MealTemplateRow copyWithCompanion(MealTemplatesCompanion data) {
+    return MealTemplateRow(
+      id: data.id.present ? data.id.value : this.id,
+      name: data.name.present ? data.name.value : this.name,
+      categoryId: data.categoryId.present
+          ? data.categoryId.value
+          : this.categoryId,
+      categoryLabel: data.categoryLabel.present
+          ? data.categoryLabel.value
+          : this.categoryLabel,
+      calories: data.calories.present ? data.calories.value : this.calories,
+      proteinMilligrams: data.proteinMilligrams.present
+          ? data.proteinMilligrams.value
+          : this.proteinMilligrams,
+      carbohydrateMilligrams: data.carbohydrateMilligrams.present
+          ? data.carbohydrateMilligrams.value
+          : this.carbohydrateMilligrams,
+      fatMilligrams: data.fatMilligrams.present
+          ? data.fatMilligrams.value
+          : this.fatMilligrams,
+      quantityMillis: data.quantityMillis.present
+          ? data.quantityMillis.value
+          : this.quantityMillis,
+      quantityUnit: data.quantityUnit.present
+          ? data.quantityUnit.value
+          : this.quantityUnit,
+      priceMillis: data.priceMillis.present
+          ? data.priceMillis.value
+          : this.priceMillis,
+      currency: data.currency.present ? data.currency.value : this.currency,
+      note: data.note.present ? data.note.value : this.note,
+      favorite: data.favorite.present ? data.favorite.value : this.favorite,
+      createdAt: data.createdAt.present ? data.createdAt.value : this.createdAt,
+      updatedAt: data.updatedAt.present ? data.updatedAt.value : this.updatedAt,
+    );
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('MealTemplateRow(')
+          ..write('id: $id, ')
+          ..write('name: $name, ')
+          ..write('categoryId: $categoryId, ')
+          ..write('categoryLabel: $categoryLabel, ')
+          ..write('calories: $calories, ')
+          ..write('proteinMilligrams: $proteinMilligrams, ')
+          ..write('carbohydrateMilligrams: $carbohydrateMilligrams, ')
+          ..write('fatMilligrams: $fatMilligrams, ')
+          ..write('quantityMillis: $quantityMillis, ')
+          ..write('quantityUnit: $quantityUnit, ')
+          ..write('priceMillis: $priceMillis, ')
+          ..write('currency: $currency, ')
+          ..write('note: $note, ')
+          ..write('favorite: $favorite, ')
+          ..write('createdAt: $createdAt, ')
+          ..write('updatedAt: $updatedAt')
+          ..write(')'))
+        .toString();
+  }
+
+  @override
+  int get hashCode => Object.hash(
+    id,
+    name,
+    categoryId,
+    categoryLabel,
+    calories,
+    proteinMilligrams,
+    carbohydrateMilligrams,
+    fatMilligrams,
+    quantityMillis,
+    quantityUnit,
+    priceMillis,
+    currency,
+    note,
+    favorite,
+    createdAt,
+    updatedAt,
+  );
+  @override
+  bool operator ==(Object other) =>
+      identical(this, other) ||
+      (other is MealTemplateRow &&
+          other.id == this.id &&
+          other.name == this.name &&
+          other.categoryId == this.categoryId &&
+          other.categoryLabel == this.categoryLabel &&
+          other.calories == this.calories &&
+          other.proteinMilligrams == this.proteinMilligrams &&
+          other.carbohydrateMilligrams == this.carbohydrateMilligrams &&
+          other.fatMilligrams == this.fatMilligrams &&
+          other.quantityMillis == this.quantityMillis &&
+          other.quantityUnit == this.quantityUnit &&
+          other.priceMillis == this.priceMillis &&
+          other.currency == this.currency &&
+          other.note == this.note &&
+          other.favorite == this.favorite &&
+          other.createdAt == this.createdAt &&
+          other.updatedAt == this.updatedAt);
+}
+
+class MealTemplatesCompanion extends UpdateCompanion<MealTemplateRow> {
+  final Value<int> id;
+  final Value<String> name;
+  final Value<String> categoryId;
+  final Value<String> categoryLabel;
+  final Value<int?> calories;
+  final Value<int?> proteinMilligrams;
+  final Value<int?> carbohydrateMilligrams;
+  final Value<int?> fatMilligrams;
+  final Value<int?> quantityMillis;
+  final Value<String?> quantityUnit;
+  final Value<int?> priceMillis;
+  final Value<String?> currency;
+  final Value<String?> note;
+  final Value<bool> favorite;
+  final Value<DateTime> createdAt;
+  final Value<DateTime> updatedAt;
+  const MealTemplatesCompanion({
+    this.id = const Value.absent(),
+    this.name = const Value.absent(),
+    this.categoryId = const Value.absent(),
+    this.categoryLabel = const Value.absent(),
+    this.calories = const Value.absent(),
+    this.proteinMilligrams = const Value.absent(),
+    this.carbohydrateMilligrams = const Value.absent(),
+    this.fatMilligrams = const Value.absent(),
+    this.quantityMillis = const Value.absent(),
+    this.quantityUnit = const Value.absent(),
+    this.priceMillis = const Value.absent(),
+    this.currency = const Value.absent(),
+    this.note = const Value.absent(),
+    this.favorite = const Value.absent(),
+    this.createdAt = const Value.absent(),
+    this.updatedAt = const Value.absent(),
+  });
+  MealTemplatesCompanion.insert({
+    this.id = const Value.absent(),
+    required String name,
+    required String categoryId,
+    required String categoryLabel,
+    this.calories = const Value.absent(),
+    this.proteinMilligrams = const Value.absent(),
+    this.carbohydrateMilligrams = const Value.absent(),
+    this.fatMilligrams = const Value.absent(),
+    this.quantityMillis = const Value.absent(),
+    this.quantityUnit = const Value.absent(),
+    this.priceMillis = const Value.absent(),
+    this.currency = const Value.absent(),
+    this.note = const Value.absent(),
+    this.favorite = const Value.absent(),
+    required DateTime createdAt,
+    required DateTime updatedAt,
+  }) : name = Value(name),
+       categoryId = Value(categoryId),
+       categoryLabel = Value(categoryLabel),
+       createdAt = Value(createdAt),
+       updatedAt = Value(updatedAt);
+  static Insertable<MealTemplateRow> custom({
+    Expression<int>? id,
+    Expression<String>? name,
+    Expression<String>? categoryId,
+    Expression<String>? categoryLabel,
+    Expression<int>? calories,
+    Expression<int>? proteinMilligrams,
+    Expression<int>? carbohydrateMilligrams,
+    Expression<int>? fatMilligrams,
+    Expression<int>? quantityMillis,
+    Expression<String>? quantityUnit,
+    Expression<int>? priceMillis,
+    Expression<String>? currency,
+    Expression<String>? note,
+    Expression<bool>? favorite,
+    Expression<int>? createdAt,
+    Expression<int>? updatedAt,
+  }) {
+    return RawValuesInsertable({
+      if (id != null) 'id': id,
+      if (name != null) 'name': name,
+      if (categoryId != null) 'category_id': categoryId,
+      if (categoryLabel != null) 'category_label': categoryLabel,
+      if (calories != null) 'calories': calories,
+      if (proteinMilligrams != null) 'protein_milligrams': proteinMilligrams,
+      if (carbohydrateMilligrams != null)
+        'carbohydrate_milligrams': carbohydrateMilligrams,
+      if (fatMilligrams != null) 'fat_milligrams': fatMilligrams,
+      if (quantityMillis != null) 'quantity_millis': quantityMillis,
+      if (quantityUnit != null) 'quantity_unit': quantityUnit,
+      if (priceMillis != null) 'price_millis': priceMillis,
+      if (currency != null) 'currency': currency,
+      if (note != null) 'note': note,
+      if (favorite != null) 'favorite': favorite,
+      if (createdAt != null) 'created_at': createdAt,
+      if (updatedAt != null) 'updated_at': updatedAt,
+    });
+  }
+
+  MealTemplatesCompanion copyWith({
+    Value<int>? id,
+    Value<String>? name,
+    Value<String>? categoryId,
+    Value<String>? categoryLabel,
+    Value<int?>? calories,
+    Value<int?>? proteinMilligrams,
+    Value<int?>? carbohydrateMilligrams,
+    Value<int?>? fatMilligrams,
+    Value<int?>? quantityMillis,
+    Value<String?>? quantityUnit,
+    Value<int?>? priceMillis,
+    Value<String?>? currency,
+    Value<String?>? note,
+    Value<bool>? favorite,
+    Value<DateTime>? createdAt,
+    Value<DateTime>? updatedAt,
+  }) {
+    return MealTemplatesCompanion(
+      id: id ?? this.id,
+      name: name ?? this.name,
+      categoryId: categoryId ?? this.categoryId,
+      categoryLabel: categoryLabel ?? this.categoryLabel,
+      calories: calories ?? this.calories,
+      proteinMilligrams: proteinMilligrams ?? this.proteinMilligrams,
+      carbohydrateMilligrams:
+          carbohydrateMilligrams ?? this.carbohydrateMilligrams,
+      fatMilligrams: fatMilligrams ?? this.fatMilligrams,
+      quantityMillis: quantityMillis ?? this.quantityMillis,
+      quantityUnit: quantityUnit ?? this.quantityUnit,
+      priceMillis: priceMillis ?? this.priceMillis,
+      currency: currency ?? this.currency,
+      note: note ?? this.note,
+      favorite: favorite ?? this.favorite,
+      createdAt: createdAt ?? this.createdAt,
+      updatedAt: updatedAt ?? this.updatedAt,
+    );
+  }
+
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    if (id.present) {
+      map['id'] = Variable<int>(id.value);
+    }
+    if (name.present) {
+      map['name'] = Variable<String>(name.value);
+    }
+    if (categoryId.present) {
+      map['category_id'] = Variable<String>(categoryId.value);
+    }
+    if (categoryLabel.present) {
+      map['category_label'] = Variable<String>(categoryLabel.value);
+    }
+    if (calories.present) {
+      map['calories'] = Variable<int>(calories.value);
+    }
+    if (proteinMilligrams.present) {
+      map['protein_milligrams'] = Variable<int>(proteinMilligrams.value);
+    }
+    if (carbohydrateMilligrams.present) {
+      map['carbohydrate_milligrams'] = Variable<int>(
+        carbohydrateMilligrams.value,
+      );
+    }
+    if (fatMilligrams.present) {
+      map['fat_milligrams'] = Variable<int>(fatMilligrams.value);
+    }
+    if (quantityMillis.present) {
+      map['quantity_millis'] = Variable<int>(quantityMillis.value);
+    }
+    if (quantityUnit.present) {
+      map['quantity_unit'] = Variable<String>(quantityUnit.value);
+    }
+    if (priceMillis.present) {
+      map['price_millis'] = Variable<int>(priceMillis.value);
+    }
+    if (currency.present) {
+      map['currency'] = Variable<String>(currency.value);
+    }
+    if (note.present) {
+      map['note'] = Variable<String>(note.value);
+    }
+    if (favorite.present) {
+      map['favorite'] = Variable<bool>(favorite.value);
+    }
+    if (createdAt.present) {
+      map['created_at'] = Variable<int>(
+        $MealTemplatesTable.$convertercreatedAt.toSql(createdAt.value),
+      );
+    }
+    if (updatedAt.present) {
+      map['updated_at'] = Variable<int>(
+        $MealTemplatesTable.$converterupdatedAt.toSql(updatedAt.value),
+      );
+    }
+    return map;
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('MealTemplatesCompanion(')
+          ..write('id: $id, ')
+          ..write('name: $name, ')
+          ..write('categoryId: $categoryId, ')
+          ..write('categoryLabel: $categoryLabel, ')
+          ..write('calories: $calories, ')
+          ..write('proteinMilligrams: $proteinMilligrams, ')
+          ..write('carbohydrateMilligrams: $carbohydrateMilligrams, ')
+          ..write('fatMilligrams: $fatMilligrams, ')
+          ..write('quantityMillis: $quantityMillis, ')
+          ..write('quantityUnit: $quantityUnit, ')
+          ..write('priceMillis: $priceMillis, ')
+          ..write('currency: $currency, ')
+          ..write('note: $note, ')
+          ..write('favorite: $favorite, ')
+          ..write('createdAt: $createdAt, ')
+          ..write('updatedAt: $updatedAt')
+          ..write(')'))
+        .toString();
+  }
+}
+
 abstract class _$KokDatabase extends GeneratedDatabase {
   _$KokDatabase(QueryExecutor e) : super(e);
   $KokDatabaseManager get managers => $KokDatabaseManager(this);
@@ -3970,6 +4911,7 @@ abstract class _$KokDatabase extends GeneratedDatabase {
     this,
   );
   late final $GoalRevisionsTable goalRevisions = $GoalRevisionsTable(this);
+  late final $MealTemplatesTable mealTemplates = $MealTemplatesTable(this);
   late final Index weightMeasurementsMeasuredAtIdx = Index(
     'weight_measurements_measured_at_idx',
     'CREATE INDEX IF NOT EXISTS weight_measurements_measured_at_idx ON weight_measurements (measured_at)',
@@ -4009,6 +4951,7 @@ abstract class _$KokDatabase extends GeneratedDatabase {
     activityRecords,
     personalProfiles,
     goalRevisions,
+    mealTemplates,
     weightMeasurementsMeasuredAtIdx,
     weightMeasurementsLocalDateIdx,
     mealRecordsOccurredAtIdx,
@@ -5981,6 +6924,436 @@ typedef $$GoalRevisionsTableProcessedTableManager =
       GoalRevisionRow,
       PrefetchHooks Function()
     >;
+typedef $$MealTemplatesTableCreateCompanionBuilder =
+    MealTemplatesCompanion Function({
+      Value<int> id,
+      required String name,
+      required String categoryId,
+      required String categoryLabel,
+      Value<int?> calories,
+      Value<int?> proteinMilligrams,
+      Value<int?> carbohydrateMilligrams,
+      Value<int?> fatMilligrams,
+      Value<int?> quantityMillis,
+      Value<String?> quantityUnit,
+      Value<int?> priceMillis,
+      Value<String?> currency,
+      Value<String?> note,
+      Value<bool> favorite,
+      required DateTime createdAt,
+      required DateTime updatedAt,
+    });
+typedef $$MealTemplatesTableUpdateCompanionBuilder =
+    MealTemplatesCompanion Function({
+      Value<int> id,
+      Value<String> name,
+      Value<String> categoryId,
+      Value<String> categoryLabel,
+      Value<int?> calories,
+      Value<int?> proteinMilligrams,
+      Value<int?> carbohydrateMilligrams,
+      Value<int?> fatMilligrams,
+      Value<int?> quantityMillis,
+      Value<String?> quantityUnit,
+      Value<int?> priceMillis,
+      Value<String?> currency,
+      Value<String?> note,
+      Value<bool> favorite,
+      Value<DateTime> createdAt,
+      Value<DateTime> updatedAt,
+    });
+
+class $$MealTemplatesTableFilterComposer
+    extends Composer<_$KokDatabase, $MealTemplatesTable> {
+  $$MealTemplatesTableFilterComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  ColumnFilters<int> get id => $composableBuilder(
+    column: $table.id,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get name => $composableBuilder(
+    column: $table.name,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get categoryId => $composableBuilder(
+    column: $table.categoryId,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get categoryLabel => $composableBuilder(
+    column: $table.categoryLabel,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<int> get calories => $composableBuilder(
+    column: $table.calories,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<int> get proteinMilligrams => $composableBuilder(
+    column: $table.proteinMilligrams,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<int> get carbohydrateMilligrams => $composableBuilder(
+    column: $table.carbohydrateMilligrams,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<int> get fatMilligrams => $composableBuilder(
+    column: $table.fatMilligrams,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<int> get quantityMillis => $composableBuilder(
+    column: $table.quantityMillis,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get quantityUnit => $composableBuilder(
+    column: $table.quantityUnit,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<int> get priceMillis => $composableBuilder(
+    column: $table.priceMillis,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get currency => $composableBuilder(
+    column: $table.currency,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get note => $composableBuilder(
+    column: $table.note,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<bool> get favorite => $composableBuilder(
+    column: $table.favorite,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnWithTypeConverterFilters<DateTime, DateTime, int> get createdAt =>
+      $composableBuilder(
+        column: $table.createdAt,
+        builder: (column) => ColumnWithTypeConverterFilters(column),
+      );
+
+  ColumnWithTypeConverterFilters<DateTime, DateTime, int> get updatedAt =>
+      $composableBuilder(
+        column: $table.updatedAt,
+        builder: (column) => ColumnWithTypeConverterFilters(column),
+      );
+}
+
+class $$MealTemplatesTableOrderingComposer
+    extends Composer<_$KokDatabase, $MealTemplatesTable> {
+  $$MealTemplatesTableOrderingComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  ColumnOrderings<int> get id => $composableBuilder(
+    column: $table.id,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get name => $composableBuilder(
+    column: $table.name,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get categoryId => $composableBuilder(
+    column: $table.categoryId,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get categoryLabel => $composableBuilder(
+    column: $table.categoryLabel,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<int> get calories => $composableBuilder(
+    column: $table.calories,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<int> get proteinMilligrams => $composableBuilder(
+    column: $table.proteinMilligrams,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<int> get carbohydrateMilligrams => $composableBuilder(
+    column: $table.carbohydrateMilligrams,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<int> get fatMilligrams => $composableBuilder(
+    column: $table.fatMilligrams,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<int> get quantityMillis => $composableBuilder(
+    column: $table.quantityMillis,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get quantityUnit => $composableBuilder(
+    column: $table.quantityUnit,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<int> get priceMillis => $composableBuilder(
+    column: $table.priceMillis,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get currency => $composableBuilder(
+    column: $table.currency,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get note => $composableBuilder(
+    column: $table.note,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<bool> get favorite => $composableBuilder(
+    column: $table.favorite,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<int> get createdAt => $composableBuilder(
+    column: $table.createdAt,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<int> get updatedAt => $composableBuilder(
+    column: $table.updatedAt,
+    builder: (column) => ColumnOrderings(column),
+  );
+}
+
+class $$MealTemplatesTableAnnotationComposer
+    extends Composer<_$KokDatabase, $MealTemplatesTable> {
+  $$MealTemplatesTableAnnotationComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  GeneratedColumn<int> get id =>
+      $composableBuilder(column: $table.id, builder: (column) => column);
+
+  GeneratedColumn<String> get name =>
+      $composableBuilder(column: $table.name, builder: (column) => column);
+
+  GeneratedColumn<String> get categoryId => $composableBuilder(
+    column: $table.categoryId,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<String> get categoryLabel => $composableBuilder(
+    column: $table.categoryLabel,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<int> get calories =>
+      $composableBuilder(column: $table.calories, builder: (column) => column);
+
+  GeneratedColumn<int> get proteinMilligrams => $composableBuilder(
+    column: $table.proteinMilligrams,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<int> get carbohydrateMilligrams => $composableBuilder(
+    column: $table.carbohydrateMilligrams,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<int> get fatMilligrams => $composableBuilder(
+    column: $table.fatMilligrams,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<int> get quantityMillis => $composableBuilder(
+    column: $table.quantityMillis,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<String> get quantityUnit => $composableBuilder(
+    column: $table.quantityUnit,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<int> get priceMillis => $composableBuilder(
+    column: $table.priceMillis,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<String> get currency =>
+      $composableBuilder(column: $table.currency, builder: (column) => column);
+
+  GeneratedColumn<String> get note =>
+      $composableBuilder(column: $table.note, builder: (column) => column);
+
+  GeneratedColumn<bool> get favorite =>
+      $composableBuilder(column: $table.favorite, builder: (column) => column);
+
+  GeneratedColumnWithTypeConverter<DateTime, int> get createdAt =>
+      $composableBuilder(column: $table.createdAt, builder: (column) => column);
+
+  GeneratedColumnWithTypeConverter<DateTime, int> get updatedAt =>
+      $composableBuilder(column: $table.updatedAt, builder: (column) => column);
+}
+
+class $$MealTemplatesTableTableManager
+    extends
+        RootTableManager<
+          _$KokDatabase,
+          $MealTemplatesTable,
+          MealTemplateRow,
+          $$MealTemplatesTableFilterComposer,
+          $$MealTemplatesTableOrderingComposer,
+          $$MealTemplatesTableAnnotationComposer,
+          $$MealTemplatesTableCreateCompanionBuilder,
+          $$MealTemplatesTableUpdateCompanionBuilder,
+          (
+            MealTemplateRow,
+            BaseReferences<_$KokDatabase, $MealTemplatesTable, MealTemplateRow>,
+          ),
+          MealTemplateRow,
+          PrefetchHooks Function()
+        > {
+  $$MealTemplatesTableTableManager(_$KokDatabase db, $MealTemplatesTable table)
+    : super(
+        TableManagerState(
+          db: db,
+          table: table,
+          createFilteringComposer: () =>
+              $$MealTemplatesTableFilterComposer($db: db, $table: table),
+          createOrderingComposer: () =>
+              $$MealTemplatesTableOrderingComposer($db: db, $table: table),
+          createComputedFieldComposer: () =>
+              $$MealTemplatesTableAnnotationComposer($db: db, $table: table),
+          updateCompanionCallback:
+              ({
+                Value<int> id = const Value.absent(),
+                Value<String> name = const Value.absent(),
+                Value<String> categoryId = const Value.absent(),
+                Value<String> categoryLabel = const Value.absent(),
+                Value<int?> calories = const Value.absent(),
+                Value<int?> proteinMilligrams = const Value.absent(),
+                Value<int?> carbohydrateMilligrams = const Value.absent(),
+                Value<int?> fatMilligrams = const Value.absent(),
+                Value<int?> quantityMillis = const Value.absent(),
+                Value<String?> quantityUnit = const Value.absent(),
+                Value<int?> priceMillis = const Value.absent(),
+                Value<String?> currency = const Value.absent(),
+                Value<String?> note = const Value.absent(),
+                Value<bool> favorite = const Value.absent(),
+                Value<DateTime> createdAt = const Value.absent(),
+                Value<DateTime> updatedAt = const Value.absent(),
+              }) => MealTemplatesCompanion(
+                id: id,
+                name: name,
+                categoryId: categoryId,
+                categoryLabel: categoryLabel,
+                calories: calories,
+                proteinMilligrams: proteinMilligrams,
+                carbohydrateMilligrams: carbohydrateMilligrams,
+                fatMilligrams: fatMilligrams,
+                quantityMillis: quantityMillis,
+                quantityUnit: quantityUnit,
+                priceMillis: priceMillis,
+                currency: currency,
+                note: note,
+                favorite: favorite,
+                createdAt: createdAt,
+                updatedAt: updatedAt,
+              ),
+          createCompanionCallback:
+              ({
+                Value<int> id = const Value.absent(),
+                required String name,
+                required String categoryId,
+                required String categoryLabel,
+                Value<int?> calories = const Value.absent(),
+                Value<int?> proteinMilligrams = const Value.absent(),
+                Value<int?> carbohydrateMilligrams = const Value.absent(),
+                Value<int?> fatMilligrams = const Value.absent(),
+                Value<int?> quantityMillis = const Value.absent(),
+                Value<String?> quantityUnit = const Value.absent(),
+                Value<int?> priceMillis = const Value.absent(),
+                Value<String?> currency = const Value.absent(),
+                Value<String?> note = const Value.absent(),
+                Value<bool> favorite = const Value.absent(),
+                required DateTime createdAt,
+                required DateTime updatedAt,
+              }) => MealTemplatesCompanion.insert(
+                id: id,
+                name: name,
+                categoryId: categoryId,
+                categoryLabel: categoryLabel,
+                calories: calories,
+                proteinMilligrams: proteinMilligrams,
+                carbohydrateMilligrams: carbohydrateMilligrams,
+                fatMilligrams: fatMilligrams,
+                quantityMillis: quantityMillis,
+                quantityUnit: quantityUnit,
+                priceMillis: priceMillis,
+                currency: currency,
+                note: note,
+                favorite: favorite,
+                createdAt: createdAt,
+                updatedAt: updatedAt,
+              ),
+          withReferenceMapper: (p0) => p0
+              .map(
+                (e) => (
+                  e.readTable<$MealTemplatesTable, MealTemplateRow>(table),
+                  BaseReferences<
+                    _$KokDatabase,
+                    $MealTemplatesTable,
+                    MealTemplateRow
+                  >(db, table, e),
+                ),
+              )
+              .toList(),
+          prefetchHooksCallback: null,
+        ),
+      );
+}
+
+typedef $$MealTemplatesTableProcessedTableManager =
+    ProcessedTableManager<
+      _$KokDatabase,
+      $MealTemplatesTable,
+      MealTemplateRow,
+      $$MealTemplatesTableFilterComposer,
+      $$MealTemplatesTableOrderingComposer,
+      $$MealTemplatesTableAnnotationComposer,
+      $$MealTemplatesTableCreateCompanionBuilder,
+      $$MealTemplatesTableUpdateCompanionBuilder,
+      (
+        MealTemplateRow,
+        BaseReferences<_$KokDatabase, $MealTemplatesTable, MealTemplateRow>,
+      ),
+      MealTemplateRow,
+      PrefetchHooks Function()
+    >;
 
 class $KokDatabaseManager {
   final _$KokDatabase _db;
@@ -5997,4 +7370,6 @@ class $KokDatabaseManager {
       $$PersonalProfilesTableTableManager(_db, _db.personalProfiles);
   $$GoalRevisionsTableTableManager get goalRevisions =>
       $$GoalRevisionsTableTableManager(_db, _db.goalRevisions);
+  $$MealTemplatesTableTableManager get mealTemplates =>
+      $$MealTemplatesTableTableManager(_db, _db.mealTemplates);
 }

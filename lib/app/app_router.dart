@@ -24,7 +24,10 @@ import 'features/logging/presentation/logging_request.dart';
 import 'features/logging/presentation/screens/logging_screen.dart';
 import 'features/navigation/presentation/main_shell.dart';
 import 'features/nutrition/domain/repositories/meal_repository.dart';
+import 'features/nutrition/domain/repositories/meal_template_repository.dart';
+import 'features/nutrition/presentation/bloc/meal_templates_bloc.dart';
 import 'features/nutrition/presentation/screens/meal_editor.dart';
+import 'features/nutrition/presentation/screens/saved_meals_screen.dart';
 import 'features/profile/domain/entities/personal_profile.dart';
 import 'features/profile/domain/repositories/profile_repository.dart';
 import 'features/profile/presentation/bloc/profile_bloc.dart';
@@ -63,8 +66,9 @@ GoRouter createAppRouter() {
           providers: [
             BlocProvider(create: (_) => HealthFeedBloc(sl<HealthFeed>(), isToday: false)),
             BlocProvider(create: (_) => GoalsBloc(sl<GoalRepository>(), sl<ProfileRepository>())),
+            BlocProvider(create: (_) => MealTemplatesBloc(sl<MealTemplateRepository>())),
           ],
-          child: MainShell(navigationShell: navigationShell),
+          child: MealTemplateFeedback(child: MainShell(navigationShell: navigationShell)),
         ),
         branches: [
           for (final tab in AppTab.values)
@@ -121,6 +125,18 @@ GoRouter createAppRouter() {
           child: GoalsScreen(estimator: sl<EnergyEstimator>()),
         ),
       ),
+      GoRoute(
+        path: savedMealsPath,
+        builder: (_, state) => SavedMealsScreen(repository: sl<MealTemplateRepository>(),
+          selecting: state.extra == true),
+      ),
+      GoRoute(
+        path: editTemplatePath,
+        builder: (_, state) => MealTemplateEditor(
+          meals: sl<MealRepository>(), templates: sl<MealTemplateRepository>(),
+          id: state.extra is int ? state.extra! as int : null,
+        ),
+      ),
       for (final kind in LoggingKind.values)
         GoRoute(
           path: kind.path,
@@ -131,6 +147,7 @@ GoRouter createAppRouter() {
             buildEditor: (kind, request, onComplete, onSaving) => switch (kind) {
               LoggingKind.meal => MealEditor(
                 repository: sl<MealRepository>(),
+                templates: sl<MealTemplateRepository>(),
                 request: request,
                 onComplete: onComplete,
                 onSaving: onSaving,

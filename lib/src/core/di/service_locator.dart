@@ -10,7 +10,9 @@ import '../../../app/features/goals/data/repositories/drift_goal_repository.dart
 import '../../../app/features/goals/domain/energy_estimator.dart';
 import '../../../app/features/goals/domain/repositories/goal_repository.dart';
 import '../../../app/features/nutrition/data/repositories/drift_meal_repository.dart';
+import '../../../app/features/nutrition/data/repositories/drift_meal_template_repository.dart';
 import '../../../app/features/nutrition/domain/repositories/meal_repository.dart';
+import '../../../app/features/nutrition/domain/repositories/meal_template_repository.dart';
 import '../../../app/features/profile/data/repositories/drift_profile_repository.dart';
 import '../../../app/features/profile/domain/repositories/profile_repository.dart';
 import '../../../app/features/settings/data/datasources/shared_preferences_settings_local_data_source.dart';
@@ -42,6 +44,9 @@ void configurationDependencies() {
   sl.registerLazySingleton<EnergyEstimator>(EnergyEstimator.new);
   sl.registerLazySingleton<MealRepository>(
     () => DriftMealRepository(sl<KokDatabase>()),
+  );
+  sl.registerLazySingleton<MealTemplateRepository>(
+    () => DriftMealTemplateRepository(sl<KokDatabase>()),
   );
   sl.registerLazySingleton<ActivityRepository>(
     () => DriftActivityRepository(sl<KokDatabase>()),

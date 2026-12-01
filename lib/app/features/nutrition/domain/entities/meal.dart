@@ -3,11 +3,10 @@ import 'package:equatable/equatable.dart';
 import '../../../logging/domain/record_category.dart';
 import '../../../logging/domain/record_time.dart';
 
-class MealDraft extends Equatable {
-  MealDraft({
+class MealDetails extends Equatable {
+  MealDetails({
     required String name,
     required this.category,
-    required this.time,
     this.calories,
     this.proteinMilligrams,
     this.carbohydrateMilligrams,
@@ -36,7 +35,6 @@ class MealDraft extends Equatable {
 
   final String name;
   final RecordCategory category;
-  final RecordTime time;
   final int? calories;
   final int? proteinMilligrams;
   final int? carbohydrateMilligrams;
@@ -49,9 +47,31 @@ class MealDraft extends Equatable {
 
   @override
   List<Object?> get props => [
-    name, category, time, calories, proteinMilligrams, carbohydrateMilligrams,
+    name, category, calories, proteinMilligrams, carbohydrateMilligrams,
     fatMilligrams, quantityMillis, quantityUnit, priceMillis, currency, note,
   ];
+}
+
+class MealDraft extends MealDetails {
+  MealDraft({
+    required super.name, required super.category, required this.time,
+    super.calories, super.proteinMilligrams, super.carbohydrateMilligrams,
+    super.fatMilligrams, super.quantityMillis, super.quantityUnit,
+    super.priceMillis, super.currency, super.note,
+  });
+
+  factory MealDraft.fromDetails(MealDetails details, RecordTime time) => MealDraft(
+    name: details.name, category: details.category, time: time,
+    calories: details.calories, proteinMilligrams: details.proteinMilligrams,
+    carbohydrateMilligrams: details.carbohydrateMilligrams, fatMilligrams: details.fatMilligrams,
+    quantityMillis: details.quantityMillis, quantityUnit: details.quantityUnit,
+    priceMillis: details.priceMillis, currency: details.currency, note: details.note,
+  );
+
+  final RecordTime time;
+
+  @override
+  List<Object?> get props => [...super.props, time];
 }
 
 class Meal extends Equatable {

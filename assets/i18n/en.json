@@ -503,5 +503,21 @@
   "progress_total_cost": "Total recorded",
   "progress_daily_cost": "Average per recorded day",
   "progress_paid_days": "{days} days with recorded prices",
-  "progress_categories": "By category"
+  "progress_categories": "By category",
+  "template_saved_meals": "Saved meals",
+  "template_create": "Create template",
+  "template_edit": "Edit template",
+  "template_favorites": "Favorite meals",
+  "template_search": "Search saved meals",
+  "template_empty": "Save a logged meal or create a template to use it again.",
+  "template_no_results": "No matching saved meals.",
+  "template_favorites_empty": "Favorite a saved meal for quick access here.",
+  "template_favorite": "Add to favorites",
+  "template_unfavorite": "Remove from favorites",
+  "template_save_favorite": "Save as favorite",
+  "template_saved_favorite": "Meal saved to favorites.",
+  "template_load_failed": "Could not load saved meals.",
+  "template_write_failed": "Could not update saved meals. Try again.",
+  "template_replace_draft": "Replace this meal draft?",
+  "template_apply": "Use template"
 }

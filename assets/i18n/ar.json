@@ -503,5 +503,21 @@
   "progress_total_cost": "إجمالي المبلغ المسجّل",
   "progress_daily_cost": "المتوسط لكل يوم مسجّل",
   "progress_paid_days": "{days} أيام فيها أسعار مسجّلة",
-  "progress_categories": "حسب الفئة"
+  "progress_categories": "حسب الفئة",
+  "template_saved_meals": "الوجبات المحفوظة",
+  "template_create": "إنشاء قالب",
+  "template_edit": "تعديل القالب",
+  "template_favorites": "الوجبات المفضلة",
+  "template_search": "البحث في الوجبات المحفوظة",
+  "template_empty": "احفظ وجبة مسجّلة أو أنشئ قالباً لاستخدامه مجدداً.",
+  "template_no_results": "لا توجد وجبات محفوظة مطابقة.",
+  "template_favorites_empty": "أضف وجبة محفوظة إلى المفضلة للوصول إليها سريعاً هنا.",
+  "template_favorite": "إضافة إلى المفضلة",
+  "template_unfavorite": "إزالة من المفضلة",
+  "template_save_favorite": "حفظ في المفضلة",
+  "template_saved_favorite": "تم حفظ الوجبة في المفضلة.",
+  "template_load_failed": "تعذّر تحميل الوجبات المحفوظة.",
+  "template_write_failed": "تعذّر تحديث الوجبات المحفوظة. حاول مجدداً.",
+  "template_replace_draft": "هل تريد استبدال مسودة الوجبة؟",
+  "template_apply": "استخدام القالب"
 }

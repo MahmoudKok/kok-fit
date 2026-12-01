@@ -506,4 +506,20 @@ abstract final class LocaleKeys {
   static const String progress_daily_cost = 'progress_daily_cost';
   static const String progress_paid_days = 'progress_paid_days';
   static const String progress_categories = 'progress_categories';
+  static const String template_saved_meals = 'template_saved_meals';
+  static const String template_create = 'template_create';
+  static const String template_edit = 'template_edit';
+  static const String template_favorites = 'template_favorites';
+  static const String template_search = 'template_search';
+  static const String template_empty = 'template_empty';
+  static const String template_no_results = 'template_no_results';
+  static const String template_favorites_empty = 'template_favorites_empty';
+  static const String template_favorite = 'template_favorite';
+  static const String template_unfavorite = 'template_unfavorite';
+  static const String template_save_favorite = 'template_save_favorite';
+  static const String template_saved_favorite = 'template_saved_favorite';
+  static const String template_load_failed = 'template_load_failed';
+  static const String template_write_failed = 'template_write_failed';
+  static const String template_replace_draft = 'template_replace_draft';
+  static const String template_apply = 'template_apply';
 }

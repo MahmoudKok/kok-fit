@@ -20,8 +20,10 @@ class DriftMealRepository implements MealRepository {
   final DriftCustomCategories categories;
 
   @override
-  Future<int> create(MealDraft draft) => recordWrite(() => _db.transaction(() async {
-    final category = await categories.snapshot(draft.category);
+  Future<int> create(MealDraft draft, {RecordCategory? copiedCategory}) =>
+      recordWrite(() => _db.transaction(() async {
+    final category = await categories.snapshot(draft.category,
+      existing: copiedCategory == draft.category ? copiedCategory : null);
     final now = _clock().toUtc();
     return _db.into(_db.mealRecords).insert(
       _values(draft, category, now).copyWith(createdAt: Value(now)),

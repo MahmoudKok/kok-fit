@@ -5,7 +5,7 @@ import '../entities/meal.dart';
 abstract interface class MealRepository {
   CustomCategories get categories;
 
-  Future<int> create(MealDraft draft);
+  Future<int> create(MealDraft draft, {RecordCategory? copiedCategory});
   Future<Meal> read(int id);
   Future<void> update(int id, MealDraft draft);
   Future<void> delete(int id);

@@ -11,6 +11,7 @@ import 'package:kok_fit/app/features/logging/domain/record_amount.dart';
 import 'package:kok_fit/app/features/logging/domain/record_category.dart';
 import 'package:kok_fit/app/features/logging/domain/record_time.dart';
 import 'package:kok_fit/app/features/nutrition/data/repositories/drift_meal_repository.dart';
+import 'package:kok_fit/app/features/nutrition/data/repositories/drift_meal_template_repository.dart';
 import 'package:kok_fit/app/features/nutrition/domain/entities/meal.dart';
 import 'package:kok_fit/app/features/profile/data/repositories/drift_profile_repository.dart';
 import 'package:kok_fit/app/features/profile/domain/entities/personal_profile.dart';
@@ -22,8 +23,8 @@ final _time = RecordTime(DateTime.utc(2026, 11, 29, 23), 120);
 final _clock = DateTime.utc(2026, 12, 1);
 
 void main() {
-  for (final version in [1, 2, 3]) {
-    test('upgrades v$version to v5 and retains its historical records', () async {
+  for (final version in [1, 2, 3, 4, 5]) {
+    test('upgrades v$version to v6 and retains its historical records', () async {
       final snapshot = jsonDecode(File('docs/database/drift_schema_v$version.json').readAsStringSync())
           as Map<String, dynamic>;
       final db = KokDatabase(NativeDatabase.memory(setup: (raw) {
@@ -56,6 +57,12 @@ void main() {
                     '2026-11-30', 120, $instant, $instant)
           ''');
         }
+        if (version >= 5) {
+          raw.execute('''
+            INSERT INTO goal_revisions (effective_date, created_at, daily_calorie_target)
+            VALUES ('2026-11-30', $instant, 2100)
+          ''');
+        }
         raw.execute('PRAGMA user_version = $version');
       }));
       addTearDown(db.close);
@@ -84,6 +91,11 @@ void main() {
         durationMinutes: 20, caloriesBurned: 0, time: _time,
       ));
       expect((await activities.read(id)).draft.caloriesBurned, 0);
+      expect(await DriftMealTemplateRepository(db).watch().first, isEmpty);
+      if (version >= 5) {
+        final row = await db.customSelect('SELECT daily_calorie_target FROM goal_revisions').getSingle();
+        expect(row.read<int>('daily_calorie_target'), 2100);
+      }
       final indexes = await db.customSelect(
         "SELECT name FROM sqlite_master WHERE type = 'index'",
       ).get();
@@ -94,6 +106,37 @@ void main() {
       ]));
     });
   }
+
+  test('meal templates retain snapshot values and never rewrite logged meals', () async {
+    final db = KokDatabase(NativeDatabase.memory());
+    addTearDown(db.close);
+    final meals = DriftMealRepository(db, clock: () => _clock);
+    final templates = DriftMealTemplateRepository(db, clock: () => _clock);
+    final category = await meals.categories.create('Home');
+    final original = MealDraft(name: 'Soup', category: category, time: _time,
+      proteinMilligrams: 0, priceMillis: 10000, currency: 'USD', note: 'warm');
+    final mealId = await meals.create(original);
+    final tplId = await templates.create((await meals.read(mealId)).draft, favorite: true);
+    await meals.categories.rename(category.id, 'Renamed');
+    final stored = await templates.read(tplId);
+    expect(stored.favorite, isTrue);
+    expect(stored.details.calories, isNull);
+    expect(stored.details.proteinMilligrams, 0);
+    expect(stored.details.category.label, 'Home');
+    final copyId = await meals.create(MealDraft.fromDetails(stored.details,
+      RecordTime(DateTime.utc(2026, 12, 1, 11), 120)), copiedCategory: stored.details.category);
+    expect(copyId, isNot(mealId));
+    expect((await meals.read(copyId)).draft.category.label, 'Home');
+    expect((await meals.read(copyId)).draft.currency, 'USD');
+
+    await templates.update(tplId, MealDetails(name: 'Salad', category: category));
+    expect((await templates.read(tplId)).favorite, isTrue);
+    await templates.setFavorite(tplId, false);
+    await templates.delete(tplId);
+    expect(await templates.watch().first, isEmpty);
+    expect((await meals.read(mealId)).draft, original);
+    expect((await meals.read(copyId)).draft.name, 'Soup');
+  });
 
   test('profile changes preserve calendar dates and follow recorded weight', () async {
     final db = KokDatabase(NativeDatabase.memory());

@@ -35,7 +35,9 @@ Use constructor injection for dependencies. The current GetIt registrations are 
 
 ### Migrations
 
-Fresh installations create the current schema in a transaction. The v1-to-v2 upgrade adds meals and custom categories, v2-to-v3 adds activity, v3-to-v4 adds the empty profile table, and v4-to-v5 adds immutable goal revisions. Upgrades apply the missing steps in one transaction. Unsupported version changes fail. Verify each upgrade path against representative historical data before release.
+Fresh installations create the current schema in a transaction. The v1-to-v2 upgrade adds meals and custom categories, v2-to-v3 adds activity, v3-to-v4 adds the empty profile table, and v4-to-v5 adds immutable goal revisions, and v5-to-v6 adds meal templates. Upgrades apply the missing steps in one transaction. Unsupported version changes fail. Verify each upgrade path against representative historical data before release.
+
+Meal templates store independent snapshots of meal details and a favorite flag. Applying a template starts a new editable draft with the entry date supplied by the logging route. Changes to a template cannot propagate to meal records.
 
 After changing the schema, run `flutter pub get` if dependencies changed, then run `dart run build_runner build`. Export the versioned schema with `dart run drift_dev schema dump lib/src/core/database/kok_database.dart docs/database`. Commit the generated database code and the new snapshot alongside the existing snapshots.
 
