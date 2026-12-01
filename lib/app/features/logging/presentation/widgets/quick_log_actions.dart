@@ -48,12 +48,14 @@ class _ActionCard extends StatelessWidget {
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
     final scheme = theme.colorScheme;
-    final iconColor = inDock ? KokBrand.softPistachio : kind.tone.foreground(context);
+    final iconColor = inDock && scheme.brightness == Brightness.dark
+        ? KokBrand.softPistachio
+        : kind.tone.foreground(context);
     final icon = KokIcon(kind.icon, color: iconColor);
     final background = inDock
         ? Color.alphaBlend(
-            KokBrand.softPistachio.withValues(alpha: KokInteraction.hovered),
-            KokBrand.deepForest,
+            iconColor.withValues(alpha: KokInteraction.hovered),
+            scheme.surfaceContainerHigh,
           )
         : Color.alphaBlend(
             iconColor.withValues(alpha: KokInteraction.selected),
@@ -102,9 +104,7 @@ class _ActionCard extends StatelessWidget {
           Text(
             context.tr(kind.labelKey),
             textAlign: inDock ? TextAlign.center : TextAlign.start,
-            style: theme.textTheme.titleSmall?.copyWith(
-              color: inDock ? KokBrand.warmIvory : scheme.onSurface,
-            ),
+            style: theme.textTheme.titleSmall?.copyWith(color: scheme.onSurface),
           ),
           if (!inDock)
             Text(

@@ -40,6 +40,7 @@ class MainShell extends StatelessWidget {
     child: BlocBuilder<QuickAddBloc, QuickAddState>(
       builder: (context, state) {
         final bloc = context.read<QuickAddBloc>();
+        final scheme = Theme.of(context).colorScheme;
         final closeLabel = context.tr(LocaleKeys.kok_close);
         final addLabel = context.tr(LocaleKeys.nav_add);
         void dismiss() => bloc.add(QuickAddEvent.dismiss);
@@ -103,8 +104,8 @@ class MainShell extends StatelessWidget {
               ),
               bottomNavigationBar: _DockInset(
                 child: KokSurfaceCard(
-                  variant: KokSurfaceVariant.elevated,
-                  backgroundColor: KokBrand.deepForest,
+                  variant: _dockVariant(context),
+                  backgroundColor: _dockSurface(context),
                   padding: const EdgeInsets.all(KokSpace.s4),
                   child: Row(
                     children: [
@@ -119,7 +120,7 @@ class MainShell extends StatelessWidget {
                             child: TextButton(
                               onPressed: () => bloc.add(QuickAddEvent.toggle),
                               style: TextButton.styleFrom(
-                                foregroundColor: KokBrand.warmIvory,
+                                foregroundColor: scheme.onSurface,
                                 minimumSize: const Size(0, KokLayout.minTarget),
                                 padding: const EdgeInsets.symmetric(vertical: KokSpace.s4),
                                 textStyle: Theme.of(context).textTheme.labelSmall,
@@ -169,6 +170,21 @@ class MainShell extends StatelessWidget {
   );
 }
 
+/// The floating dock follows the active appearance: a forest surface on dark
+/// and a bordered warm surface on light, so it never reads as a dark panel
+/// left behind by the dark theme.
+Color _dockSurface(BuildContext context) {
+  final scheme = Theme.of(context).colorScheme;
+  return scheme.brightness == Brightness.dark
+      ? KokBrand.deepForest
+      : scheme.surface;
+}
+
+KokSurfaceVariant _dockVariant(BuildContext context) =>
+    Theme.of(context).colorScheme.brightness == Brightness.dark
+    ? KokSurfaceVariant.elevated
+    : KokSurfaceVariant.standard;
+
 class _DockInset extends StatelessWidget {
   const _DockInset({required this.child});
 
@@ -195,41 +211,44 @@ class _QuickAddPanel extends StatelessWidget {
   final ValueChanged<LoggingKind> onSelected;
 
   @override
-  Widget build(BuildContext context) => KokSurfaceCard(
-    variant: KokSurfaceVariant.elevated,
-    backgroundColor: KokBrand.deepForest,
-    padding: const EdgeInsets.all(KokSpace.s12),
-    child: Column(
-      mainAxisSize: MainAxisSize.min,
-      crossAxisAlignment: CrossAxisAlignment.stretch,
-      spacing: KokSpace.s8,
-      children: [
-        Row(
-          spacing: KokSpace.s8,
-          children: [
-            Expanded(
-              child: Semantics(
-                header: true,
-                child: Text(
-                  context.tr(LocaleKeys.log_quick_add),
-                  style: Theme.of(context).textTheme.titleMedium?.copyWith(
-                    color: KokBrand.warmIvory,
+  Widget build(BuildContext context) {
+    final scheme = Theme.of(context).colorScheme;
+    return KokSurfaceCard(
+      variant: _dockVariant(context),
+      backgroundColor: _dockSurface(context),
+      padding: const EdgeInsets.all(KokSpace.s12),
+      child: Column(
+        mainAxisSize: MainAxisSize.min,
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        spacing: KokSpace.s8,
+        children: [
+          Row(
+            spacing: KokSpace.s8,
+            children: [
+              Expanded(
+                child: Semantics(
+                  header: true,
+                  child: Text(
+                    context.tr(LocaleKeys.log_quick_add),
+                    style: Theme.of(context).textTheme.titleMedium?.copyWith(
+                      color: scheme.onSurface,
+                    ),
                   ),
                 ),
               ),
-            ),
-            IconButton(
-              tooltip: context.tr(LocaleKeys.kok_close),
-              color: KokBrand.warmIvory,
-              onPressed: onDismiss,
-              icon: const KokIcon(KokIconRole.close, color: KokBrand.warmIvory),
-            ),
-          ],
-        ),
-        QuickLogActions(onSelected: onSelected, inDock: true),
-      ],
-    ),
-  );
+              IconButton(
+                tooltip: context.tr(LocaleKeys.kok_close),
+                color: scheme.onSurface,
+                onPressed: onDismiss,
+                icon: KokIcon(KokIconRole.close, color: scheme.onSurface),
+              ),
+            ],
+          ),
+          QuickLogActions(onSelected: onSelected, inDock: true),
+        ],
+      ),
+    );
+  }
 }
 
 class _TabButton extends StatelessWidget {
@@ -246,12 +265,13 @@ class _TabButton extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
+    final scheme = theme.colorScheme;
     return Semantics(
       selected: selected,
       child: TextButton(
         onPressed: onPressed,
         style: TextButton.styleFrom(
-          foregroundColor: selected ? KokBrand.warmIvory : KokBrand.softPistachio,
+          foregroundColor: selected ? scheme.onSurface : scheme.onSurfaceVariant,
           minimumSize: const Size(0, KokLayout.minTarget),
           padding: const EdgeInsets.symmetric(vertical: KokSpace.s8),
           shape: RoundedRectangleBorder(
@@ -268,7 +288,10 @@ class _TabButton extends StatelessWidget {
             DecoratedBox(
               decoration: BoxDecoration(
                 color: selected
-                    ? KokBrand.softPistachio.withValues(alpha: KokInteraction.selected)
+                    ? Color.alphaBlend(
+                        KokBrand.softPistachio.withValues(alpha: KokInteraction.selected),
+                        _dockSurface(context),
+                      )
                     : null,
                 borderRadius: BorderRadius.circular(KokRadius.r12),
               ),
