@@ -17,17 +17,26 @@ typedef LoggingEditorBuilder = Widget Function(
   ValueChanged<bool> onSaving,
 );
 
+typedef LoggingAppBarActions = List<Widget> Function(
+  BuildContext context,
+  LoggingKind kind,
+  LoggingRequest request,
+  bool saving,
+);
+
 class LoggingScreen extends StatefulWidget {
   const LoggingScreen({
     super.key,
     required this.kind,
     required this.request,
     required this.buildEditor,
+    this.actions,
   });
 
   final LoggingKind kind;
   final LoggingRequest request;
   final LoggingEditorBuilder buildEditor;
+  final LoggingAppBarActions? actions;
 
   @override
   State<LoggingScreen> createState() => _LoggingScreenState();
@@ -57,6 +66,7 @@ class _LoggingScreenState extends State<LoggingScreen> {
           label: context.tr(LocaleKeys.kok_close),
           onPressed: _saving ? null : _close,
         )),
+        actions: widget.actions?.call(context, _kind, widget.request, _saving),
       ),
       body: SafeArea(
         child: Align(

@@ -405,6 +405,7 @@
   "log_currency": "Currency code",
   "log_date": "Date",
   "log_time": "Time",
+  "log_date_time": "Date and time",
   "log_picker_done": "Done",
   "log_activity_name": "Activity name",
   "log_burned": "Estimated calories burned (kcal)",

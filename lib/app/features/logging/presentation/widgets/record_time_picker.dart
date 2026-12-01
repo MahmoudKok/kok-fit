@@ -3,7 +3,7 @@ import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 
 import '../../../../../generated/locale_keys.g.dart';
-import '../../../../../src/core/widgets/kok_button.dart';
+import '../../../../../src/core/widgets/kok_surfaces.dart';
 import '../../../../../src/resources/icons/kok_icons.dart';
 import '../../../../../src/resources/theme/kok_tokens.dart';
 import '../../domain/record_time.dart';
@@ -84,23 +84,114 @@ class RecordTimePicker extends StatelessWidget {
   Widget build(BuildContext context) {
     final locale = context.locale.toLanguageTag();
     final wall = value.wallTime;
-    return Wrap(
-      spacing: KokSpace.s8,
-      runSpacing: KokSpace.s8,
-      children: [
-        KokButton(
-          label: DateFormat.yMMMd(locale).format(wall),
-          icon: KokIconRole.calendar,
-          variant: KokButtonVariant.text,
-          onPressed: enabled ? () => _pickDate(context) : null,
+    final fields = [
+      _RecordStamp(
+        label: context.tr(LocaleKeys.log_date),
+        value: DateFormat.yMMMd(locale).format(wall),
+        icon: KokIconRole.calendar,
+        onPressed: enabled ? () => _pickDate(context) : null,
+      ),
+      _RecordStamp(
+        label: context.tr(LocaleKeys.log_time),
+        value: TimeOfDay.fromDateTime(wall).format(context),
+        icon: KokIconRole.loading,
+        onPressed: enabled ? () => _pickTime(context) : null,
+      ),
+    ];
+
+    return KokSurfaceCard(
+      variant: KokSurfaceVariant.tonal,
+      padding: const EdgeInsets.all(KokSpace.s12),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        spacing: KokSpace.s12,
+        children: [
+          KokSectionHeader(title: context.tr(LocaleKeys.log_date_time)),
+          LayoutBuilder(
+            builder: (context, constraints) {
+              const gap = KokSpace.s8;
+              final scale = MediaQuery.textScalerOf(context).scale(14) / 14;
+              final minimum = 148 * scale;
+              if (constraints.maxWidth >= minimum * 2 + gap) {
+                return Row(
+                  spacing: gap,
+                  children: [for (final field in fields) Expanded(child: field)],
+                );
+              }
+              return Column(
+                crossAxisAlignment: CrossAxisAlignment.stretch,
+                spacing: gap,
+                children: fields,
+              );
+            },
+          ),
+        ],
+      ),
+    );
+  }
+}
+
+class _RecordStamp extends StatelessWidget {
+  const _RecordStamp({
+    required this.label,
+    required this.value,
+    required this.icon,
+    required this.onPressed,
+  });
+
+  final String label;
+  final String value;
+  final KokIconRole icon;
+  final VoidCallback? onPressed;
+
+  @override
+  Widget build(BuildContext context) {
+    final theme = Theme.of(context);
+    final scheme = theme.colorScheme;
+    return Semantics(
+      label: '$label, $value',
+      button: true,
+      enabled: onPressed != null,
+      excludeSemantics: true,
+      child: OutlinedButton(
+        onPressed: onPressed,
+        style: OutlinedButton.styleFrom(
+          alignment: AlignmentDirectional.centerStart,
+          minimumSize: const Size(0, KokLayout.inputHeight),
+          padding: const EdgeInsetsDirectional.fromSTEB(
+            KokSpace.s12, KokSpace.s8, KokSpace.s12, KokSpace.s8,
+          ),
+          animationDuration: KokMotion.durationOf(context, KokMotion.fast),
         ),
-        KokButton(
-          label: TimeOfDay.fromDateTime(wall).format(context),
-          icon: KokIconRole.loading,
-          variant: KokButtonVariant.text,
-          onPressed: enabled ? () => _pickTime(context) : null,
+        child: Row(
+          spacing: KokSpace.s8,
+          children: [
+            KokIcon(icon, size: KokIconSize.compact, color: scheme.primary),
+            Expanded(
+              child: Column(
+                mainAxisSize: MainAxisSize.min,
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Text(
+                    label,
+                    maxLines: 1,
+                    overflow: TextOverflow.ellipsis,
+                    style: theme.textTheme.labelSmall?.copyWith(
+                      color: scheme.onSurfaceVariant,
+                    ),
+                  ),
+                  Text(
+                    value,
+                    maxLines: 1,
+                    overflow: TextOverflow.ellipsis,
+                    style: theme.textTheme.bodyLarge,
+                  ),
+                ],
+              ),
+            ),
+          ],
         ),
-      ],
+      ),
     );
   }
 }

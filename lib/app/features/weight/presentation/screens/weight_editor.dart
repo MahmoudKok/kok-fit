@@ -3,10 +3,8 @@ import 'dart:math' as math;
 import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:go_router/go_router.dart';
 
 import '../../../../../generated/locale_keys.g.dart';
-import '../../../../../src/core/widgets/kok_button.dart';
 import '../../../../../src/core/widgets/kok_input.dart';
 import '../../../../../src/core/widgets/kok_weight_ruler.dart';
 import '../../../../../src/resources/theme/kok_tokens.dart';
@@ -23,7 +21,6 @@ import '../../domain/entities/weight_measurement.dart';
 import '../../domain/repositories/weight_repository.dart';
 import '../bloc/weight_history_bloc.dart';
 import '../bloc/weight_history_event.dart';
-import 'weight_history_screen.dart';
 
 class WeightEditor extends StatelessWidget {
   const WeightEditor({
@@ -146,14 +143,6 @@ class _WeightFieldsState extends State<_WeightFields> {
             )));
           },
         ),
-        if (record == null) ...[
-          const SizedBox(height: KokSpace.s12),
-          KokButton(
-            label: context.tr(LocaleKeys.log_weight_history),
-            variant: KokButtonVariant.outlined,
-            onPressed: state.saving ? null : () => context.push(weightHistoryPath),
-          ),
-        ],
       ],
     );
   }

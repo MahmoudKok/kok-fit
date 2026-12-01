@@ -407,6 +407,7 @@ abstract final class LocaleKeys {
   static const String log_currency = 'log_currency';
   static const String log_date = 'log_date';
   static const String log_time = 'log_time';
+  static const String log_date_time = 'log_date_time';
   static const String log_picker_done = 'log_picker_done';
   static const String log_activity_name = 'log_activity_name';
   static const String log_burned = 'log_burned';

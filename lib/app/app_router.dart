@@ -1,11 +1,15 @@
+import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
+import '../generated/locale_keys.g.dart';
 import '../src/core/di/service_locator.dart';
+import '../src/core/widgets/kok_button.dart';
 import '../src/localization/app_languages.dart';
+import '../src/resources/icons/kok_icons.dart';
 import 'features/activity/domain/repositories/activity_repository.dart';
 import 'features/activity/presentation/screens/activity_editor.dart';
 import 'features/analytics/domain/analytics_feed.dart';
@@ -143,32 +147,43 @@ GoRouter createAppRouter() {
       for (final kind in LoggingKind.values)
         GoRoute(
           path: kind.path,
-          builder: (_, state) => LoggingScreen(
-            kind: kind,
-            request: state.extra is LoggingRequest
-                ? state.extra! as LoggingRequest : const LoggingRequest(),
-            buildEditor: (kind, request, onComplete, onSaving) => switch (kind) {
-              LoggingKind.meal => MealEditor(
-                repository: sl<MealRepository>(),
-                templates: sl<MealTemplateRepository>(),
-                request: request,
-                onComplete: onComplete,
-                onSaving: onSaving,
-              ),
-              LoggingKind.weight => WeightEditor(
-                repository: sl<WeightRepository>(),
-                request: request,
-                onComplete: onComplete,
-                onSaving: onSaving,
-              ),
-              LoggingKind.activity => ActivityEditor(
-                repository: sl<ActivityRepository>(),
-                request: request,
-                onComplete: onComplete,
-                onSaving: onSaving,
-              ),
-            },
-          ),
+          builder: (_, state) {
+            final request = state.extra is LoggingRequest
+                ? state.extra! as LoggingRequest : const LoggingRequest();
+            return LoggingScreen(
+              kind: kind,
+              request: request,
+              actions: (context, activeKind, activeRequest, saving) => [
+                if (activeKind == LoggingKind.weight && activeRequest.id == null)
+                  KokIconButton(
+                    icon: KokIconRole.analytics,
+                    label: context.tr(LocaleKeys.log_weight_history),
+                    onPressed: saving ? null : () => context.push(weightHistoryPath),
+                  ),
+              ],
+              buildEditor: (kind, request, onComplete, onSaving) => switch (kind) {
+                LoggingKind.meal => MealEditor(
+                  repository: sl<MealRepository>(),
+                  templates: sl<MealTemplateRepository>(),
+                  request: request,
+                  onComplete: onComplete,
+                  onSaving: onSaving,
+                ),
+                LoggingKind.weight => WeightEditor(
+                  repository: sl<WeightRepository>(),
+                  request: request,
+                  onComplete: onComplete,
+                  onSaving: onSaving,
+                ),
+                LoggingKind.activity => ActivityEditor(
+                  repository: sl<ActivityRepository>(),
+                  request: request,
+                  onComplete: onComplete,
+                  onSaving: onSaving,
+                ),
+              },
+            );
+          },
         ),
       GoRoute(
         path: weightHistoryPath,

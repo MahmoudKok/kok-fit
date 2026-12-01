@@ -405,6 +405,7 @@
   "log_currency": "رمز العملة",
   "log_date": "التاريخ",
   "log_time": "الوقت",
+  "log_date_time": "التاريخ والوقت",
   "log_picker_done": "تم",
   "log_activity_name": "اسم النشاط",
   "log_burned": "السعرات المحروقة تقديريًا (سعرة)",
