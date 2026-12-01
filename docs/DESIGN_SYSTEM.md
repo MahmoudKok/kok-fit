@@ -89,7 +89,7 @@ Import `kok_visual_selectors.dart` from `lib/src/core/widgets/` for `KokMealType
 | `onCreateCustomRequested` | Shows a separate Custom action when supplied. Open a form in the parent, validate the name, then append and select the new category together after confirmation. On dismissal keep the current categories and selection. |
 | `enabled` | Defaults to `true`. Set to `false` to disable both category selection and creation while keeping the current selection visible. |
 | `maxColumns`, `minTileWidth` | Default to three columns and an 86 dp minimum target column width. The grid reduces its column count as available width shrinks or text scale increases. Give the selector bounded width in horizontal layouts. |
-| `horizontal` | Defaults to `false` for the wrapping grid. Set to `true` for one horizontally scrollable row of tiles; the meal editor uses it for meal types. |
+| `horizontal` | Defaults to `false` for the wrapping grid. Set to `true` for one horizontally scrollable row of tiles; the meal and activity editors use it for their category rows. |
 
 Both selectors use `KokSelectionTile` from `kok_selection_tile.dart`. To compose the tile directly, use a `RadioGroup<String>` for category tiles and `KokSelectionTile.action` for an independent action. Tiles use 104 dp minimum height, 18 dp corners, 10 dp grid gaps, 29 dp icons, and wrapping 13 sp labels. The primary surface and checkmark indicate selection. Focus has a visible outline. Tab enters or leaves the radio group, arrow keys move and select within it, and Space or Enter activates the focused control. The tile uses the inherited reading direction and respects reduced motion.
 

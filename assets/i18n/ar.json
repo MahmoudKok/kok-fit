@@ -383,6 +383,8 @@
   "log_optional": "تفاصيل اختيارية",
   "log_nutrition_details": "تفاصيل التغذية",
   "log_nutrition_details_hint": "البروتين والكربوهيدرات والدهون",
+  "log_more_details": "تفاصيل إضافية",
+  "log_more_details_hint": "المسافة وشدّة النشاط",
   "log_protein": "البروتين (غ)",
   "log_carbohydrate": "كربوهيدرات (غ)",
   "log_fat": "الدهون (غ)",

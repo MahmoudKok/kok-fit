@@ -7,6 +7,7 @@ import '../../../../../src/core/widgets/kok_input.dart';
 import '../../../../../src/core/widgets/kok_optional_fields.dart';
 import '../../../../../src/core/widgets/kok_radial_control.dart';
 import '../../../../../src/core/widgets/kok_selection.dart';
+import '../../../../../src/core/widgets/kok_surfaces.dart';
 import '../../../../../src/resources/theme/kok_tokens.dart';
 import '../../../logging/domain/record_amount.dart';
 import '../../../logging/domain/record_time.dart';
@@ -82,6 +83,9 @@ class _ActivityFieldsState extends State<_ActivityFields> {
     LocaleKeys.log_note: widget.initial?.note,
   };
 
+  bool get _hasExtras =>
+      (_fields[LocaleKeys.log_distance] ?? '').trim().isNotEmpty || _intensity != null;
+
   void _save() {
     if (!_dial.commit()) return;
     final category = context.read<CategoryBloc>().state.selected;
@@ -103,6 +107,7 @@ class _ActivityFieldsState extends State<_ActivityFields> {
 
   @override
   Widget build(BuildContext context) {
+    final theme = Theme.of(context);
     final state = widget.state;
     final categorySaving = context.select((CategoryBloc bloc) => bloc.state.saving);
     final enabled = !state.saving && !categorySaving;
@@ -112,57 +117,82 @@ class _ActivityFieldsState extends State<_ActivityFields> {
       onChanged: (value) => _fields[key] = value,
     );
 
-    return ListView(
+    return SingleChildScrollView(
       primary: false,
       padding: const EdgeInsets.all(KokLayout.screenPadding),
-      children: [
-        RecordCategoryField(meal: false, enabled: enabled),
-        const SizedBox(height: KokSpace.s16),
-        input(LocaleKeys.log_activity_name),
-        const SizedBox(height: KokSpace.s16),
-        KokDurationDial(
-          value: _duration,
-          enabled: enabled,
-          entryController: _dial,
-          onChanged: (value) => setState(() => _duration = value),
-        ),
-        const SizedBox(height: KokSpace.s16),
-        input(LocaleKeys.log_burned, KokInputKind.number),
-        const SizedBox(height: KokSpace.s16),
-        KokOptionalFields(
-          title: context.tr(LocaleKeys.log_optional),
-          enabled: enabled,
-          children: [
-            input(LocaleKeys.log_distance, KokInputKind.number),
-            Semantics(
-              label: context.tr(LocaleKeys.log_intensity),
-              child: Wrap(
-                spacing: KokSpace.s8,
-                runSpacing: KokSpace.s8,
-                children: [
-                  for (final intensity in ActivityIntensity.values)
-                    KokSelectionChip(
-                      label: context.tr(intensityKey(intensity)),
-                      selected: _intensity == intensity,
-                      onSelected: enabled ? (selected) =>
-                        setState(() => _intensity = selected ? intensity : null) : null,
-                    ),
-                ],
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        spacing: KokSpace.s20,
+        children: [
+          RecordCategoryField(meal: false, enabled: enabled),
+          Theme(
+            data: theme.copyWith(
+              inputDecorationTheme: theme.inputDecorationTheme.copyWith(
+                floatingLabelBehavior: FloatingLabelBehavior.always,
+                floatingLabelStyle: theme.textTheme.titleMedium?.copyWith(
+                  color: theme.colorScheme.primary,
+                  fontWeight: FontWeight.w700,
+                ),
+                enabledBorder: OutlineInputBorder(
+                  borderRadius: BorderRadius.circular(KokRadius.r16),
+                  borderSide: BorderSide(color: theme.colorScheme.primary),
+                ),
               ),
             ),
-            input(LocaleKeys.log_note, KokInputKind.multiline),
-          ],
-        ),
-        const SizedBox(height: KokSpace.s16),
-        RecordTimePicker(
-          value: _time,
-          keepOffset: state.record?.draft.time.localDate == _time.localDate,
-          enabled: enabled,
-          onChanged: (value) => setState(() => _time = value),
-        ),
-        const SizedBox(height: KokSpace.s16),
-        RecordEditorActions<ActivityDraft, Activity>(state: state, onSave: enabled ? _save : null),
-      ],
+            child: input(LocaleKeys.log_activity_name),
+          ),
+          KokDurationDial(
+            value: _duration,
+            enabled: enabled,
+            entryController: _dial,
+            onChanged: (value) => setState(() => _duration = value),
+          ),
+          KokSurfaceCard(
+            padding: const EdgeInsets.all(KokSpace.s12),
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.stretch,
+              spacing: KokSpace.s12,
+              children: [
+                KokSectionHeader(title: context.tr(LocaleKeys.log_optional)),
+                input(LocaleKeys.log_burned, KokInputKind.number),
+                input(LocaleKeys.log_note, KokInputKind.multiline),
+              ],
+            ),
+          ),
+          KokOptionalFields(
+            title: context.tr(LocaleKeys.log_more_details),
+            description: context.tr(LocaleKeys.log_more_details_hint),
+            enabled: enabled,
+            initiallyExpanded: _hasExtras,
+            children: [
+              input(LocaleKeys.log_distance, KokInputKind.number),
+              Semantics(
+                label: context.tr(LocaleKeys.log_intensity),
+                child: Wrap(
+                  spacing: KokSpace.s8,
+                  runSpacing: KokSpace.s8,
+                  children: [
+                    for (final intensity in ActivityIntensity.values)
+                      KokSelectionChip(
+                        label: context.tr(intensityKey(intensity)),
+                        selected: _intensity == intensity,
+                        onSelected: enabled ? (selected) =>
+                          setState(() => _intensity = selected ? intensity : null) : null,
+                      ),
+                  ],
+                ),
+              ),
+            ],
+          ),
+          RecordTimePicker(
+            value: _time,
+            keepOffset: state.record?.draft.time.localDate == _time.localDate,
+            enabled: enabled,
+            onChanged: (value) => setState(() => _time = value),
+          ),
+          RecordEditorActions<ActivityDraft, Activity>(state: state, onSave: enabled ? _save : null),
+        ],
+      ),
     );
   }
 }

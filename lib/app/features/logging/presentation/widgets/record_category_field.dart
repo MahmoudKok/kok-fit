@@ -63,7 +63,8 @@ class RecordCategoryField extends StatelessWidget {
           else
             KokActivityPicker(
               categories: all, selectedId: selected?.id, onChanged: choose,
-              enabled: active, onCreateCustomRequested: () => _name(context),
+              enabled: active, horizontal: true,
+              onCreateCustomRequested: () => _name(context),
             ),
           if (selected?.customKey != null)
             Align(

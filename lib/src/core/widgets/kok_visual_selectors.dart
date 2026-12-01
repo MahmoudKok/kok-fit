@@ -89,6 +89,7 @@ class KokActivityPicker extends _KokCategorySelector {
     super.enabled,
     super.maxColumns,
     super.minTileWidth,
+    super.horizontal,
   }) : super(groupKey: LocaleKeys.selectors_activity_type, customKey: LocaleKeys.selectors_custom_activity);
 
   static KokSelectionCategory? categoryFor(String id) =>
