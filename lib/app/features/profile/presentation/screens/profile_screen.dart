@@ -1,7 +1,6 @@
 import 'dart:io';
 
 import 'package:easy_localization/easy_localization.dart';
-import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
@@ -143,9 +142,8 @@ class ProfileScreen extends StatelessWidget {
                   onTap: () => _chooseLanguage(context)),
                 _SettingRow(icon: KokIconRole.lightMode, label: context.tr(LocaleKeys.profile_appearance),
                   onTap: () => _chooseAppearance(context)),
-                if (kDebugMode)
-                  _SettingRow(icon: KokIconRole.settings, label: context.tr(LocaleKeys.gallery_title),
-                    onTap: onGallery),
+                _SettingRow(icon: KokIconRole.settings, label: context.tr(LocaleKeys.gallery_title),
+                  onTap: onGallery),
               ],
             ),
           )),

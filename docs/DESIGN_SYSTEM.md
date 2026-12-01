@@ -34,7 +34,7 @@ Use success, warning, error, and information for actual system feedback. Nutriti
 
 ## App defaults and preview
 
-`KokTheme` defines the text hierarchy, button variants, inputs, cards, dividers, dialogs, bottom sheets, snackbars, selection controls, and system overlay styles. `AppInitializer` restores the local setting before rendering. `InitAppBloc` owns the current System, Light, or Dark preference and dispatches changes through the settings repository. Open the localized Design System Gallery from the Profile tab in debug builds.
+`KokTheme` defines the text hierarchy, button variants, inputs, cards, dividers, dialogs, bottom sheets, snackbars, selection controls, and system overlay styles. `AppInitializer` restores the local setting before rendering. `InitAppBloc` owns the current System, Light, or Dark preference and dispatches changes through the settings repository. Open the localized Design System Gallery from the Profile tab in every build so the owner can review the system on device.
 
 ## Core components
 
