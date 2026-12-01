@@ -9,6 +9,7 @@ class KokBrandLogo extends StatelessWidget {
     this.locale,
     this.surfaceBrightness,
     this.width,
+    this.height,
     this.semanticLabel,
   });
 
@@ -16,6 +17,7 @@ class KokBrandLogo extends StatelessWidget {
   final Locale? locale;
   final Brightness? surfaceBrightness;
   final double? width;
+  final double? height;
   final String? semanticLabel;
 
   @override
@@ -32,6 +34,7 @@ class KokBrandLogo extends StatelessWidget {
     return Image.asset(
       'assets/brand/$file',
       width: width,
+      height: height,
       fit: BoxFit.contain,
       semanticLabel: semanticLabel,
       excludeFromSemantics: semanticLabel == null,

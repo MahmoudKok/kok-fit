@@ -42,18 +42,19 @@ class OverviewHeader extends StatelessWidget {
             ],
           ),
         ),
-        DecoratedBox(
+        Container(
+          width: KokSpace.s40,
+          height: KokSpace.s40,
+          alignment: Alignment.center,
           decoration: BoxDecoration(
             color: KokBrand.deepForest,
             borderRadius: BorderRadius.circular(KokRadius.r12),
           ),
-          child: const Padding(
-            padding: EdgeInsets.all(KokSpace.s4),
-            child: KokBrandLogo(
-              artwork: KokBrandArtwork.symbol,
-              surfaceBrightness: Brightness.dark,
-              width: KokSpace.s40,
-            ),
+          child: const KokBrandLogo(
+            artwork: KokBrandArtwork.symbol,
+            surfaceBrightness: Brightness.dark,
+            width: KokSpace.s24,
+            height: KokSpace.s24,
           ),
         ),
       ],

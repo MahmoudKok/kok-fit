@@ -13,10 +13,14 @@ class QuickLogActions extends StatelessWidget {
     super.key,
     required this.onSelected,
     this.inDock = false,
+    this.showAddBadge = true,
   });
 
   final ValueChanged<LoggingKind> onSelected;
   final bool inDock;
+
+  /// Shows the small add affordance on each card outside the dock.
+  final bool showAddBadge;
 
   @override
   Widget build(BuildContext context) => IntrinsicHeight(
@@ -29,6 +33,7 @@ class QuickLogActions extends StatelessWidget {
             child: _ActionCard(
               kind: kind,
               inDock: inDock,
+              showAddBadge: showAddBadge,
               onTap: () => onSelected(kind),
             ),
           ),
@@ -38,10 +43,16 @@ class QuickLogActions extends StatelessWidget {
 }
 
 class _ActionCard extends StatelessWidget {
-  const _ActionCard({required this.kind, required this.inDock, required this.onTap});
+  const _ActionCard({
+    required this.kind,
+    required this.inDock,
+    required this.showAddBadge,
+    required this.onTap,
+  });
 
   final LoggingKind kind;
   final bool inDock;
+  final bool showAddBadge;
   final VoidCallback onTap;
 
   @override
@@ -87,17 +98,18 @@ class _ActionCard extends StatelessWidget {
                 spacing: KokSpace.s4,
                 children: [
                   icon,
-                  DecoratedBox(
-                    decoration: BoxDecoration(color: scheme.surface, shape: BoxShape.circle),
-                    child: Padding(
-                      padding: const EdgeInsets.all(KokSpace.s4),
-                      child: KokIcon(
-                        KokIconRole.add,
-                        size: KokIconSize.badge,
-                        color: scheme.onSurface,
+                  if (showAddBadge)
+                    DecoratedBox(
+                      decoration: BoxDecoration(color: scheme.surface, shape: BoxShape.circle),
+                      child: Padding(
+                        padding: const EdgeInsets.all(KokSpace.s4),
+                        child: KokIcon(
+                          KokIconRole.add,
+                          size: KokIconSize.badge,
+                          color: scheme.onSurface,
+                        ),
                       ),
                     ),
-                  ),
                 ],
               ),
             ),

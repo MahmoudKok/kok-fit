@@ -60,29 +60,31 @@ class JournalScreen extends StatelessWidget {
                           _JournalWeekStrip(date: date, onSelected: (value) {
                             bloc.add(FeedDateSelected(value));
                           }),
-                          QuickLogActions(onSelected: open),
+                          QuickLogActions(onSelected: open, showAddBadge: false),
                           KokSectionHeader(title: context.tr(LocaleKeys.journal_records)),
                           _JournalSearchControls(state: state),
-                          Wrap(
-                            spacing: KokSpace.s8,
-                            runSpacing: KokSpace.s8,
-                            children: [
-                              KokSelectionChip(
-                                label: context.tr(LocaleKeys.journal_all_records),
-                                selected: state.filter == null,
-                                allowDeselect: false,
-                                onSelected: (_) => bloc.add(const FeedFilterSelected(null)),
-                              ),
-                              for (final type in HealthRecordType.values)
+                          SingleChildScrollView(
+                            scrollDirection: Axis.horizontal,
+                            child: Row(
+                              spacing: KokSpace.s8,
+                              children: [
                                 KokSelectionChip(
-                                  label: context.tr(loggingKind(type).labelKey),
-                                  icon: loggingKind(type).icon,
-                                  selected: state.filter == type,
-                                  onSelected: (selected) => bloc.add(
-                                    FeedFilterSelected(selected ? type : null),
-                                  ),
+                                  label: context.tr(LocaleKeys.journal_all_records),
+                                  selected: state.filter == null,
+                                  allowDeselect: false,
+                                  onSelected: (_) => bloc.add(const FeedFilterSelected(null)),
                                 ),
-                            ],
+                                for (final type in HealthRecordType.values)
+                                  KokSelectionChip(
+                                    label: context.tr(loggingKind(type).labelKey),
+                                    icon: loggingKind(type).icon,
+                                    selected: state.filter == type,
+                                    onSelected: (selected) => bloc.add(
+                                      FeedFilterSelected(selected ? type : null),
+                                    ),
+                                  ),
+                              ],
+                            ),
                           ),
                           if (state.filter == HealthRecordType.meal || state.filter == HealthRecordType.activity)
                             _JournalCategoryFilter(state: state),
