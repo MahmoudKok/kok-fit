@@ -9,7 +9,7 @@ Branch `feat/goals-analytics-and-favorites`. Baseline `f720056` snapshots the go
 | S5.2 Weight | Daily latest weights, moving averages and contributing counts, extrema, change and goal metrics | `775e5fa` | Pending |
 | S5.3 Progress | Shared period navigation, four analytics sections, chart inspection and localized summaries | `9c110c9` | Pending |
 | S6.1 Templates | Additive schema, management and favorites, editable new meal drafts | `61781f7` | Pending |
-| S6.2 Journal | Composable localized search, date and category filters, editable repeat drafts | See Git subject `feat(journal): implement record search filters and quick repeat` | Pending |
+| S6.2 Journal | Composable localized search, date and category filters, editable repeat drafts | `2a9f372` | Pending |
 
 ## S4.3.2
 
@@ -40,3 +40,17 @@ The original cached Flutter package configuration matched the baseline lockfile.
 Journal changes the indexed subscription when a date range is selected. Text tokens, type and category compose against that subscription. The week strip still controls the selected log date and returns results to single-day scope when a day is chosen. Search accepts original names, labels and notes, with Arabic diacritic and letter normalization and case-insensitive English matching. Repeat passes values without the source ID and uses the selected Journal date and current local time. The existing editor commits the new record only after Save, and preserves the copied category label when the user keeps the category. Reviewed the flows from the Journal details dialog through the logging router, editors and repository inserts. Search and repeat fixtures were written and remain pending execution.
 
 Source verification covered English and Arabic key and placeholder parity, locale constant references, relative Dart imports, the v5/v6 Drift snapshots and Git whitespace checks. The initial offline package command stalled inside the sandbox and was stopped. Using the baseline package configuration with the existing cached SDK and packages allowed the versioned schema and generated Drift source to be produced without changing dependencies.
+
+## Pending validation
+
+From the milestone worktree, use the existing Kok Office-aligned Flutter SDK and cached packages.
+
+```powershell
+flutter pub get --offline
+flutter analyze
+flutter test test/core_records_test.dart test/goals_test.dart test/analytics_test.dart test/weight_trends_test.dart test/journal_search_test.dart
+flutter devices
+flutter run
+```
+
+On a device, check a fresh database and an upgrade from v5 with existing records. In English and Arabic, exercise My Journey navigation, revision creation, cancellation and retry, Today coverage, Progress period and chart interactions, template selection and deletion, and Journal search and repeat. Check both themes, large text, narrow screens and reduced motion. Build, launch, automated tests and static analysis remain pending.
