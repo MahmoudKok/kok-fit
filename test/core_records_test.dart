@@ -23,7 +23,7 @@ final _clock = DateTime.utc(2026, 12, 1);
 
 void main() {
   for (final version in [1, 2, 3]) {
-    test('upgrades v$version to v4 and retains its historical records', () async {
+    test('upgrades v$version to v5 and retains its historical records', () async {
       final snapshot = jsonDecode(File('docs/database/drift_schema_v$version.json').readAsStringSync())
           as Map<String, dynamic>;
       final db = KokDatabase(NativeDatabase.memory(setup: (raw) {
@@ -90,6 +90,7 @@ void main() {
       expect(indexes.map((row) => row.read<String>('name')), containsAll([
         'weight_measurements_local_date_idx', 'meal_records_local_date_idx',
         'activity_records_occurred_at_idx', 'activity_records_local_date_idx',
+        'goal_revisions_effective_date_idx',
       ]));
     });
   }

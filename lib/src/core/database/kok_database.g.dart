@@ -3409,6 +3409,551 @@ class PersonalProfilesCompanion extends UpdateCompanion<PersonalProfileRow> {
   }
 }
 
+class $GoalRevisionsTable extends GoalRevisions
+    with TableInfo<$GoalRevisionsTable, GoalRevisionRow> {
+  @override
+  final GeneratedDatabase attachedDatabase;
+  final String? _alias;
+  $GoalRevisionsTable(this.attachedDatabase, [this._alias]);
+  static const VerificationMeta _idMeta = const VerificationMeta('id');
+  @override
+  late final GeneratedColumn<int> id = GeneratedColumn<int>(
+    'id',
+    aliasedName,
+    false,
+    hasAutoIncrement: true,
+    type: DriftSqlType.int,
+    requiredDuringInsert: false,
+    defaultConstraints: GeneratedColumn.constraintIsAlways(
+      'PRIMARY KEY AUTOINCREMENT',
+    ),
+  );
+  static const VerificationMeta _goalTypeMeta = const VerificationMeta(
+    'goalType',
+  );
+  @override
+  late final GeneratedColumn<String> goalType = GeneratedColumn<String>(
+    'goal_type',
+    aliasedName,
+    true,
+    type: DriftSqlType.string,
+    requiredDuringInsert: false,
+    $customConstraints:
+        'CHECK (goal_type IN (\'lose\', \'maintain\', \'gain\'))',
+  );
+  static const VerificationMeta _targetWeightGramsMeta = const VerificationMeta(
+    'targetWeightGrams',
+  );
+  @override
+  late final GeneratedColumn<int> targetWeightGrams = GeneratedColumn<int>(
+    'target_weight_grams',
+    aliasedName,
+    true,
+    type: DriftSqlType.int,
+    requiredDuringInsert: false,
+    $customConstraints: 'CHECK (target_weight_grams IS NULL OR (typeof(target_weight_grams) = \'integer\' AND target_weight_grams > 0))',
+  );
+  static const VerificationMeta _baselineWeightGramsMeta =
+      const VerificationMeta('baselineWeightGrams');
+  @override
+  late final GeneratedColumn<int> baselineWeightGrams = GeneratedColumn<int>(
+    'baseline_weight_grams',
+    aliasedName,
+    true,
+    type: DriftSqlType.int,
+    requiredDuringInsert: false,
+    $customConstraints: 'CHECK (baseline_weight_grams IS NULL OR (typeof(baseline_weight_grams) = \'integer\' AND baseline_weight_grams > 0))',
+  );
+  static const VerificationMeta _targetDateMeta = const VerificationMeta(
+    'targetDate',
+  );
+  @override
+  late final GeneratedColumn<String> targetDate = GeneratedColumn<String>(
+    'target_date',
+    aliasedName,
+    true,
+    type: DriftSqlType.string,
+    requiredDuringInsert: false,
+    $customConstraints: 'CHECK (target_date IS NULL OR (target_date GLOB \'[0-9][0-9][0-9][0-9]-[0-9][0-9]-[0-9][0-9]\' AND date(target_date, \'+0 days\') IS target_date))',
+  );
+  static const VerificationMeta _dailyCalorieTargetMeta =
+      const VerificationMeta('dailyCalorieTarget');
+  @override
+  late final GeneratedColumn<int> dailyCalorieTarget = GeneratedColumn<int>(
+    'daily_calorie_target',
+    aliasedName,
+    true,
+    type: DriftSqlType.int,
+    requiredDuringInsert: false,
+    $customConstraints: 'CHECK (daily_calorie_target IS NULL OR (typeof(daily_calorie_target) = \'integer\' AND daily_calorie_target > 0))',
+  );
+  static const VerificationMeta _effectiveDateMeta = const VerificationMeta(
+    'effectiveDate',
+  );
+  @override
+  late final GeneratedColumn<String> effectiveDate = GeneratedColumn<String>(
+    'effective_date',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+    $customConstraints: 'NOT NULL CHECK (effective_date GLOB \'[0-9][0-9][0-9][0-9]-[0-9][0-9]-[0-9][0-9]\' AND date(effective_date, \'+0 days\') IS effective_date)',
+  );
+  @override
+  late final GeneratedColumnWithTypeConverter<DateTime, int> createdAt =
+      GeneratedColumn<int>(
+        'created_at',
+        aliasedName,
+        false,
+        type: DriftSqlType.int,
+        requiredDuringInsert: true,
+      ).withConverter<DateTime>($GoalRevisionsTable.$convertercreatedAt);
+  @override
+  List<GeneratedColumn> get $columns => [
+    id,
+    goalType,
+    targetWeightGrams,
+    baselineWeightGrams,
+    targetDate,
+    dailyCalorieTarget,
+    effectiveDate,
+    createdAt,
+  ];
+  @override
+  String get aliasedName => _alias ?? actualTableName;
+  @override
+  String get actualTableName => $name;
+  static const String $name = 'goal_revisions';
+  @override
+  VerificationContext validateIntegrity(
+    Insertable<GoalRevisionRow> instance, {
+    bool isInserting = false,
+  }) {
+    final context = VerificationContext();
+    final data = instance.toColumns(true);
+    if (data.containsKey('id')) {
+      context.handle(_idMeta, id.isAcceptableOrUnknown(data['id']!, _idMeta));
+    }
+    if (data.containsKey('goal_type')) {
+      context.handle(
+        _goalTypeMeta,
+        goalType.isAcceptableOrUnknown(data['goal_type']!, _goalTypeMeta),
+      );
+    }
+    if (data.containsKey('target_weight_grams')) {
+      context.handle(
+        _targetWeightGramsMeta,
+        targetWeightGrams.isAcceptableOrUnknown(
+          data['target_weight_grams']!,
+          _targetWeightGramsMeta,
+        ),
+      );
+    }
+    if (data.containsKey('baseline_weight_grams')) {
+      context.handle(
+        _baselineWeightGramsMeta,
+        baselineWeightGrams.isAcceptableOrUnknown(
+          data['baseline_weight_grams']!,
+          _baselineWeightGramsMeta,
+        ),
+      );
+    }
+    if (data.containsKey('target_date')) {
+      context.handle(
+        _targetDateMeta,
+        targetDate.isAcceptableOrUnknown(data['target_date']!, _targetDateMeta),
+      );
+    }
+    if (data.containsKey('daily_calorie_target')) {
+      context.handle(
+        _dailyCalorieTargetMeta,
+        dailyCalorieTarget.isAcceptableOrUnknown(
+          data['daily_calorie_target']!,
+          _dailyCalorieTargetMeta,
+        ),
+      );
+    }
+    if (data.containsKey('effective_date')) {
+      context.handle(
+        _effectiveDateMeta,
+        effectiveDate.isAcceptableOrUnknown(
+          data['effective_date']!,
+          _effectiveDateMeta,
+        ),
+      );
+    } else if (isInserting) {
+      context.missing(_effectiveDateMeta);
+    }
+    return context;
+  }
+
+  @override
+  Set<GeneratedColumn> get $primaryKey => {id};
+  @override
+  GoalRevisionRow map(Map<String, dynamic> data, {String? tablePrefix}) {
+    final effectivePrefix = tablePrefix != null ? '$tablePrefix.' : '';
+    return GoalRevisionRow(
+      id: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}id'],
+      )!,
+      goalType: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}goal_type'],
+      ),
+      targetWeightGrams: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}target_weight_grams'],
+      ),
+      baselineWeightGrams: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}baseline_weight_grams'],
+      ),
+      targetDate: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}target_date'],
+      ),
+      dailyCalorieTarget: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}daily_calorie_target'],
+      ),
+      effectiveDate: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}effective_date'],
+      )!,
+      createdAt: $GoalRevisionsTable.$convertercreatedAt.fromSql(
+        attachedDatabase.typeMapping.read(
+          DriftSqlType.int,
+          data['${effectivePrefix}created_at'],
+        )!,
+      ),
+    );
+  }
+
+  @override
+  $GoalRevisionsTable createAlias(String alias) {
+    return $GoalRevisionsTable(attachedDatabase, alias);
+  }
+
+  static TypeConverter<DateTime, int> $convertercreatedAt =
+      const UtcTimestampConverter();
+}
+
+class GoalRevisionRow extends DataClass implements Insertable<GoalRevisionRow> {
+  final int id;
+  final String? goalType;
+  final int? targetWeightGrams;
+  final int? baselineWeightGrams;
+  final String? targetDate;
+  final int? dailyCalorieTarget;
+  final String effectiveDate;
+  final DateTime createdAt;
+  const GoalRevisionRow({
+    required this.id,
+    this.goalType,
+    this.targetWeightGrams,
+    this.baselineWeightGrams,
+    this.targetDate,
+    this.dailyCalorieTarget,
+    required this.effectiveDate,
+    required this.createdAt,
+  });
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    map['id'] = Variable<int>(id);
+    if (!nullToAbsent || goalType != null) {
+      map['goal_type'] = Variable<String>(goalType);
+    }
+    if (!nullToAbsent || targetWeightGrams != null) {
+      map['target_weight_grams'] = Variable<int>(targetWeightGrams);
+    }
+    if (!nullToAbsent || baselineWeightGrams != null) {
+      map['baseline_weight_grams'] = Variable<int>(baselineWeightGrams);
+    }
+    if (!nullToAbsent || targetDate != null) {
+      map['target_date'] = Variable<String>(targetDate);
+    }
+    if (!nullToAbsent || dailyCalorieTarget != null) {
+      map['daily_calorie_target'] = Variable<int>(dailyCalorieTarget);
+    }
+    map['effective_date'] = Variable<String>(effectiveDate);
+    {
+      map['created_at'] = Variable<int>(
+        $GoalRevisionsTable.$convertercreatedAt.toSql(createdAt),
+      );
+    }
+    return map;
+  }
+
+  GoalRevisionsCompanion toCompanion(bool nullToAbsent) {
+    return GoalRevisionsCompanion(
+      id: Value(id),
+      goalType: goalType == null && nullToAbsent
+          ? const Value.absent()
+          : Value(goalType),
+      targetWeightGrams: targetWeightGrams == null && nullToAbsent
+          ? const Value.absent()
+          : Value(targetWeightGrams),
+      baselineWeightGrams: baselineWeightGrams == null && nullToAbsent
+          ? const Value.absent()
+          : Value(baselineWeightGrams),
+      targetDate: targetDate == null && nullToAbsent
+          ? const Value.absent()
+          : Value(targetDate),
+      dailyCalorieTarget: dailyCalorieTarget == null && nullToAbsent
+          ? const Value.absent()
+          : Value(dailyCalorieTarget),
+      effectiveDate: Value(effectiveDate),
+      createdAt: Value(createdAt),
+    );
+  }
+
+  factory GoalRevisionRow.fromJson(
+    Map<String, dynamic> json, {
+    ValueSerializer? serializer,
+  }) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return GoalRevisionRow(
+      id: serializer.fromJson<int>(json['id']),
+      goalType: serializer.fromJson<String?>(json['goalType']),
+      targetWeightGrams: serializer.fromJson<int?>(json['targetWeightGrams']),
+      baselineWeightGrams: serializer.fromJson<int?>(
+        json['baselineWeightGrams'],
+      ),
+      targetDate: serializer.fromJson<String?>(json['targetDate']),
+      dailyCalorieTarget: serializer.fromJson<int?>(json['dailyCalorieTarget']),
+      effectiveDate: serializer.fromJson<String>(json['effectiveDate']),
+      createdAt: serializer.fromJson<DateTime>(json['createdAt']),
+    );
+  }
+  @override
+  Map<String, dynamic> toJson({ValueSerializer? serializer}) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return <String, dynamic>{
+      'id': serializer.toJson<int>(id),
+      'goalType': serializer.toJson<String?>(goalType),
+      'targetWeightGrams': serializer.toJson<int?>(targetWeightGrams),
+      'baselineWeightGrams': serializer.toJson<int?>(baselineWeightGrams),
+      'targetDate': serializer.toJson<String?>(targetDate),
+      'dailyCalorieTarget': serializer.toJson<int?>(dailyCalorieTarget),
+      'effectiveDate': serializer.toJson<String>(effectiveDate),
+      'createdAt': serializer.toJson<DateTime>(createdAt),
+    };
+  }
+
+  GoalRevisionRow copyWith({
+    int? id,
+    Value<String?> goalType = const Value.absent(),
+    Value<int?> targetWeightGrams = const Value.absent(),
+    Value<int?> baselineWeightGrams = const Value.absent(),
+    Value<String?> targetDate = const Value.absent(),
+    Value<int?> dailyCalorieTarget = const Value.absent(),
+    String? effectiveDate,
+    DateTime? createdAt,
+  }) => GoalRevisionRow(
+    id: id ?? this.id,
+    goalType: goalType.present ? goalType.value : this.goalType,
+    targetWeightGrams: targetWeightGrams.present
+        ? targetWeightGrams.value
+        : this.targetWeightGrams,
+    baselineWeightGrams: baselineWeightGrams.present
+        ? baselineWeightGrams.value
+        : this.baselineWeightGrams,
+    targetDate: targetDate.present ? targetDate.value : this.targetDate,
+    dailyCalorieTarget: dailyCalorieTarget.present
+        ? dailyCalorieTarget.value
+        : this.dailyCalorieTarget,
+    effectiveDate: effectiveDate ?? this.effectiveDate,
+    createdAt: createdAt ?? this.createdAt,
+  );
+  GoalRevisionRow copyWithCompanion(GoalRevisionsCompanion data) {
+    return GoalRevisionRow(
+      id: data.id.present ? data.id.value : this.id,
+      goalType: data.goalType.present ? data.goalType.value : this.goalType,
+      targetWeightGrams: data.targetWeightGrams.present
+          ? data.targetWeightGrams.value
+          : this.targetWeightGrams,
+      baselineWeightGrams: data.baselineWeightGrams.present
+          ? data.baselineWeightGrams.value
+          : this.baselineWeightGrams,
+      targetDate: data.targetDate.present
+          ? data.targetDate.value
+          : this.targetDate,
+      dailyCalorieTarget: data.dailyCalorieTarget.present
+          ? data.dailyCalorieTarget.value
+          : this.dailyCalorieTarget,
+      effectiveDate: data.effectiveDate.present
+          ? data.effectiveDate.value
+          : this.effectiveDate,
+      createdAt: data.createdAt.present ? data.createdAt.value : this.createdAt,
+    );
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('GoalRevisionRow(')
+          ..write('id: $id, ')
+          ..write('goalType: $goalType, ')
+          ..write('targetWeightGrams: $targetWeightGrams, ')
+          ..write('baselineWeightGrams: $baselineWeightGrams, ')
+          ..write('targetDate: $targetDate, ')
+          ..write('dailyCalorieTarget: $dailyCalorieTarget, ')
+          ..write('effectiveDate: $effectiveDate, ')
+          ..write('createdAt: $createdAt')
+          ..write(')'))
+        .toString();
+  }
+
+  @override
+  int get hashCode => Object.hash(
+    id,
+    goalType,
+    targetWeightGrams,
+    baselineWeightGrams,
+    targetDate,
+    dailyCalorieTarget,
+    effectiveDate,
+    createdAt,
+  );
+  @override
+  bool operator ==(Object other) =>
+      identical(this, other) ||
+      (other is GoalRevisionRow &&
+          other.id == this.id &&
+          other.goalType == this.goalType &&
+          other.targetWeightGrams == this.targetWeightGrams &&
+          other.baselineWeightGrams == this.baselineWeightGrams &&
+          other.targetDate == this.targetDate &&
+          other.dailyCalorieTarget == this.dailyCalorieTarget &&
+          other.effectiveDate == this.effectiveDate &&
+          other.createdAt == this.createdAt);
+}
+
+class GoalRevisionsCompanion extends UpdateCompanion<GoalRevisionRow> {
+  final Value<int> id;
+  final Value<String?> goalType;
+  final Value<int?> targetWeightGrams;
+  final Value<int?> baselineWeightGrams;
+  final Value<String?> targetDate;
+  final Value<int?> dailyCalorieTarget;
+  final Value<String> effectiveDate;
+  final Value<DateTime> createdAt;
+  const GoalRevisionsCompanion({
+    this.id = const Value.absent(),
+    this.goalType = const Value.absent(),
+    this.targetWeightGrams = const Value.absent(),
+    this.baselineWeightGrams = const Value.absent(),
+    this.targetDate = const Value.absent(),
+    this.dailyCalorieTarget = const Value.absent(),
+    this.effectiveDate = const Value.absent(),
+    this.createdAt = const Value.absent(),
+  });
+  GoalRevisionsCompanion.insert({
+    this.id = const Value.absent(),
+    this.goalType = const Value.absent(),
+    this.targetWeightGrams = const Value.absent(),
+    this.baselineWeightGrams = const Value.absent(),
+    this.targetDate = const Value.absent(),
+    this.dailyCalorieTarget = const Value.absent(),
+    required String effectiveDate,
+    required DateTime createdAt,
+  }) : effectiveDate = Value(effectiveDate),
+       createdAt = Value(createdAt);
+  static Insertable<GoalRevisionRow> custom({
+    Expression<int>? id,
+    Expression<String>? goalType,
+    Expression<int>? targetWeightGrams,
+    Expression<int>? baselineWeightGrams,
+    Expression<String>? targetDate,
+    Expression<int>? dailyCalorieTarget,
+    Expression<String>? effectiveDate,
+    Expression<int>? createdAt,
+  }) {
+    return RawValuesInsertable({
+      if (id != null) 'id': id,
+      if (goalType != null) 'goal_type': goalType,
+      if (targetWeightGrams != null) 'target_weight_grams': targetWeightGrams,
+      if (baselineWeightGrams != null)
+        'baseline_weight_grams': baselineWeightGrams,
+      if (targetDate != null) 'target_date': targetDate,
+      if (dailyCalorieTarget != null)
+        'daily_calorie_target': dailyCalorieTarget,
+      if (effectiveDate != null) 'effective_date': effectiveDate,
+      if (createdAt != null) 'created_at': createdAt,
+    });
+  }
+
+  GoalRevisionsCompanion copyWith({
+    Value<int>? id,
+    Value<String?>? goalType,
+    Value<int?>? targetWeightGrams,
+    Value<int?>? baselineWeightGrams,
+    Value<String?>? targetDate,
+    Value<int?>? dailyCalorieTarget,
+    Value<String>? effectiveDate,
+    Value<DateTime>? createdAt,
+  }) {
+    return GoalRevisionsCompanion(
+      id: id ?? this.id,
+      goalType: goalType ?? this.goalType,
+      targetWeightGrams: targetWeightGrams ?? this.targetWeightGrams,
+      baselineWeightGrams: baselineWeightGrams ?? this.baselineWeightGrams,
+      targetDate: targetDate ?? this.targetDate,
+      dailyCalorieTarget: dailyCalorieTarget ?? this.dailyCalorieTarget,
+      effectiveDate: effectiveDate ?? this.effectiveDate,
+      createdAt: createdAt ?? this.createdAt,
+    );
+  }
+
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    if (id.present) {
+      map['id'] = Variable<int>(id.value);
+    }
+    if (goalType.present) {
+      map['goal_type'] = Variable<String>(goalType.value);
+    }
+    if (targetWeightGrams.present) {
+      map['target_weight_grams'] = Variable<int>(targetWeightGrams.value);
+    }
+    if (baselineWeightGrams.present) {
+      map['baseline_weight_grams'] = Variable<int>(baselineWeightGrams.value);
+    }
+    if (targetDate.present) {
+      map['target_date'] = Variable<String>(targetDate.value);
+    }
+    if (dailyCalorieTarget.present) {
+      map['daily_calorie_target'] = Variable<int>(dailyCalorieTarget.value);
+    }
+    if (effectiveDate.present) {
+      map['effective_date'] = Variable<String>(effectiveDate.value);
+    }
+    if (createdAt.present) {
+      map['created_at'] = Variable<int>(
+        $GoalRevisionsTable.$convertercreatedAt.toSql(createdAt.value),
+      );
+    }
+    return map;
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('GoalRevisionsCompanion(')
+          ..write('id: $id, ')
+          ..write('goalType: $goalType, ')
+          ..write('targetWeightGrams: $targetWeightGrams, ')
+          ..write('baselineWeightGrams: $baselineWeightGrams, ')
+          ..write('targetDate: $targetDate, ')
+          ..write('dailyCalorieTarget: $dailyCalorieTarget, ')
+          ..write('effectiveDate: $effectiveDate, ')
+          ..write('createdAt: $createdAt')
+          ..write(')'))
+        .toString();
+  }
+}
+
 abstract class _$KokDatabase extends GeneratedDatabase {
   _$KokDatabase(QueryExecutor e) : super(e);
   $KokDatabaseManager get managers => $KokDatabaseManager(this);
@@ -3424,6 +3969,7 @@ abstract class _$KokDatabase extends GeneratedDatabase {
   late final $PersonalProfilesTable personalProfiles = $PersonalProfilesTable(
     this,
   );
+  late final $GoalRevisionsTable goalRevisions = $GoalRevisionsTable(this);
   late final Index weightMeasurementsMeasuredAtIdx = Index(
     'weight_measurements_measured_at_idx',
     'CREATE INDEX IF NOT EXISTS weight_measurements_measured_at_idx ON weight_measurements (measured_at)',
@@ -3448,6 +3994,10 @@ abstract class _$KokDatabase extends GeneratedDatabase {
     'activity_records_local_date_idx',
     'CREATE INDEX activity_records_local_date_idx ON activity_records (local_date, occurred_at, id)',
   );
+  late final Index goalRevisionsEffectiveDateIdx = Index(
+    'goal_revisions_effective_date_idx',
+    'CREATE INDEX IF NOT EXISTS goal_revisions_effective_date_idx ON goal_revisions (effective_date, created_at, id)',
+  );
   @override
   Iterable<TableInfo<Table, Object?>> get allTables =>
       allSchemaEntities.whereType<TableInfo<Table, Object?>>();
@@ -3458,12 +4008,14 @@ abstract class _$KokDatabase extends GeneratedDatabase {
     mealRecords,
     activityRecords,
     personalProfiles,
+    goalRevisions,
     weightMeasurementsMeasuredAtIdx,
     weightMeasurementsLocalDateIdx,
     mealRecordsOccurredAtIdx,
     mealRecordsLocalDateIdx,
     activityRecordsOccurredAtIdx,
     activityRecordsLocalDateIdx,
+    goalRevisionsEffectiveDateIdx,
   ];
 }
 
@@ -5158,6 +5710,277 @@ typedef $$PersonalProfilesTableProcessedTableManager =
       PersonalProfileRow,
       PrefetchHooks Function()
     >;
+typedef $$GoalRevisionsTableCreateCompanionBuilder =
+    GoalRevisionsCompanion Function({
+      Value<int> id,
+      Value<String?> goalType,
+      Value<int?> targetWeightGrams,
+      Value<int?> baselineWeightGrams,
+      Value<String?> targetDate,
+      Value<int?> dailyCalorieTarget,
+      required String effectiveDate,
+      required DateTime createdAt,
+    });
+typedef $$GoalRevisionsTableUpdateCompanionBuilder =
+    GoalRevisionsCompanion Function({
+      Value<int> id,
+      Value<String?> goalType,
+      Value<int?> targetWeightGrams,
+      Value<int?> baselineWeightGrams,
+      Value<String?> targetDate,
+      Value<int?> dailyCalorieTarget,
+      Value<String> effectiveDate,
+      Value<DateTime> createdAt,
+    });
+
+class $$GoalRevisionsTableFilterComposer
+    extends Composer<_$KokDatabase, $GoalRevisionsTable> {
+  $$GoalRevisionsTableFilterComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  ColumnFilters<int> get id => $composableBuilder(
+    column: $table.id,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get goalType => $composableBuilder(
+    column: $table.goalType,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<int> get targetWeightGrams => $composableBuilder(
+    column: $table.targetWeightGrams,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<int> get baselineWeightGrams => $composableBuilder(
+    column: $table.baselineWeightGrams,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get targetDate => $composableBuilder(
+    column: $table.targetDate,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<int> get dailyCalorieTarget => $composableBuilder(
+    column: $table.dailyCalorieTarget,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get effectiveDate => $composableBuilder(
+    column: $table.effectiveDate,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnWithTypeConverterFilters<DateTime, DateTime, int> get createdAt =>
+      $composableBuilder(
+        column: $table.createdAt,
+        builder: (column) => ColumnWithTypeConverterFilters(column),
+      );
+}
+
+class $$GoalRevisionsTableOrderingComposer
+    extends Composer<_$KokDatabase, $GoalRevisionsTable> {
+  $$GoalRevisionsTableOrderingComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  ColumnOrderings<int> get id => $composableBuilder(
+    column: $table.id,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get goalType => $composableBuilder(
+    column: $table.goalType,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<int> get targetWeightGrams => $composableBuilder(
+    column: $table.targetWeightGrams,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<int> get baselineWeightGrams => $composableBuilder(
+    column: $table.baselineWeightGrams,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get targetDate => $composableBuilder(
+    column: $table.targetDate,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<int> get dailyCalorieTarget => $composableBuilder(
+    column: $table.dailyCalorieTarget,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get effectiveDate => $composableBuilder(
+    column: $table.effectiveDate,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<int> get createdAt => $composableBuilder(
+    column: $table.createdAt,
+    builder: (column) => ColumnOrderings(column),
+  );
+}
+
+class $$GoalRevisionsTableAnnotationComposer
+    extends Composer<_$KokDatabase, $GoalRevisionsTable> {
+  $$GoalRevisionsTableAnnotationComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  GeneratedColumn<int> get id =>
+      $composableBuilder(column: $table.id, builder: (column) => column);
+
+  GeneratedColumn<String> get goalType =>
+      $composableBuilder(column: $table.goalType, builder: (column) => column);
+
+  GeneratedColumn<int> get targetWeightGrams => $composableBuilder(
+    column: $table.targetWeightGrams,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<int> get baselineWeightGrams => $composableBuilder(
+    column: $table.baselineWeightGrams,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<String> get targetDate => $composableBuilder(
+    column: $table.targetDate,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<int> get dailyCalorieTarget => $composableBuilder(
+    column: $table.dailyCalorieTarget,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<String> get effectiveDate => $composableBuilder(
+    column: $table.effectiveDate,
+    builder: (column) => column,
+  );
+
+  GeneratedColumnWithTypeConverter<DateTime, int> get createdAt =>
+      $composableBuilder(column: $table.createdAt, builder: (column) => column);
+}
+
+class $$GoalRevisionsTableTableManager
+    extends
+        RootTableManager<
+          _$KokDatabase,
+          $GoalRevisionsTable,
+          GoalRevisionRow,
+          $$GoalRevisionsTableFilterComposer,
+          $$GoalRevisionsTableOrderingComposer,
+          $$GoalRevisionsTableAnnotationComposer,
+          $$GoalRevisionsTableCreateCompanionBuilder,
+          $$GoalRevisionsTableUpdateCompanionBuilder,
+          (
+            GoalRevisionRow,
+            BaseReferences<_$KokDatabase, $GoalRevisionsTable, GoalRevisionRow>,
+          ),
+          GoalRevisionRow,
+          PrefetchHooks Function()
+        > {
+  $$GoalRevisionsTableTableManager(_$KokDatabase db, $GoalRevisionsTable table)
+    : super(
+        TableManagerState(
+          db: db,
+          table: table,
+          createFilteringComposer: () =>
+              $$GoalRevisionsTableFilterComposer($db: db, $table: table),
+          createOrderingComposer: () =>
+              $$GoalRevisionsTableOrderingComposer($db: db, $table: table),
+          createComputedFieldComposer: () =>
+              $$GoalRevisionsTableAnnotationComposer($db: db, $table: table),
+          updateCompanionCallback:
+              ({
+                Value<int> id = const Value.absent(),
+                Value<String?> goalType = const Value.absent(),
+                Value<int?> targetWeightGrams = const Value.absent(),
+                Value<int?> baselineWeightGrams = const Value.absent(),
+                Value<String?> targetDate = const Value.absent(),
+                Value<int?> dailyCalorieTarget = const Value.absent(),
+                Value<String> effectiveDate = const Value.absent(),
+                Value<DateTime> createdAt = const Value.absent(),
+              }) => GoalRevisionsCompanion(
+                id: id,
+                goalType: goalType,
+                targetWeightGrams: targetWeightGrams,
+                baselineWeightGrams: baselineWeightGrams,
+                targetDate: targetDate,
+                dailyCalorieTarget: dailyCalorieTarget,
+                effectiveDate: effectiveDate,
+                createdAt: createdAt,
+              ),
+          createCompanionCallback:
+              ({
+                Value<int> id = const Value.absent(),
+                Value<String?> goalType = const Value.absent(),
+                Value<int?> targetWeightGrams = const Value.absent(),
+                Value<int?> baselineWeightGrams = const Value.absent(),
+                Value<String?> targetDate = const Value.absent(),
+                Value<int?> dailyCalorieTarget = const Value.absent(),
+                required String effectiveDate,
+                required DateTime createdAt,
+              }) => GoalRevisionsCompanion.insert(
+                id: id,
+                goalType: goalType,
+                targetWeightGrams: targetWeightGrams,
+                baselineWeightGrams: baselineWeightGrams,
+                targetDate: targetDate,
+                dailyCalorieTarget: dailyCalorieTarget,
+                effectiveDate: effectiveDate,
+                createdAt: createdAt,
+              ),
+          withReferenceMapper: (p0) => p0
+              .map(
+                (e) => (
+                  e.readTable<$GoalRevisionsTable, GoalRevisionRow>(table),
+                  BaseReferences<
+                    _$KokDatabase,
+                    $GoalRevisionsTable,
+                    GoalRevisionRow
+                  >(db, table, e),
+                ),
+              )
+              .toList(),
+          prefetchHooksCallback: null,
+        ),
+      );
+}
+
+typedef $$GoalRevisionsTableProcessedTableManager =
+    ProcessedTableManager<
+      _$KokDatabase,
+      $GoalRevisionsTable,
+      GoalRevisionRow,
+      $$GoalRevisionsTableFilterComposer,
+      $$GoalRevisionsTableOrderingComposer,
+      $$GoalRevisionsTableAnnotationComposer,
+      $$GoalRevisionsTableCreateCompanionBuilder,
+      $$GoalRevisionsTableUpdateCompanionBuilder,
+      (
+        GoalRevisionRow,
+        BaseReferences<_$KokDatabase, $GoalRevisionsTable, GoalRevisionRow>,
+      ),
+      GoalRevisionRow,
+      PrefetchHooks Function()
+    >;
 
 class $KokDatabaseManager {
   final _$KokDatabase _db;
@@ -5172,4 +5995,6 @@ class $KokDatabaseManager {
       $$ActivityRecordsTableTableManager(_db, _db.activityRecords);
   $$PersonalProfilesTableTableManager get personalProfiles =>
       $$PersonalProfilesTableTableManager(_db, _db.personalProfiles);
+  $$GoalRevisionsTableTableManager get goalRevisions =>
+      $$GoalRevisionsTableTableManager(_db, _db.goalRevisions);
 }

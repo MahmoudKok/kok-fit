@@ -11,6 +11,8 @@
 | S1.1 typography | Readex Pro for Arabic, Manrope for English, and Space Grotesk for numeric displays. Keep Urbanist in the original wordmark. S1.2 bundles these variable fonts and retains Readex Pro as the Arabic-Indic numeral fallback. |
 | Approved product scope | The supplied V1.0 source is stored verbatim in [PRODUCT_SCOPE.md](PRODUCT_SCOPE.md). Analytics and local reminders are in V1; implementation order remains a roadmap decision. The approved application typography above resolves the proposal in the product scope and differs from the identity guide's UI typography. |
 | Flutter project layout | Follow Kok Office conventions for `app/features/`, `src/`, shared bootstrap, and `assets/brand/` and `assets/i18n/`. Each BLoC has one immutable Equatable state with `copyWith`. |
+| Goals as immutable revisions | Append a revision for every change, including clearing. Historical dates resolve against the revision effective then, so goal changes cannot rewrite past analytics. |
+| Energy estimation boundaries | Mifflin–St Jeor uses the latest recorded weight and requires an explicit adult, non-pregnant, non-breastfeeding confirmation. Activity factors are labelled as approximate assumptions. The service never prescribes a deficit, surplus, rate, or deadline and never adds exercise calories to the daily budget. |
 
 ## Open decisions
 

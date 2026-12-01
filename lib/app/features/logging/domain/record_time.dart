@@ -33,6 +33,18 @@ String calendarDate(DateTime date) =>
     '${date.month.toString().padLeft(2, '0')}-'
     '${date.day.toString().padLeft(2, '0')}';
 
+final _calendarDatePattern = RegExp(r'^[0-9]{4}-[0-9]{2}-[0-9]{2}$');
+
+/// Parses a stored local calendar date without accepting normalized values.
+DateTime? parseCalendarDate(String value) {
+  if (!_calendarDatePattern.hasMatch(value)) return null;
+  final parsed = DateTime.tryParse('${value}T00:00:00Z');
+  if (parsed == null || parsed.year < 1 || calendarDate(parsed) != value) {
+    return null;
+  }
+  return parsed;
+}
+
 class RecordDateRange {
   RecordDateRange(DateTime first, DateTime last)
     : start = calendarDate(first), end = calendarDate(last) {
