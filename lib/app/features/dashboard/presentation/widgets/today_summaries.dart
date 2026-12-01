@@ -10,16 +10,22 @@ import '../../../../../src/resources/icons/kok_icons.dart';
 import '../../../../../src/resources/theme/color_provider.dart';
 import '../../../../../src/resources/theme/font_manager.dart';
 import '../../../../../src/resources/theme/kok_tokens.dart';
+import '../../../goals/presentation/bloc/goals_bloc.dart';
 import '../../../logging/presentation/logging_kind.dart';
+import '../../../profile/domain/entities/personal_profile.dart';
+import '../../../profile/presentation/widgets/profile_format.dart';
 import '../../domain/health_records.dart';
 import 'health_record_tile.dart';
 
 class DailyCalorieHero extends StatelessWidget {
   const DailyCalorieHero({
     super.key, required this.onAdd, required this.day, required this.failed,
+    required this.goals, required this.onGoals,
   });
 
   final VoidCallback onAdd;
+  final VoidCallback onGoals;
+  final GoalsState goals;
   final HealthRecords? day;
   final bool failed;
 
@@ -27,6 +33,8 @@ class DailyCalorieHero extends StatelessWidget {
   Widget build(BuildContext context) {
     final intake = day?.intake;
     final consumed = intake?.value;
+    final target = goals.revision?.dailyCalorieTarget;
+    final balance = target != null && consumed != null ? target - consumed : null;
     final theme = Theme.of(context);
     final number = NumberFormat.decimalPattern(context.locale.toLanguageTag());
     final caption = theme.textTheme.labelMedium?.copyWith(color: KokBrand.softPistachio);
@@ -65,20 +73,24 @@ class DailyCalorieHero extends StatelessWidget {
                     ).copyWith(color: KokBrand.warmIvory),
                   ),
                   Text(
-                    context.tr(LocaleKeys.today_target_unconfigured),
+                    target == null
+                        ? context.tr(goals.loadFailed ? LocaleKeys.today_unavailable
+                            : !goals.ready ? LocaleKeys.kok_loading : LocaleKeys.today_target_unconfigured)
+                        : context.tr(LocaleKeys.goal_calorie_target_value,
+                            namedArgs: {'amount': withUnit(context, target, LocaleKeys.radial_kcal)}),
                     style: caption,
                     textAlign: TextAlign.center,
                   ),
                 ],
               );
-              const arc = CustomPaint(
-                painter: _CalorieArc(),
-              );
+              final arc = CustomPaint(painter: _CalorieArc(
+                target == null || consumed == null ? null : consumed / target,
+              ));
               if (constraints.maxWidth < 224 ||
                   MediaQuery.textScalerOf(context).scale(48) > 64) {
                 return Column(
                   children: [
-                    const SizedBox(width: 160, height: KokSpace.s64, child: arc),
+                    SizedBox(width: 160, height: KokSpace.s64, child: arc),
                     labels,
                   ],
                 );
@@ -115,6 +127,10 @@ class DailyCalorieHero extends StatelessWidget {
                     context.tr(_intakeKey(intake, failed)),
                     style: caption,
                   ),
+                  if (balance != null)
+                    Text(context.tr(balance < 0 ? LocaleKeys.goal_exceeded : LocaleKeys.goal_remaining,
+                      namedArgs: {'amount': withUnit(context, balance.abs(), LocaleKeys.radial_kcal)}),
+                      style: caption),
                   if (day case final records?)
                     Text(
                       context.tr(LocaleKeys.today_meal_count,
@@ -142,6 +158,12 @@ class DailyCalorieHero extends StatelessWidget {
               ),
             ],
           ),
+          TextButton.icon(
+            onPressed: onGoals,
+            style: TextButton.styleFrom(foregroundColor: KokBrand.warmIvory),
+            icon: const KokIcon(KokIconRole.goals, size: KokIconSize.compact),
+            label: Text(context.tr(LocaleKeys.goal_journey)),
+          ),
         ],
       ),
     );
@@ -149,7 +171,9 @@ class DailyCalorieHero extends StatelessWidget {
 }
 
 class _CalorieArc extends CustomPainter {
-  const _CalorieArc();
+  const _CalorieArc(this.fraction);
+
+  final double? fraction;
 
   @override
   void paint(Canvas canvas, Size size) {
@@ -169,10 +193,14 @@ class _CalorieArc extends CustomPainter {
         KokBrand.deepForest,
       );
     canvas.drawArc(arc, math.pi, math.pi, false, paint);
+    if (fraction case final value? when value > 0) {
+      paint.color = KokBrand.champagneSand;
+      canvas.drawArc(arc, math.pi, math.pi * value.clamp(0, 1).toDouble(), false, paint);
+    }
   }
 
   @override
-  bool shouldRepaint(_CalorieArc oldDelegate) => false;
+  bool shouldRepaint(_CalorieArc oldDelegate) => fraction != oldDelegate.fraction;
 }
 
 String _intakeKey(RecordedCalories? calories, bool failed) => switch (calories?.coverage) {
@@ -191,6 +219,7 @@ class TodaySummaryCards extends StatelessWidget {
     required this.recent,
     required this.dayFailed,
     required this.recentFailed,
+    required this.goals,
   });
 
   final ValueChanged<LoggingKind> onSelected;
@@ -198,6 +227,7 @@ class TodaySummaryCards extends StatelessWidget {
   final HealthRecords? recent;
   final bool dayFailed;
   final bool recentFailed;
+  final GoalsState goals;
 
   @override
   Widget build(BuildContext context) {
@@ -205,14 +235,21 @@ class TodaySummaryCards extends StatelessWidget {
     final activities = day?.activities.take(7).toList().reversed
         .map((entry) => entry.draft.durationMinutes).toList() ?? <int>[];
     final minutes = day?.activityMinutes;
+    final target = goals.revision?.targetWeightGrams;
+    final current = goals.latest ?? (weights.isEmpty ? null : weights.last);
+    final unit = goals.profile?.preferredWeightUnit ?? ProfileWeightUnit.kilograms;
     final cards = [
       _SummaryCard(
         kind: LoggingKind.weight,
         label: context.tr(LocaleKeys.today_latest_weight),
-        value: weights.isEmpty
+        value: current == null
             ? _empty(context, failed: recentFailed, loading: recent == null)
-            : withUnit(context, weights.last / 1000, LocaleKeys.weight_ruler_kg),
-        caption: context.tr(LocaleKeys.today_weight_goal_unconfigured),
+            : profileWeight(context, current, unit),
+        caption: target == null
+            ? context.tr(goals.loadFailed ? LocaleKeys.today_unavailable
+                : !goals.ready ? LocaleKeys.kok_loading : LocaleKeys.today_weight_goal_unconfigured)
+            : context.tr(LocaleKeys.goal_weight_target_value,
+                namedArgs: {'amount': profileWeight(context, target, unit)}),
         chart: weights,
         onAdd: () => onSelected(LoggingKind.weight),
       ),

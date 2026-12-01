@@ -13,6 +13,10 @@ import 'features/dashboard/presentation/bloc/health_feed_bloc.dart';
 import 'features/dashboard/presentation/screens/daily_overview_screen.dart';
 import 'features/dashboard/presentation/screens/journal_screen.dart';
 import 'features/design_system/presentation/screens/theme_preview_screen.dart';
+import 'features/goals/domain/energy_estimator.dart';
+import 'features/goals/domain/repositories/goal_repository.dart';
+import 'features/goals/presentation/bloc/goals_bloc.dart';
+import 'features/goals/presentation/goals_screen.dart';
 import 'features/logging/presentation/logging_kind.dart';
 import 'features/logging/presentation/logging_request.dart';
 import 'features/logging/presentation/screens/logging_screen.dart';
@@ -54,8 +58,11 @@ GoRouter createAppRouter() {
       GoRoute(path: '/', builder: (context, _) => onboarding(context, ProfileMode.startup)),
       GoRoute(path: '/onboarding', builder: (context, _) => onboarding(context, ProfileMode.onboarding)),
       StatefulShellRoute.indexedStack(
-        builder: (_, _, navigationShell) => BlocProvider(
-          create: (_) => HealthFeedBloc(sl<HealthFeed>(), isToday: false),
+        builder: (_, _, navigationShell) => MultiBlocProvider(
+          providers: [
+            BlocProvider(create: (_) => HealthFeedBloc(sl<HealthFeed>(), isToday: false)),
+            BlocProvider(create: (_) => GoalsBloc(sl<GoalRepository>(), sl<ProfileRepository>())),
+          ],
           child: MainShell(navigationShell: navigationShell),
         ),
         branches: [
@@ -78,6 +85,7 @@ GoRouter createAppRouter() {
                       create: (_) => profileBloc(ProfileMode.dashboard),
                       child: ProfileScreen(
                         onSetup: () => context.push('/onboarding'),
+                        onGoals: () => context.push(goalsPath),
                         onEdit: (section, profile) {
                           Navigator.of(context, rootNavigator: true).push(MaterialPageRoute<void>(
                             builder: (routeContext) => BlocProvider(
@@ -104,6 +112,13 @@ GoRouter createAppRouter() {
               ],
             ),
         ],
+      ),
+      GoRoute(
+        path: goalsPath,
+        builder: (_, _) => BlocProvider(
+          create: (_) => GoalsBloc(sl<GoalRepository>(), sl<ProfileRepository>(), includeHistory: true),
+          child: GoalsScreen(estimator: sl<EnergyEstimator>()),
+        ),
       ),
       for (final kind in LoggingKind.values)
         GoRoute(

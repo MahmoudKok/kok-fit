@@ -12,6 +12,7 @@
 | S2.2 | Implement the approved Today dashboard, Journal quick actions, floating Add panel, and preview routes for meal, activity, and weight logging |
 | S3.1 | Establish local persistence and export the initial weight schema |
 | S3.2–S3.6 | Deliver the weight repository, all three logging flows, and live Today and Journal. See the [core execution checklist](implementation/CORE_EXECUTION.md). |
+| S4.3.2–S6.2 | My Journey, analytics, Progress, meal templates, and Journal search and repeat. See the [execution tracker](implementation/GOALS_ANALYTICS_EXECUTION.md). |
 | Before release | Verify offline behavior, historical data integrity, Arabic and English, accessibility, and the supported device layouts |
 
-Bring in stack packages when their first real use lands. Analytics and local reminders are in V1. Their delivery order remains open.
+Bring in stack packages when their first real use lands. Analytics and local reminders are in V1. The current execution ends with S6.2.

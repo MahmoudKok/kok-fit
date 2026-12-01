@@ -13,6 +13,7 @@ import '../../../../../src/localization/app_languages.dart';
 import '../../../../../src/resources/icons/kok_icons.dart';
 import '../../../../../src/resources/theme/font_manager.dart';
 import '../../../../../src/resources/theme/kok_tokens.dart';
+import '../../../goals/presentation/bloc/goals_bloc.dart';
 import '../../../init_app/presentation/bloc/init_app_bloc.dart';
 import '../../../init_app/presentation/bloc/init_app_event.dart';
 import '../../../init_app/presentation/bloc/init_app_state.dart';
@@ -28,12 +29,14 @@ class ProfileScreen extends StatelessWidget {
   const ProfileScreen({
     super.key,
     required this.onSetup,
+    required this.onGoals,
     required this.onEdit,
     required this.readLanguage,
     required this.onGallery,
   });
 
   final VoidCallback onSetup;
+  final VoidCallback onGoals;
   final void Function(ProfileSection section, PersonalProfile profile) onEdit;
   final Future<AppLanguages> Function() readLanguage;
   final VoidCallback onGallery;
@@ -77,6 +80,12 @@ class ProfileScreen extends StatelessWidget {
     child: BlocBuilder<ProfileBloc, ProfileState>(
       builder: (context, state) {
         final profile = state.profile;
+        final goals = context.watch<GoalsBloc>().state;
+        final unit = profile?.preferredWeightUnit ?? ProfileWeightUnit.kilograms;
+        final target = goals.revision?.targetWeightGrams;
+        final calories = goals.revision?.dailyCalorieTarget;
+        final unconfigured = context.tr(goals.loadFailed ? LocaleKeys.today_unavailable
+            : !goals.ready ? LocaleKeys.kok_loading : LocaleKeys.profile_unconfigured);
         final title = Theme.of(context).textTheme.headlineSmall;
         void retry() => context.read<ProfileBloc>().add(const ProfileOpened());
         return SafeArea(
@@ -114,9 +123,11 @@ class ProfileScreen extends StatelessWidget {
                 const SizedBox(height: KokSpace.s24),
                 KokSectionHeader(title: context.tr(LocaleKeys.profile_goals)),
                 _SettingRow(icon: KokIconRole.goals, label: context.tr(LocaleKeys.profile_weight_goal),
-                  detail: context.tr(LocaleKeys.profile_unconfigured)),
+                  detail: target == null ? unconfigured : profileWeight(context, target, unit), onTap: onGoals),
                 _SettingRow(icon: KokIconRole.nutrition, label: context.tr(LocaleKeys.profile_calorie_goal),
-                  detail: context.tr(LocaleKeys.profile_unconfigured)),
+                  detail: calories == null ? unconfigured
+                      : '${profileNumber(context, calories)} ${context.tr(LocaleKeys.radial_kcal)}',
+                  onTap: onGoals),
                 const SizedBox(height: KokSpace.s24),
                 KokSectionHeader(title: context.tr(LocaleKeys.profile_settings)),
                 if (profile != null)
