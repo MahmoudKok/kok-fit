@@ -8,6 +8,7 @@ abstract interface class WeightRepository {
   Future<void> delete(int id);
 
   Stream<WeightMeasurement?> watchLatest();
+  Stream<WeightMeasurement?> watchPreviousAt(DateTime instant, {int? beforeId});
   Stream<List<WeightMeasurement>> watchHistory({int? limit});
   Stream<List<WeightMeasurement>> watchRange(RecordDateRange range);
 }

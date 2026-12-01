@@ -11,6 +11,8 @@ import 'package:kok_fit/app/features/goals/data/repositories/drift_goal_reposito
 import 'package:kok_fit/app/features/logging/domain/record_amount.dart';
 import 'package:kok_fit/app/features/logging/domain/record_category.dart';
 import 'package:kok_fit/app/features/logging/domain/record_time.dart';
+import 'package:kok_fit/app/features/logging/presentation/bloc/record_editor_bloc.dart';
+import 'package:kok_fit/app/features/logging/presentation/bloc/record_editor_event.dart';
 import 'package:kok_fit/app/features/nutrition/data/repositories/drift_meal_repository.dart';
 import 'package:kok_fit/app/features/nutrition/data/repositories/drift_meal_template_repository.dart';
 import 'package:kok_fit/app/features/nutrition/domain/entities/meal.dart';
@@ -308,6 +310,71 @@ void main() {
     expect(latest?.draft.grams, 70043);
     expect(latest?.createdAt, _clock);
     expect(latest?.updatedAt, now);
+  });
+
+  test('weight comparison observes the newest predecessor at the edited instant', () async {
+    final db = KokDatabase(NativeDatabase.memory());
+    addTearDown(db.close);
+    final repository = DriftWeightRepository(db);
+    final before = RecordTime(_time.utc.subtract(const Duration(minutes: 1)), 120);
+    final oldId = await repository.create(WeightDraft(grams: 73000, time: before));
+    final first = await repository.create(WeightDraft(grams: 72000, time: _time));
+    final edited = await repository.create(WeightDraft(grams: 71000, time: _time));
+    final newest = await repository.create(WeightDraft(grams: 70000, time: _time));
+    expect((await repository.watchPreviousAt(_time.utc).first)?.id, newest);
+    final previous = StreamIterator(repository.watchPreviousAt(_time.utc, beforeId: edited));
+    addTearDown(previous.cancel);
+    expect(await previous.moveNext(), isTrue);
+    expect(previous.current?.id, first);
+    await repository.delete(first);
+    expect(await previous.moveNext(), isTrue);
+    expect(previous.current?.id, oldId);
+
+    final later = _time.utc.add(const Duration(minutes: 1));
+    expect((await repository.watchPreviousAt(later, beforeId: newest).first)?.id, edited);
+  });
+
+  test('favorite preview observes only the three newest favorites', () async {
+    final db = KokDatabase(NativeDatabase.memory());
+    addTearDown(db.close);
+    final repository = DriftMealTemplateRepository(db, clock: () => _clock);
+    final category = RecordCategory('lunch', 'Lunch');
+    final ids = [
+      for (var i = 0; i < 4; i++)
+        await repository.create(MealDetails(name: 'Meal $i', category: category), favorite: true),
+    ];
+    await repository.create(MealDetails(name: 'Not a favorite', category: category));
+    final preview = StreamIterator(repository.watch(favoritesOnly: true, limit: 3));
+    addTearDown(preview.cancel);
+    expect(await preview.moveNext(), isTrue);
+    expect(preview.current.map((template) => template.id), [ids[3], ids[2], ids[1]]);
+    await repository.setFavorite(ids[3], false);
+    expect(await preview.moveNext(), isTrue);
+    expect(preview.current.map((template) => template.id), [ids[2], ids[1], ids[0]]);
+  });
+
+  test('record editor ignores a second save while the first write is pending', () async {
+    final started = Completer<void>();
+    final write = Completer<int>();
+    var creates = 0;
+    final bloc = RecordEditorBloc<int, int>(
+      id: null, read: (id) async => id,
+      create: (_) {
+        creates++;
+        if (!started.isCompleted) started.complete();
+        return write.future;
+      },
+      update: (_, _) async {}, delete: (_) async {},
+    );
+    addTearDown(bloc.close);
+    final complete = bloc.stream.firstWhere((state) => state.complete);
+    bloc.add(EditorSaved(() => 1));
+    await started.future;
+    bloc.add(EditorSaved(() => 2));
+    await Future<void>.delayed(Duration.zero);
+    write.complete(1);
+    await complete;
+    expect(creates, 1);
   });
 
   test('fixed precision keeps localized zero distinct from blank', () {

@@ -45,7 +45,7 @@ class WeightHistoryScreen extends StatelessWidget {
                             : state.failed ? LocaleKeys.log_storage_error : LocaleKeys.log_empty),
                         action: state.failed ? KokButton(
                           label: context.tr(LocaleKeys.log_retry),
-                          onPressed: () => context.read<WeightHistoryBloc>().add(WeightHistoryEvent.watch),
+                          onPressed: () => context.read<WeightHistoryBloc>().add(const WeightHistoryRequested()),
                         ) : null,
                       )
                     : ListView.separated(

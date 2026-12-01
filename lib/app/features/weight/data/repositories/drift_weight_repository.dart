@@ -56,6 +56,21 @@ class DriftWeightRepository implements WeightRepository {
       watchHistory(limit: 1).map((rows) => rows.firstOrNull);
 
   @override
+  Stream<domain.WeightMeasurement?> watchPreviousAt(DateTime instant, {int? beforeId}) {
+    final milliseconds = instant.millisecondsSinceEpoch;
+    final query = _db.select(_db.weightMeasurements);
+    query.where((row) {
+      if (beforeId == null) return row.measuredAt.isSmallerOrEqualValue(milliseconds);
+      return row.id.isNotValue(beforeId) &
+          (row.measuredAt.isSmallerThanValue(milliseconds) |
+            (row.measuredAt.equals(milliseconds) & row.id.isSmallerThanValue(beforeId)));
+    });
+    orderRecords(query, (row) => row.measuredAt, (row) => row.id);
+    query.limit(1);
+    return recordWatch(query.watchSingleOrNull().map((row) => row == null ? null : _entity(row)));
+  }
+
+  @override
   Stream<List<domain.WeightMeasurement>> watchHistory({int? limit}) =>
       _watch(limit: limit);
 

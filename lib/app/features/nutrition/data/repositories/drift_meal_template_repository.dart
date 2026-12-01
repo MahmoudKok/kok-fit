@@ -15,12 +15,14 @@ final class DriftMealTemplateRepository implements MealTemplateRepository {
   final DateTime Function() _clock;
 
   @override
-  Stream<List<MealTemplate>> watch() {
+  Stream<List<MealTemplate>> watch({bool favoritesOnly = false, int? limit}) {
     final query = _db.select(_db.mealTemplates)..orderBy([
       (row) => OrderingTerm.desc(row.favorite),
       (row) => OrderingTerm.desc(row.updatedAt),
       (row) => OrderingTerm.desc(row.id),
     ]);
+    if (favoritesOnly) query.where((row) => row.favorite.equals(true));
+    if (limit != null) query.limit(limit);
     return recordWatch(query.watch().map((rows) => rows.map(_entity).toList()));
   }
 

@@ -133,10 +133,10 @@ class MealFavorites extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) => BlocProvider(
-    create: (_) => MealTemplatesBloc(repository),
+    create: (_) => MealTemplatesBloc(repository, favoriteLimit: 3),
     child: BlocBuilder<MealTemplatesBloc, MealTemplatesState>(
       builder: (context, state) {
-        final favorites = state.templates?.where((template) => template.favorite).take(3).toList();
+        final favorites = state.templates;
         return KokSurfaceCard(
           padding: const EdgeInsets.all(KokSpace.s12),
           child: Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [

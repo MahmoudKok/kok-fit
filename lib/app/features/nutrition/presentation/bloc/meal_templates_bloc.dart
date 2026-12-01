@@ -57,7 +57,8 @@ final class _MealTemplatesObserved extends MealTemplatesEvent {
 }
 
 final class MealTemplatesBloc extends Bloc<MealTemplatesEvent, MealTemplatesState> {
-  MealTemplatesBloc(this._repository) : super(const MealTemplatesState()) {
+  MealTemplatesBloc(this._repository, {bool observe = true, this._favoriteLimit})
+      : super(const MealTemplatesState()) {
     on<MealTemplatesOpened>(_open);
     on<_MealTemplatesObserved>((event, emit) {
       if (event.generation != _generation) return;
@@ -73,10 +74,11 @@ final class MealTemplatesBloc extends Bloc<MealTemplatesEvent, MealTemplatesStat
       emit, () async { await _repository.create(event.meal.draft, favorite: true); },
       reportSaved: true,
     ));
-    add(MealTemplatesOpened());
+    if (observe) add(MealTemplatesOpened());
   }
 
   final MealTemplateRepository _repository;
+  final int? _favoriteLimit;
   StreamSubscription<List<MealTemplate>>? _subscription;
   int _generation = 0;
 
@@ -87,7 +89,7 @@ final class MealTemplatesBloc extends Bloc<MealTemplatesEvent, MealTemplatesStat
     emit(state.copyWith(failed: false));
     await old?.cancel();
     if (isClosed || generation != _generation) return;
-    _subscription = _repository.watch().listen(
+    _subscription = _repository.watch(favoritesOnly: _favoriteLimit != null, limit: _favoriteLimit).listen(
       (list) => add(_MealTemplatesObserved(generation, list)),
       onError: (Object _) => add(_MealTemplatesObserved(generation, null)),
     );

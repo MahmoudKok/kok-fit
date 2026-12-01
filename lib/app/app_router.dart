@@ -67,7 +67,7 @@ GoRouter createAppRouter() {
           providers: [
             BlocProvider(create: (_) => HealthFeedBloc(sl<HealthFeed>(), isToday: false)),
             BlocProvider(create: (_) => GoalsBloc(sl<GoalRepository>(), sl<ProfileRepository>())),
-            BlocProvider(create: (_) => MealTemplatesBloc(sl<MealTemplateRepository>())),
+            BlocProvider(create: (_) => MealTemplatesBloc(sl<MealTemplateRepository>(), observe: false)),
           ],
           child: MealTemplateFeedback(child: MainShell(navigationShell: navigationShell)),
         ),

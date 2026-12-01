@@ -20,6 +20,7 @@ import '../../../logging/presentation/widgets/record_time_picker.dart';
 import '../../domain/entities/weight_measurement.dart';
 import '../../domain/repositories/weight_repository.dart';
 import '../bloc/weight_history_bloc.dart';
+import '../bloc/weight_history_event.dart';
 import 'weight_history_screen.dart';
 
 class WeightEditor extends StatelessWidget {
@@ -37,9 +38,7 @@ class WeightEditor extends StatelessWidget {
   final ValueChanged<bool> onSaving;
 
   @override
-  Widget build(BuildContext context) => BlocProvider(
-    create: (_) => WeightHistoryBloc(repository),
-    child: RecordEditor<WeightDraft, WeightMeasurement>(
+  Widget build(BuildContext context) => RecordEditor<WeightDraft, WeightMeasurement>(
       create: () => RecordEditorBloc(
         id: request.id,
         read: repository.read,
@@ -49,11 +48,15 @@ class WeightEditor extends StatelessWidget {
       ),
       onComplete: onComplete,
       onSaving: onSaving,
-      builder: (context, state) => _WeightFields(
-        state: state,
-        initialTime: state.record?.draft.time ?? request.initialTime(),
-      ),
-    ),
+      builder: (context, state) {
+        final time = state.record?.draft.time ?? request.initialTime();
+        return BlocProvider(
+          create: (_) => WeightHistoryBloc(repository, initial: PreviousWeightRequested(
+            time.utc, beforeId: state.record?.id,
+          )),
+          child: _WeightFields(state: state, initialTime: time),
+        );
+      },
   );
 }
 
@@ -84,8 +87,8 @@ class _WeightFieldsState extends State<_WeightFields> {
     final state = widget.state;
     final record = state.record;
     final bloc = context.read<RecordEditorBloc<WeightDraft, WeightMeasurement>>();
-    final previous = context.watch<WeightHistoryBloc>().state.previousAt(
-      _time.utc, beforeId: record?.id,
+    final previous = context.select(
+      (WeightHistoryBloc bloc) => bloc.state.records.firstOrNull,
     );
     final existing = (record?.draft.grams ?? 70000) / 1000;
     return ListView(
@@ -112,7 +115,12 @@ class _WeightFieldsState extends State<_WeightFields> {
                 value: _time,
                 keepOffset: record?.draft.time.localDate == _time.localDate,
                 enabled: !state.saving,
-                onChanged: (value) => setState(() => _time = value),
+                onChanged: (value) {
+                  setState(() => _time = value);
+                  context.read<WeightHistoryBloc>().add(PreviousWeightRequested(
+                    value.utc, beforeId: record?.id,
+                  ));
+                },
               ),
               KokInput(
                 label: context.tr(LocaleKeys.log_note),
