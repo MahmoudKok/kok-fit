@@ -6,8 +6,8 @@ Branch `feat/goals-analytics-and-favorites`. Baseline `f720056` snapshots the go
 | --- | --- | --- | --- |
 | S4.3.2 Goals | Independent targets, weight ruler and optional date, illustrated journey, eligibility and energy estimates, revision history, live Today and Profile, save guard and retry | `4c73895` | Pending |
 | S5.1 Analytics | Inclusive calendar periods, nutrition coverage and effective goals, activity, currency-grouped expenses | `8acc655` | Pending |
-| S5.2 Weight | Daily latest weights, moving averages and contributing counts, extrema, change and goal metrics | See Git subject `feat(weight): implement weight trends and progress intelligence` | Pending |
-| S5.3 Progress | Shared period navigation, four analytics sections, chart inspection and localized summaries | Pending | Pending |
+| S5.2 Weight | Daily latest weights, moving averages and contributing counts, extrema, change and goal metrics | `775e5fa` | Pending |
+| S5.3 Progress | Shared period navigation, four analytics sections, chart inspection and localized summaries | See Git subject `feat(progress): implement interactive health analytics dashboard` | Pending |
 | S6.1 Templates | Additive schema, management and favorites, editable new meal drafts | Pending | Pending |
 | S6.2 Journal | Composable localized search, date and category filters, editable repeat drafts | Pending | Pending |
 
@@ -24,3 +24,7 @@ Analytics queries use indexed inclusive local dates. The goal query includes the
 ## S5.2
 
 Trend samples use the latest instant per stored date, then the greatest ID for tied instants. Period extrema include all original measurements. Change and rate use the first and last daily samples, with rate unavailable if their instants lack positive elapsed time. The weight query includes a six-day lead-in for rolling averages, while period summaries exclude those earlier rows. Goal progress uses the revision effective at the end of the selected period. Reviewed stored dates, tie handling, direction, missing values and the written fixtures. Test execution is pending.
+
+## S5.3
+
+Used the supplied Progress reference to guide the period controls and metric selector. Native charts share a calendar axis, render gaps and localized selected-point descriptions, and accept touch and button navigation. Cached FL Chart 1.1.1 and 1.2.0 require Equatable 2, while Kok Fit uses Equatable 3. The charts use no new package. Reviewed tab routing, snapshot replacement, empty and partial values, date controls, RTL and responsive layouts in source. Visual checks are pending.

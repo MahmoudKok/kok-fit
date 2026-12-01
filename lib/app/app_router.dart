@@ -8,6 +8,8 @@ import '../src/core/di/service_locator.dart';
 import '../src/localization/app_languages.dart';
 import 'features/activity/domain/repositories/activity_repository.dart';
 import 'features/activity/presentation/screens/activity_editor.dart';
+import 'features/analytics/domain/analytics_feed.dart';
+import 'features/analytics/presentation/progress_screen.dart';
 import 'features/dashboard/domain/health_feed.dart';
 import 'features/dashboard/presentation/bloc/health_feed_bloc.dart';
 import 'features/dashboard/presentation/screens/daily_overview_screen.dart';
@@ -21,7 +23,6 @@ import 'features/logging/presentation/logging_kind.dart';
 import 'features/logging/presentation/logging_request.dart';
 import 'features/logging/presentation/screens/logging_screen.dart';
 import 'features/navigation/presentation/main_shell.dart';
-import 'features/navigation/presentation/tab_placeholder_screen.dart';
 import 'features/nutrition/domain/repositories/meal_repository.dart';
 import 'features/nutrition/presentation/screens/meal_editor.dart';
 import 'features/profile/domain/entities/personal_profile.dart';
@@ -80,7 +81,7 @@ GoRouter createAppRouter() {
                       ),
                     ),
                     AppTab.journal => const JournalScreen(),
-                    AppTab.progress => TabPlaceholderScreen(tab: tab),
+                    AppTab.progress => ProgressScreen(feed: sl<AnalyticsFeed>()),
                     AppTab.profile => BlocProvider(
                       create: (_) => profileBloc(ProfileMode.dashboard),
                       child: ProfileScreen(

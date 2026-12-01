@@ -16,12 +16,14 @@ final class AnalyticsPeriod extends Equatable {
   }) {
     final day = DateTime.utc(date.year, date.month, date.day);
     final offset = (day.weekday % 7 - firstWeekday) % 7;
+    final weekStart = day.subtract(Duration(days: offset));
+    final weekEnd = weekStart.add(const Duration(days: 6));
     return switch (kind) {
       AnalyticsPeriodKind.today || AnalyticsPeriodKind.day =>
         AnalyticsPeriod._(kind, day, day, firstWeekday),
       AnalyticsPeriodKind.week => AnalyticsPeriod._(kind,
-        day.subtract(Duration(days: offset)),
-        day.add(Duration(days: 6 - offset)), firstWeekday),
+        weekStart.year < 1 ? DateTime.utc(1) : weekStart,
+        weekEnd.year > 9999 ? DateTime.utc(9999, 12, 31) : weekEnd, firstWeekday),
       AnalyticsPeriodKind.month => AnalyticsPeriod._(kind,
         DateTime.utc(day.year, day.month), DateTime.utc(day.year, day.month + 1, 0), firstWeekday),
       AnalyticsPeriodKind.custom => throw ArgumentError.value(kind, 'kind'),
@@ -49,9 +51,12 @@ final class AnalyticsPeriod extends Equatable {
     if (kind == AnalyticsPeriodKind.custom) {
       return AnalyticsPeriod.custom(start.add(shift), end.add(shift), firstWeekday: firstWeekday);
     }
-    final anchor = kind == AnalyticsPeriodKind.month
-        ? DateTime.utc(start.year, start.month + periods)
-        : start.add(shift);
+    final anchor = switch (kind) {
+      AnalyticsPeriodKind.month => DateTime.utc(start.year, start.month + periods),
+      AnalyticsPeriodKind.week when periods > 0 => end.add(Duration(days: 1 + 7 * (periods - 1))),
+      AnalyticsPeriodKind.week when periods < 0 => start.add(Duration(days: -1 + 7 * (periods + 1))),
+      _ => start.add(shift),
+    };
     return AnalyticsPeriod.containing(
       kind == AnalyticsPeriodKind.today ? AnalyticsPeriodKind.day : kind,
       anchor, firstWeekday: firstWeekday,
