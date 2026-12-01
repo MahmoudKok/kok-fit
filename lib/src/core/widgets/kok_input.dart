@@ -18,6 +18,7 @@ class KokInput extends StatelessWidget {
     this.controller,
     this.focusNode,
     this.hint,
+    this.suffixText,
     this.helperText,
     this.errorText,
     this.successText,
@@ -37,6 +38,7 @@ class KokInput extends StatelessWidget {
   final TextEditingController? controller;
   final FocusNode? focusNode;
   final String? hint;
+  final String? suffixText;
   final String? helperText;
   final String? errorText;
   final String? successText;
@@ -93,6 +95,10 @@ class KokInput extends StatelessWidget {
       decoration: InputDecoration(
         labelText: label,
         hintText: hint,
+        suffixText: suffixText,
+        suffixStyle: theme.textTheme.bodyMedium?.copyWith(
+          color: theme.colorScheme.onSurfaceVariant,
+        ),
         helperText: showSuccess ? null : helperText,
         helper: showSuccess
             ? Semantics(

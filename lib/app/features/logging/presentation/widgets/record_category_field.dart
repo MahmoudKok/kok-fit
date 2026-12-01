@@ -57,7 +57,8 @@ class RecordCategoryField extends StatelessWidget {
           if (meal)
             KokMealTypeSelector(
               categories: all, selectedId: selected?.id, onChanged: choose,
-              enabled: active, onCreateCustomRequested: () => _name(context),
+              enabled: active, horizontal: true,
+              onCreateCustomRequested: () => _name(context),
             )
           else
             KokActivityPicker(

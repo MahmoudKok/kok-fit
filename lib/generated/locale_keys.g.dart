@@ -383,6 +383,8 @@ abstract final class LocaleKeys {
   static const String log_retry_categories = 'log_retry_categories';
   static const String log_meal_name = 'log_meal_name';
   static const String log_optional = 'log_optional';
+  static const String log_nutrition_details = 'log_nutrition_details';
+  static const String log_nutrition_details_hint = 'log_nutrition_details_hint';
   static const String log_protein = 'log_protein';
   static const String log_carbohydrate = 'log_carbohydrate';
   static const String log_fat = 'log_fat';

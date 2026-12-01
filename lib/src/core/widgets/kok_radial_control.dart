@@ -299,16 +299,24 @@ class _DialPalette {
   static _DialPalette of(BuildContext context, bool energy) {
     final theme = Theme.of(context);
     final colors = KokColors.of(context);
+    final scheme = theme.colorScheme;
     if (energy) {
+      if (theme.brightness == Brightness.dark) {
+        return _DialPalette(
+          colors.elevatedSurface, KokBrand.warmIvory, KokBrand.softPistachio,
+          Color.alphaBlend(KokBrand.softPistachio.withValues(alpha: 0.18), KokBrand.deepForest),
+          KokBrand.softPistachio,
+        );
+      }
       return _DialPalette(
-        theme.brightness == Brightness.dark ? colors.elevatedSurface : KokBrand.deepForest,
-        KokBrand.warmIvory, KokBrand.softPistachio,
-        Color.alphaBlend(KokBrand.softPistachio.withValues(alpha: 0.18), KokBrand.deepForest),
-        KokBrand.softPistachio,
+        colors.elevatedSurface, scheme.onSurface, colors.mutedText,
+        Color.alphaBlend(
+          KokBrand.softPistachio.withValues(alpha: 0.45), colors.elevatedSurface),
+        colors.focused,
       );
     }
-    return _DialPalette(theme.colorScheme.surface, theme.colorScheme.onSurface,
-      colors.mutedText, theme.colorScheme.surfaceContainerHigh, colors.focused);
+    return _DialPalette(scheme.surface, scheme.onSurface,
+      colors.mutedText, scheme.surfaceContainerHigh, colors.focused);
   }
 }
 

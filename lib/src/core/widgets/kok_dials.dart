@@ -227,7 +227,13 @@ class _DialCardState extends State<_DialCard> {
       shape: WidgetStatePropertyAll(RoundedRectangleBorder(borderRadius: BorderRadius.circular(KokRadius.r12))),
     );
     return DecoratedBox(
-      decoration: BoxDecoration(color: palette.surface, borderRadius: BorderRadius.circular(26)),
+      decoration: BoxDecoration(
+        color: palette.surface,
+        borderRadius: BorderRadius.circular(26),
+        border: theme.brightness == Brightness.dark
+            ? null
+            : Border.all(color: KokColors.of(context).divider),
+      ),
       child: Padding(
         padding: const EdgeInsets.all(KokSpace.s20),
         child: Column(

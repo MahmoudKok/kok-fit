@@ -263,8 +263,7 @@ void main() {
       await tester.enterText(price, '12.5');
       await tester.testTextInput.receiveAction(TextInputAction.done);
       await tester.pumpAndSettle();
-      final currency = find.widgetWithText(TextField, label(LocaleKeys.log_currency));
-      expect(tester.widget<TextField>(currency).decoration?.hintText, 'USD');
+      expect(tester.widget<TextField>(price).decoration?.suffixText, 'USD');
       await tester.scrollUntilVisible(save, 180, scrollable: mealScroll);
       await tap(save);
       final meals = await tester.runAsync(() => sl<MealRepository>().watchRange(

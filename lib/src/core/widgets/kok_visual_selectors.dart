@@ -44,6 +44,7 @@ class KokMealTypeSelector extends _KokCategorySelector {
     super.enabled,
     super.maxColumns,
     super.minTileWidth,
+    super.horizontal,
   }) : super(groupKey: LocaleKeys.selectors_meal_type, customKey: LocaleKeys.selectors_custom_meal);
 
   static KokSelectionCategory? categoryFor(String id) =>
@@ -144,6 +145,7 @@ abstract class _KokCategorySelector extends StatelessWidget {
     this.enabled = true,
     this.maxColumns = 3,
     this.minTileWidth = 86,
+    this.horizontal = false,
   }) : assert(maxColumns > 0),
        assert(minTileWidth >= KokLayout.minTarget && minTileWidth < double.infinity);
 
@@ -156,6 +158,9 @@ abstract class _KokCategorySelector extends StatelessWidget {
   final bool enabled;
   final int maxColumns;
   final double minTileWidth;
+
+  /// Lays the tiles out in one scrollable row instead of a wrapping grid.
+  final bool horizontal;
 
   @override
   Widget build(BuildContext context) {
@@ -180,36 +185,45 @@ abstract class _KokCategorySelector extends StatelessWidget {
             final scale = MediaQuery.textScalerOf(context).scale(KokSelectionTile.labelSize) /
                 KokSelectionTile.labelSize;
             final minimum = minTileWidth * math.max(1.0, scale);
-            final columns = ((width + gap) / (minimum + gap)).floor().clamp(1, maxColumns);
-            final tileWidth = (width - (columns - 1) * gap) / columns;
+            final columns = horizontal
+                ? 1
+                : ((width + gap) / (minimum + gap)).floor().clamp(1, maxColumns);
+            final tileWidth = horizontal
+                ? minimum
+                : (width - (columns - 1) * gap) / columns;
 
-            return Wrap(
-              spacing: gap,
-              runSpacing: gap,
-              children: [
-                for (final category in categories)
-                  SizedBox(
-                    key: ValueKey(category.id),
-                    width: tileWidth,
-                    child: KokSelectionTile(
-                      value: category.id,
-                      label: category.labelOf(context),
-                      icon: category.icon,
-                      enabled: enabled,
-                    ),
+            final tiles = <Widget>[
+              for (final category in categories)
+                SizedBox(
+                  key: ValueKey(category.id),
+                  width: tileWidth,
+                  child: KokSelectionTile(
+                    value: category.id,
+                    label: category.labelOf(context),
+                    icon: category.icon,
+                    enabled: enabled,
                   ),
-                if (requestCustom != null)
-                  SizedBox(
-                    width: tileWidth,
-                    child: KokSelectionTile.action(
-                      label: context.tr(LocaleKeys.selectors_custom),
-                      semanticLabel: context.tr(customKey),
-                      icon: KokIconRole.add,
-                      onPressed: enabled ? requestCustom : null,
-                    ),
+                ),
+              if (requestCustom != null)
+                SizedBox(
+                  width: tileWidth,
+                  child: KokSelectionTile.action(
+                    label: context.tr(LocaleKeys.selectors_custom),
+                    semanticLabel: context.tr(customKey),
+                    icon: KokIconRole.add,
+                    onPressed: enabled ? requestCustom : null,
                   ),
-              ],
-            );
+                ),
+            ];
+
+            if (horizontal) {
+              return SingleChildScrollView(
+                scrollDirection: Axis.horizontal,
+                child: Row(spacing: gap, children: tiles),
+              );
+            }
+
+            return Wrap(spacing: gap, runSpacing: gap, children: tiles);
           },
         ),
       ),

@@ -381,6 +381,8 @@
   "log_retry_categories": "Reload custom categories",
   "log_meal_name": "Meal name",
   "log_optional": "Optional details",
+  "log_nutrition_details": "Nutrition details",
+  "log_nutrition_details_hint": "Protein, carbs and fat",
   "log_protein": "Protein (g)",
   "log_carbohydrate": "Carbs (g)",
   "log_fat": "Fat (g)",

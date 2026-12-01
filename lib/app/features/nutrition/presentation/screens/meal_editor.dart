@@ -7,6 +7,7 @@ import '../../../../../generated/locale_keys.g.dart';
 import '../../../../../src/core/widgets/kok_input.dart';
 import '../../../../../src/core/widgets/kok_overlays.dart';
 import '../../../../../src/core/widgets/kok_button.dart';
+import '../../../../../src/core/widgets/kok_optional_fields.dart';
 import '../../../../../src/core/widgets/kok_radial_control.dart';
 import '../../../../../src/core/widgets/kok_surfaces.dart';
 import '../../../../../src/resources/theme/kok_tokens.dart';
@@ -165,6 +166,12 @@ class _MealFieldsState<D, R> extends State<_MealFields<D, R>> {
     LocaleKeys.log_note: widget.initial?.note,
   };
 
+  bool get _hasMacros => [
+    LocaleKeys.log_protein,
+    LocaleKeys.log_carbohydrate,
+    LocaleKeys.log_fat,
+  ].any((key) => (_fields[key] ?? '').trim().isNotEmpty);
+
   Future<void> _selectTemplate(MealTemplate template) async {
     if (_choosingTemplate || widget.state.saving) return;
     final selected = context.read<CategoryBloc>().state.selected;
@@ -225,14 +232,15 @@ class _MealFieldsState<D, R> extends State<_MealFields<D, R>> {
     ) ?? _defaultCurrency;
     final categorySaving = context.select((CategoryBloc bloc) => bloc.state.saving);
     final enabled = !state.saving && !categorySaving;
-    LogInput input(String key, [KokInputKind kind = KokInputKind.text]) => LogInput(
+    LogInput input(String key, [KokInputKind kind = KokInputKind.text, String? suffix]) => LogInput(
       key: ValueKey(key), labelKey: key, initial: _fields[key], kind: kind,
-      hint: key == LocaleKeys.log_currency ? defaultCurrency : null,
+      suffix: suffix,
       enabled: enabled, onChanged: (value) {
         _edited = true;
         _fields[key] = value;
       },
     );
+    final currency = optionalRecordText(_fields[LocaleKeys.log_currency]) ?? defaultCurrency;
 
     return SingleChildScrollView(
       primary: false,
@@ -274,17 +282,10 @@ class _MealFieldsState<D, R> extends State<_MealFields<D, R>> {
             padding: const EdgeInsets.all(KokSpace.s12),
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.stretch,
-              spacing: KokSpace.s8,
+              spacing: KokSpace.s12,
               children: [
                 KokSectionHeader(title: context.tr(LocaleKeys.log_optional)),
-                _MealDetailRow(
-                  minFieldWidth: 104,
-                  fields: [
-                    input(LocaleKeys.log_protein, KokInputKind.number),
-                    input(LocaleKeys.log_carbohydrate, KokInputKind.number),
-                    input(LocaleKeys.log_fat, KokInputKind.number),
-                  ],
-                ),
+                input(LocaleKeys.log_price, KokInputKind.number, currency),
                 _MealDetailRow(
                   fields: [
                     input(LocaleKeys.log_quantity, KokInputKind.number),
@@ -298,16 +299,26 @@ class _MealFieldsState<D, R> extends State<_MealFields<D, R>> {
                     ),
                   ],
                 ),
-                _MealDetailRow(
-                  fields: [
-                    input(LocaleKeys.log_price, KokInputKind.number),
-                    input(LocaleKeys.log_currency),
-                  ],
-                ),
+                input(LocaleKeys.log_note, KokInputKind.multiline),
               ],
             ),
           ),
-          input(LocaleKeys.log_note, KokInputKind.multiline),
+          KokOptionalFields(
+            title: context.tr(LocaleKeys.log_nutrition_details),
+            description: context.tr(LocaleKeys.log_nutrition_details_hint),
+            enabled: enabled,
+            initiallyExpanded: _hasMacros,
+            children: [
+              _MealDetailRow(
+                minFieldWidth: 104,
+                fields: [
+                  input(LocaleKeys.log_protein, KokInputKind.number),
+                  input(LocaleKeys.log_carbohydrate, KokInputKind.number),
+                  input(LocaleKeys.log_fat, KokInputKind.number),
+                ],
+              ),
+            ],
+          ),
           if (_time case final time?)
             RecordTimePicker(
               value: time,
