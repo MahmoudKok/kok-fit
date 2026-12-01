@@ -7,10 +7,13 @@ import '../../../../../generated/locale_keys.g.dart';
 import '../../../../../src/core/widgets/kok_button.dart';
 import '../../../../../src/core/widgets/kok_feedback.dart';
 import '../../../../../src/core/widgets/kok_surfaces.dart';
+import '../../../../../src/core/widgets/kok_weight_ruler.dart' show KokWeightUnit;
 import '../../../../../src/resources/icons/kok_icons.dart';
 import '../../../../../src/resources/theme/kok_tokens.dart';
+import '../../../goals/presentation/bloc/goals_bloc.dart';
 import '../../../logging/presentation/logging_kind.dart';
 import '../../../logging/presentation/logging_request.dart';
+import '../../../profile/domain/entities/personal_profile.dart';
 import '../../domain/repositories/weight_repository.dart';
 import '../bloc/weight_history_bloc.dart';
 import '../bloc/weight_history_event.dart';
@@ -32,6 +35,9 @@ class WeightHistoryScreen extends StatelessWidget {
         builder: (context, state) {
           final records = state.records;
           final locale = context.locale.toLanguageTag();
+          final unit = context.select(
+            (GoalsBloc bloc) => bloc.state.profile?.preferredWeightUnit,
+          ) ?? ProfileWeightUnit.kilograms;
           return SafeArea(
             child: Align(
               alignment: Alignment.topCenter,
@@ -55,7 +61,7 @@ class WeightHistoryScreen extends StatelessWidget {
                         itemBuilder: (context, index) {
                           final entry = records[index];
                           return KokRecordListItem(
-                            title: formatWeight(context, entry.draft.grams),
+                            title: formatWeight(context, entry.draft.grams, unit),
                             icon: KokIconRole.weight,
                             tone: KokTone.weight,
                             detail: DateFormat.yMMMd(locale).add_jm().format(entry.draft.time.wallTime),
@@ -74,10 +80,15 @@ class WeightHistoryScreen extends StatelessWidget {
   );
 }
 
-String formatWeight(BuildContext context, int grams) => context.tr(
-  LocaleKeys.weight_ruler_measurement,
-  namedArgs: {
-    'value': NumberFormat('#,##0.0##', context.locale.toLanguageTag()).format(grams / 1000),
-    'unit': context.tr(LocaleKeys.weight_ruler_kg),
-  },
-);
+String formatWeight(BuildContext context, int grams, ProfileWeightUnit preference) {
+  final prefersPounds = preference == ProfileWeightUnit.pounds;
+  final unit = prefersPounds ? KokWeightUnit.pounds : KokWeightUnit.kilograms;
+  return context.tr(
+    LocaleKeys.weight_ruler_measurement,
+    namedArgs: {
+      'value': NumberFormat('#,##0.0##', context.locale.toLanguageTag())
+          .format(grams / 1000 * unit.unitsPerKilogram),
+      'unit': context.tr(prefersPounds ? LocaleKeys.weight_ruler_lb : LocaleKeys.weight_ruler_kg),
+    },
+  );
+}

@@ -135,13 +135,16 @@ class KokInput extends StatelessWidget {
                 valueListenable: editingController,
                 builder: (context, value, child) => value.text.isEmpty
                     ? const SizedBox.shrink()
-                    : KokIconButton(
-                        icon: KokIconRole.close,
-                        label: context.tr(LocaleKeys.kok_clear_search),
-                        onPressed: () {
-                          editingController.clear();
-                          onChanged?.call('');
-                        },
+                    : MergeSemantics(
+                        child: KokIconButton(
+                          icon: KokIconRole.close,
+                          label: context.tr(LocaleKeys.kok_clear_search),
+                          showTooltip: false,
+                          onPressed: () {
+                            editingController.clear();
+                            onChanged?.call('');
+                          },
+                        ),
                       ),
               )
             : null,

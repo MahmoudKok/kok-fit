@@ -1,4 +1,3 @@
-import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
 
 import '../../resources/icons/kok_icons.dart';
@@ -47,9 +46,6 @@ class KokProgress extends StatelessWidget {
     }
 
     final fraction = value?.clamp(0.0, 1.0).toDouble();
-    final localizedValue = fraction == null
-        ? null
-        : NumberFormat.percentPattern(context.locale.toLanguageTag()).format(fraction);
     if (_circular) {
       return SizedBox.square(
         dimension: size.dimension,
@@ -61,7 +57,6 @@ class KokProgress extends StatelessWidget {
           strokeCap: StrokeCap.round,
           padding: EdgeInsets.zero,
           semanticsLabel: label,
-          semanticsValue: localizedValue,
         ),
       );
     }
@@ -72,7 +67,6 @@ class KokProgress extends StatelessWidget {
       minHeight: KokSpace.s8,
       borderRadius: BorderRadius.circular(KokRadius.full),
       semanticsLabel: label,
-      semanticsValue: localizedValue,
     );
   }
 }

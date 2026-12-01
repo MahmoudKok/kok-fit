@@ -93,6 +93,7 @@ class KokIconButton extends StatelessWidget {
     this.selected,
     this.loading = false,
     this.outlined = false,
+    this.showTooltip = true,
   });
 
   final KokIconRole icon;
@@ -101,6 +102,7 @@ class KokIconButton extends StatelessWidget {
   final bool? selected;
   final bool loading;
   final bool outlined;
+  final bool showTooltip;
 
   @override
   Widget build(BuildContext context) {
@@ -108,10 +110,11 @@ class KokIconButton extends StatelessWidget {
     final scheme = Theme.of(context).colorScheme;
     final loadingLabel = context.tr(LocaleKeys.kok_loading);
     return Semantics(
+      label: showTooltip ? null : label,
       liveRegion: loading,
       value: loading ? loadingLabel : null,
       child: IconButton(
-        tooltip: label,
+        tooltip: showTooltip ? label : null,
         isSelected: selected,
         onPressed: loading ? null : onPressed,
         style: ButtonStyle(

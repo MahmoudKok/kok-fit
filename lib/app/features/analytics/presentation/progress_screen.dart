@@ -4,6 +4,7 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 
 import '../../../../generated/locale_keys.g.dart';
 import '../../../../src/core/widgets/kok_button.dart';
+import '../../../../src/core/widgets/kok_overlays.dart';
 import '../../../../src/core/widgets/kok_progress.dart';
 import '../../../../src/core/widgets/kok_selection.dart';
 import '../../../../src/core/widgets/kok_surfaces.dart';
@@ -38,8 +39,30 @@ class ProgressScreen extends StatelessWidget {
   );
 }
 
-class _ProgressContent extends StatelessWidget {
+class _ProgressContent extends StatefulWidget {
   const _ProgressContent();
+
+  @override
+  State<_ProgressContent> createState() => _ProgressContentState();
+}
+
+class _ProgressContentState extends State<_ProgressContent> {
+  @override
+  void didChangeDependencies() {
+    super.didChangeDependencies();
+    final firstWeekday = MaterialLocalizations.of(context).firstDayOfWeekIndex;
+    final bloc = context.read<ProgressBloc>();
+    final period = bloc.state.period;
+    if (period.firstWeekday == firstWeekday) return;
+
+    final now = DateTime.now();
+    final anchor = period.kind == AnalyticsPeriodKind.week && period.contains(calendarDate(now))
+        ? now : period.start;
+    final updated = period.kind == AnalyticsPeriodKind.custom
+        ? AnalyticsPeriod.custom(period.start, period.end, firstWeekday: firstWeekday)
+        : AnalyticsPeriod.containing(period.kind, anchor, firstWeekday: firstWeekday);
+    bloc.add(ProgressPeriodChanged(updated));
+  }
 
   Future<void> _pick(
     BuildContext context, AnalyticsPeriod period, AnalyticsPeriodKind kind,
@@ -49,9 +72,8 @@ class _ProgressContent extends StatelessWidget {
     final start = DateTime(period.start.year, period.start.month, period.start.day);
     final end = DateTime(period.end.year, period.end.month, period.end.day);
     if (kind == AnalyticsPeriodKind.custom) {
-      final range = await showDateRangePicker(
-        context: context, firstDate: DateTime(1), lastDate: DateTime(9999, 12, 31),
-        initialDateRange: DateTimeRange(start: start, end: end),
+      final range = await KokDialog.showDateRange(
+        context, initialRange: DateTimeRange(start: start, end: end),
       );
       if (range != null && context.mounted) {
         bloc.add(ProgressPeriodChanged(AnalyticsPeriod.custom(
@@ -87,8 +109,9 @@ class _ProgressContent extends StatelessWidget {
       final section = state.section;
       final previous = _move(period, -1);
       final next = _move(period, 1);
-      final unit = context.watch<GoalsBloc>().state.profile?.preferredWeightUnit
-          ?? ProfileWeightUnit.kilograms;
+      final unit = context.select(
+        (GoalsBloc bloc) => bloc.state.profile?.preferredWeightUnit,
+      ) ?? ProfileWeightUnit.kilograms;
       final locale = context.locale.toLanguageTag();
       final date = DateFormat.yMMMd(locale);
       final dateLabel = period.days == 1 ? date.format(period.start)

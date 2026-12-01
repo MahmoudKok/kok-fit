@@ -10,6 +10,7 @@ import '../../../../../src/core/widgets/kok_button.dart';
 import '../../../../../src/core/widgets/kok_input.dart';
 import '../../../../../src/core/widgets/kok_weight_ruler.dart';
 import '../../../../../src/resources/theme/kok_tokens.dart';
+import '../../../goals/presentation/bloc/goals_bloc.dart';
 import '../../../logging/domain/record_time.dart';
 import '../../../logging/presentation/bloc/record_editor_bloc.dart';
 import '../../../logging/presentation/bloc/record_editor_event.dart';
@@ -17,6 +18,7 @@ import '../../../logging/presentation/bloc/record_editor_state.dart';
 import '../../../logging/presentation/logging_request.dart';
 import '../../../logging/presentation/widgets/record_editor.dart';
 import '../../../logging/presentation/widgets/record_time_picker.dart';
+import '../../../profile/domain/entities/personal_profile.dart';
 import '../../domain/entities/weight_measurement.dart';
 import '../../domain/repositories/weight_repository.dart';
 import '../bloc/weight_history_bloc.dart';
@@ -74,7 +76,7 @@ class _WeightFieldsState extends State<_WeightFields> {
   late final _note = TextEditingController(text: widget.state.record?.draft.note);
   late RecordTime _time = widget.initialTime;
   late double _kilograms = (widget.state.record?.draft.grams ?? 70000) / 1000;
-  KokWeightUnit _unit = KokWeightUnit.kilograms;
+  KokWeightUnit? _unit;
 
   @override
   void dispose() {
@@ -90,6 +92,9 @@ class _WeightFieldsState extends State<_WeightFields> {
     final previous = context.select(
       (WeightHistoryBloc bloc) => bloc.state.records.firstOrNull,
     );
+    final prefersPounds = context.select(
+      (GoalsBloc bloc) => bloc.state.profile?.preferredWeightUnit == ProfileWeightUnit.pounds,
+    );
     final existing = (record?.draft.grams ?? 70000) / 1000;
     return ListView(
       primary: false,
@@ -100,7 +105,7 @@ class _WeightFieldsState extends State<_WeightFields> {
           previousKilograms: previous == null ? null : previous.draft.grams / 1000,
           minimumKilograms: math.min(20.0, existing),
           maximumKilograms: math.max(300.0, existing),
-          unit: _unit,
+          unit: _unit ?? (prefersPounds ? KokWeightUnit.pounds : KokWeightUnit.kilograms),
           enabled: !state.saving,
           saving: state.saving,
           requireSelection: record == null,

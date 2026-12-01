@@ -10,11 +10,13 @@ import '../../../../../src/core/widgets/kok_surfaces.dart';
 import '../../../../../src/core/widgets/kok_visual_selectors.dart';
 import '../../../../../src/resources/theme/kok_tokens.dart';
 import '../../../activity/presentation/screens/activity_editor.dart' show intensityKey;
+import '../../../goals/presentation/bloc/goals_bloc.dart';
 import '../../../logging/domain/record_category.dart';
 import '../../../logging/presentation/logging_kind.dart';
 import '../../../logging/presentation/logging_request.dart';
 import '../../../nutrition/presentation/bloc/meal_templates_bloc.dart';
 import '../../../nutrition/presentation/widgets/meal_quantity_unit_field.dart';
+import '../../../profile/domain/entities/personal_profile.dart';
 import '../../../weight/presentation/screens/weight_history_screen.dart' show formatWeight;
 import '../../domain/health_records.dart';
 import '../bloc/health_feed_bloc.dart';
@@ -44,6 +46,10 @@ class HealthRecordTile extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final kind = loggingKind(entry.type);
+    final unit = entry is WeightEntry
+        ? context.select((GoalsBloc bloc) => bloc.state.profile?.preferredWeightUnit)
+            ?? ProfileWeightUnit.kilograms
+        : ProfileWeightUnit.kilograms;
     final wall = entry.time.wallTime;
     final locale = context.locale.toLanguageTag();
     final when = showDate ? DateFormat.MMMd(locale).add_jm().format(wall)
@@ -69,9 +75,9 @@ class HealthRecordTile extends StatelessWidget {
             : withUnit(context, meal.draft.calories!, LocaleKeys.radial_kcal),
         ActivityEntry(:final activity) =>
           withUnit(context, activity.draft.durationMinutes, LocaleKeys.radial_minutes),
-        WeightEntry(:final weight) => formatWeight(context, weight.draft.grams),
+        WeightEntry(:final weight) => formatWeight(context, weight.draft.grams, unit),
       },
-      onTap: () => _showDetails(context, kind),
+      onTap: () => _showDetails(context, kind, unit),
     );
   }
 
@@ -91,7 +97,7 @@ class HealthRecordTile extends StatelessWidget {
         ?? category?.label;
   }
 
-  List<(String, String)> _details(BuildContext context) {
+  List<(String, String)> _details(BuildContext context, ProfileWeightUnit unit) {
     final value = entry;
     final locale = context.locale.toLanguageTag();
     final category = _category(context);
@@ -134,7 +140,7 @@ class HealthRecordTile extends StatelessWidget {
         ]);
       case WeightEntry(:final weight):
         details.addAll([
-          (LocaleKeys.log_weight, formatWeight(context, weight.draft.grams)),
+          (LocaleKeys.log_weight, formatWeight(context, weight.draft.grams, unit)),
           if (weight.draft.note case final note?) (LocaleKeys.record_note, note),
         ]);
     }
@@ -144,7 +150,7 @@ class HealthRecordTile extends StatelessWidget {
   String _number(BuildContext context, num value) =>
       NumberFormat('#,##0.###', context.locale.toLanguageTag()).format(value);
 
-  Future<void> _showDetails(BuildContext context, LoggingKind kind) async {
+  Future<void> _showDetails(BuildContext context, LoggingKind kind, ProfileWeightUnit unit) async {
     final bloc = context.read<HealthFeedBloc>();
     final action = await KokDialog.show<_RecordAction>(
       context,
@@ -154,7 +160,7 @@ class HealthRecordTile extends StatelessWidget {
         crossAxisAlignment: CrossAxisAlignment.start,
         spacing: KokSpace.s12,
         children: [
-          for (final (label, value) in _details(dialog))
+          for (final (label, value) in _details(dialog, unit))
             Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [

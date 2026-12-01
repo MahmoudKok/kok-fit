@@ -10,6 +10,7 @@ import '../../../../../src/core/widgets/kok_button.dart';
 import '../../../../../src/core/widgets/kok_radial_control.dart';
 import '../../../../../src/core/widgets/kok_surfaces.dart';
 import '../../../../../src/resources/theme/kok_tokens.dart';
+import '../../../goals/presentation/bloc/goals_bloc.dart';
 import '../../../logging/domain/record_amount.dart';
 import '../../../logging/domain/record_category.dart' show optionalRecordText;
 import '../../../logging/domain/record_time.dart';
@@ -160,7 +161,7 @@ class _MealFieldsState<D, R> extends State<_MealFields<D, R>> {
     LocaleKeys.log_quantity: formatLogAmount(widget.initial?.quantityMillis),
     LocaleKeys.log_quantity_unit: widget.initial?.quantityUnit,
     LocaleKeys.log_price: formatLogAmount(widget.initial?.priceMillis),
-    LocaleKeys.log_currency: widget.initial?.currency ?? _defaultCurrency,
+    LocaleKeys.log_currency: widget.initial?.currency,
     LocaleKeys.log_note: widget.initial?.note,
   };
 
@@ -186,7 +187,7 @@ class _MealFieldsState<D, R> extends State<_MealFields<D, R>> {
     widget.onTemplateSelected?.call(template);
   }
 
-  void _save() {
+  void _save(String defaultCurrency) {
     if (!_dial.commit()) return;
     final category = context.read<CategoryBloc>().state.selected;
     final fields = Map.of(_fields);
@@ -208,7 +209,7 @@ class _MealFieldsState<D, R> extends State<_MealFields<D, R>> {
         quantityUnit: quantity == null ? null : fields[LocaleKeys.log_quantity_unit],
         priceMillis: price,
         currency: price == null ? null
-            : optionalRecordText(fields[LocaleKeys.log_currency]) ?? _defaultCurrency,
+            : optionalRecordText(fields[LocaleKeys.log_currency]) ?? defaultCurrency,
         note: fields[LocaleKeys.log_note],
       );
       return widget.buildDraft(details, time);
@@ -219,10 +220,14 @@ class _MealFieldsState<D, R> extends State<_MealFields<D, R>> {
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
     final state = widget.state;
+    final defaultCurrency = context.select(
+      (GoalsBloc bloc) => bloc.state.profile?.preferredCurrency,
+    ) ?? _defaultCurrency;
     final categorySaving = context.select((CategoryBloc bloc) => bloc.state.saving);
     final enabled = !state.saving && !categorySaving;
     LogInput input(String key, [KokInputKind kind = KokInputKind.text]) => LogInput(
       key: ValueKey(key), labelKey: key, initial: _fields[key], kind: kind,
+      hint: key == LocaleKeys.log_currency ? defaultCurrency : null,
       enabled: enabled, onChanged: (value) {
         _edited = true;
         _fields[key] = value;
@@ -313,7 +318,7 @@ class _MealFieldsState<D, R> extends State<_MealFields<D, R>> {
                 _time = value;
               }),
             ),
-          RecordEditorActions<D, R>(state: state, onSave: enabled ? _save : null),
+          RecordEditorActions<D, R>(state: state, onSave: enabled ? () => _save(defaultCurrency) : null),
         ],
       ),
     );

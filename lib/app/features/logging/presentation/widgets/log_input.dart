@@ -9,6 +9,7 @@ class LogInput extends StatefulWidget {
     required this.labelKey,
     required this.onChanged,
     this.initial,
+    this.hint,
     this.kind = KokInputKind.text,
     this.enabled = true,
     this.allowDecimals = true,
@@ -16,6 +17,7 @@ class LogInput extends StatefulWidget {
 
   final String labelKey;
   final String? initial;
+  final String? hint;
   final KokInputKind kind;
   final bool enabled;
   final bool allowDecimals;
@@ -37,6 +39,7 @@ class _LogInputState extends State<LogInput> {
   @override
   Widget build(BuildContext context) => KokInput(
     label: context.tr(widget.labelKey),
+    hint: widget.hint,
     controller: _entry,
     enabled: widget.enabled,
     kind: widget.kind,

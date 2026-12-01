@@ -6,6 +6,7 @@ import 'package:go_router/go_router.dart';
 import '../../../../../generated/locale_keys.g.dart';
 import '../../../../../src/core/widgets/kok_button.dart';
 import '../../../../../src/core/widgets/kok_input.dart';
+import '../../../../../src/core/widgets/kok_overlays.dart';
 import '../../../../../src/core/widgets/kok_selection.dart';
 import '../../../../../src/core/widgets/kok_surfaces.dart';
 import '../../../../../src/core/widgets/kok_visual_selectors.dart';
@@ -139,10 +140,8 @@ class _JournalSearchControlsState extends State<_JournalSearchControls> {
     final state = widget.state;
     final initialStart = state.range == null ? state.date : parseCalendarDate(state.range!.start)!;
     final initialEnd = state.range == null ? state.date : parseCalendarDate(state.range!.end)!;
-    final selected = await showDateRangePicker(
-      context: context,
-      firstDate: DateTime(1), lastDate: DateTime(9999, 12, 31),
-      initialDateRange: DateTimeRange(start: initialStart, end: initialEnd),
+    final selected = await KokDialog.showDateRange(
+      context, initialRange: DateTimeRange(start: initialStart, end: initialEnd),
     );
     if (selected != null && mounted) {
       bloc.add(FeedRangeSelected(RecordDateRange(selected.start, selected.end)));

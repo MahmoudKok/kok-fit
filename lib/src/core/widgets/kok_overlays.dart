@@ -8,6 +8,34 @@ import 'kok_button.dart';
 import 'kok_surfaces.dart';
 
 abstract final class KokDialog {
+  static Future<DateTimeRange?> showDateRange(
+    BuildContext context, {
+    required DateTimeRange initialRange,
+  }) {
+    final compact = MediaQuery.widthOf(context) < 400 ||
+        MediaQuery.textScalerOf(context).scale(24) > 32;
+    return showDateRangePicker(
+      context: context,
+      firstDate: DateTime(1),
+      lastDate: DateTime(9999, 12, 31),
+      initialDateRange: initialRange,
+      calendarDelegate: compact
+          ? _CompactRangeCalendar(context.locale.toLanguageTag())
+          : const GregorianCalendarDelegate(),
+      builder: (context, child) {
+        if (!compact) return child!;
+        // The Material picker gives its start date no horizontal constraint.
+        // Compact date labels leave room for both dates at the ambient scale.
+        return DatePickerTheme(
+          data: DatePickerTheme.of(context).copyWith(
+            rangePickerHeaderHeadlineStyle: Theme.of(context).textTheme.titleMedium,
+          ),
+          child: child!,
+        );
+      },
+    );
+  }
+
   static Future<T?> show<T>(
     BuildContext context, {
     required String title,
@@ -36,6 +64,20 @@ abstract final class KokDialog {
       ),
     ),
   );
+}
+
+class _CompactRangeCalendar extends GregorianCalendarDelegate {
+  const _CompactRangeCalendar(this.locale);
+
+  final String locale;
+
+  @override
+  String formatShortMonthDay(DateTime date, MaterialLocalizations localizations) =>
+      DateFormat.Md(locale).format(date);
+
+  @override
+  String formatShortDate(DateTime date, MaterialLocalizations localizations) =>
+      localizations.formatCompactDate(date);
 }
 
 abstract final class KokModalSheet {
