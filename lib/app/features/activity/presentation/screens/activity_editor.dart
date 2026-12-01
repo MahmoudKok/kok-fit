@@ -41,16 +41,18 @@ class ActivityEditor extends StatelessWidget {
     create: () => RecordEditorBloc(
       id: request.id,
       read: repository.read,
-      create: repository.create,
+      create: (draft) => repository.create(draft, copiedCategory: request.activitySeed?.category),
       update: repository.update,
       delete: repository.delete,
     ),
     onComplete: onComplete,
     onSaving: onSaving,
     builder: (context, state) => BlocProvider(
-      create: (_) => CategoryBloc(repository.categories, state.record?.draft.category),
+      create: (_) => CategoryBloc(repository.categories,
+        state.record?.draft.category ?? request.activitySeed?.category),
       child: _ActivityFields(
         state: state,
+        initial: state.record?.draft ?? request.activitySeed,
         initialTime: state.record?.draft.time ?? request.initialTime(),
       ),
     ),
@@ -58,9 +60,10 @@ class ActivityEditor extends StatelessWidget {
 }
 
 class _ActivityFields extends StatefulWidget {
-  const _ActivityFields({required this.state, required this.initialTime});
+  const _ActivityFields({required this.state, required this.initial, required this.initialTime});
 
   final RecordEditorState<Activity> state;
+  final ActivityDraft? initial;
   final RecordTime initialTime;
 
   @override
@@ -70,13 +73,13 @@ class _ActivityFields extends StatefulWidget {
 class _ActivityFieldsState extends State<_ActivityFields> {
   final _dial = KokDialEntryController();
   late RecordTime _time = widget.initialTime;
-  late int _duration = widget.state.record?.draft.durationMinutes ?? 15;
-  late ActivityIntensity? _intensity = widget.state.record?.draft.intensity;
+  late int _duration = widget.initial?.durationMinutes ?? 15;
+  late ActivityIntensity? _intensity = widget.initial?.intensity;
   late final Map<String, String?> _fields = {
-    LocaleKeys.log_activity_name: widget.state.record?.draft.name,
-    LocaleKeys.log_burned: formatLogAmount(widget.state.record?.draft.caloriesBurned, divisor: 1),
-    LocaleKeys.log_distance: formatLogAmount(widget.state.record?.draft.distanceMetres),
-    LocaleKeys.log_note: widget.state.record?.draft.note,
+    LocaleKeys.log_activity_name: widget.initial?.name,
+    LocaleKeys.log_burned: formatLogAmount(widget.initial?.caloriesBurned, divisor: 1),
+    LocaleKeys.log_distance: formatLogAmount(widget.initial?.distanceMetres),
+    LocaleKeys.log_note: widget.initial?.note,
   };
 
   void _save() {

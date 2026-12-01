@@ -519,5 +519,15 @@
   "template_load_failed": "Could not load saved meals.",
   "template_write_failed": "Could not update saved meals. Try again.",
   "template_replace_draft": "Replace this meal draft?",
-  "template_apply": "Use template"
+  "template_apply": "Use template",
+  "journal_search": "Search Journal",
+  "journal_search_range": "Date range",
+  "journal_clear_range": "Return to selected day",
+  "journal_search_scope": "Showing records for {dates}",
+  "journal_log_scope": "New entries use {date}",
+  "journal_no_results": "No records match this search and filters.",
+  "journal_empty_range": "No records in this date range.",
+  "journal_all_categories": "All categories",
+  "journal_selected_category": "Selected category",
+  "journal_repeat": "Repeat entry"
 }

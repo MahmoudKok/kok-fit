@@ -158,7 +158,7 @@ class _Plot extends CustomPainter {
     }
     for (final line in references) {
       final a = x(line.start.toDouble());
-      final b = x(line.end + 1.0);
+      final b = x(1.0 + line.end);
       final height = y(line.value);
       for (var left = math.min(a, b); left < math.max(a, b); left += 8) {
         canvas.drawLine(Offset(left, height), Offset(math.min(left + 4, math.max(a, b)), height),
@@ -166,7 +166,7 @@ class _Plot extends CustomPainter {
       }
     }
     if (selected != null) {
-      final selectedX = x(selected! + .5);
+      final selectedX = x(.5 + selected!);
       canvas.drawLine(Offset(selectedX, plot.top), Offset(selectedX, plot.bottom),
         paint..color = actual.withValues(alpha: .38)..strokeWidth = 1);
     }
@@ -176,7 +176,7 @@ class _Plot extends CustomPainter {
       for (final sample in samples) {
         final value = select(sample);
         if (value == null) continue;
-        final point = Offset(x(sample.day + .5), y(value));
+        final point = Offset(x(.5 + sample.day), y(value));
         paint.color = color;
         paint.strokeWidth = 2;
         if (drawBars) {

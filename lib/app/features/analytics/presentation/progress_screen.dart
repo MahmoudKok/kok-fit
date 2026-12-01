@@ -318,6 +318,8 @@ class _WeightSection extends StatelessWidget {
                 : NumberFormat.percentPattern(context.locale.toLanguageTag()).format(goal.fraction!)),
         ],
       ]),
+      if (weight.days.isEmpty && goal.target != null)
+        Text(context.tr(LocaleKeys.progress_no_samples)),
       if (weight.days.length == 1) Text(context.tr(LocaleKeys.progress_more_weights)),
     ]);
   }
@@ -373,7 +375,7 @@ class _NutritionSection extends StatelessWidget {
             'recorded': profileNumber(context, nutrition.recordedDays),
             'total': profileNumber(context, data.period.days),
           })),
-        (context.tr(LocaleKeys.progress_meals), profileNumber(context, nutrition.calories.records), null),
+        (context.tr(LocaleKeys.progress_meals), profileNumber(context, nutrition.mealCount), null),
         for (final (key, total) in [
           (LocaleKeys.log_protein, nutrition.protein), (LocaleKeys.log_carbohydrate, nutrition.carbohydrates),
           (LocaleKeys.log_fat, nutrition.fat),

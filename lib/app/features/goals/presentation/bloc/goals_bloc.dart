@@ -17,7 +17,7 @@ GoalForm _form(GoalRevision? goal) => (
   calories: goal?.dailyCalorieTarget?.toString() ?? '',
 );
 
-enum GoalProblem { invalid, save, changed }
+enum GoalProblem { invalid, save }
 
 final class GoalsState extends Equatable {
   const GoalsState({
@@ -143,7 +143,6 @@ final class GoalsBloc extends Bloc<GoalsEvent, GoalsState> {
   Future<void> _save(GoalsSaved event, Emitter<GoalsState> emit) async {
     if (!state.ready || state.loadFailed || state.saving || state.saved || !state.dirty) return;
     final draft = state.draft;
-    final editedRevision = state.revision;
     GoalDraft goal;
     try {
       if (draft.grams != null && draft.type == null) {
@@ -157,6 +156,12 @@ final class GoalsBloc extends Bloc<GoalsEvent, GoalsState> {
       emit(state.copyWith(problem: () => GoalProblem.invalid));
       return;
     }
+    final current = _form(state.revision);
+    if (draft.type == current.type && draft.grams == current.grams && draft.date == current.date &&
+        (goal.dailyCalorieTarget?.toString() ?? '') == current.calories) {
+      emit(state.copyWith(draft: current, saved: true, problem: () => null));
+      return;
+    }
     emit(state.copyWith(saving: true, problem: () => null));
     try {
       final revision = await _goals.save(goal);
@@ -164,8 +169,7 @@ final class GoalsBloc extends Bloc<GoalsEvent, GoalsState> {
         revision: () => revision, draft: _form(revision), saving: false, saved: true,
       ));
     } on Exception {
-      emit(state.copyWith(saving: false,
-        problem: () => state.revision != editedRevision ? GoalProblem.changed : GoalProblem.save));
+      emit(state.copyWith(saving: false, problem: () => GoalProblem.save));
     }
   }
 

@@ -14,6 +14,7 @@ final class AnalyticsPeriod extends Equatable {
     DateTime date, {
     required int firstWeekday,
   }) {
+    if (date.year < 1 || date.year > 9999) throw const RecordFailure(RecordIssue.invalid);
     final day = DateTime.utc(date.year, date.month, date.day);
     final offset = (day.weekday % 7 - firstWeekday) % 7;
     final weekStart = day.subtract(Duration(days: offset));

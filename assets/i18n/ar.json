@@ -519,5 +519,15 @@
   "template_load_failed": "تعذّر تحميل الوجبات المحفوظة.",
   "template_write_failed": "تعذّر تحديث الوجبات المحفوظة. حاول مجدداً.",
   "template_replace_draft": "هل تريد استبدال مسودة الوجبة؟",
-  "template_apply": "استخدام القالب"
+  "template_apply": "استخدام القالب",
+  "journal_search": "البحث في السجل",
+  "journal_search_range": "نطاق التاريخ",
+  "journal_clear_range": "العودة إلى اليوم المحدد",
+  "journal_search_scope": "عرض السجلات للفترة {dates}",
+  "journal_log_scope": "تُسجّل الإدخالات الجديدة بتاريخ {date}",
+  "journal_no_results": "لا توجد سجلات تطابق البحث والفلاتر.",
+  "journal_empty_range": "لا توجد سجلات في هذا النطاق الزمني.",
+  "journal_all_categories": "كل الفئات",
+  "journal_selected_category": "الفئة المحددة",
+  "journal_repeat": "تكرار الإدخال"
 }

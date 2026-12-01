@@ -8,8 +8,8 @@ Branch `feat/goals-analytics-and-favorites`. Baseline `f720056` snapshots the go
 | S5.1 Analytics | Inclusive calendar periods, nutrition coverage and effective goals, activity, currency-grouped expenses | `8acc655` | Pending |
 | S5.2 Weight | Daily latest weights, moving averages and contributing counts, extrema, change and goal metrics | `775e5fa` | Pending |
 | S5.3 Progress | Shared period navigation, four analytics sections, chart inspection and localized summaries | `9c110c9` | Pending |
-| S6.1 Templates | Additive schema, management and favorites, editable new meal drafts | See Git subject `feat(nutrition): implement meal favorites and reusable templates` | Pending |
-| S6.2 Journal | Composable localized search, date and category filters, editable repeat drafts | Pending | Pending |
+| S6.1 Templates | Additive schema, management and favorites, editable new meal drafts | `61781f7` | Pending |
+| S6.2 Journal | Composable localized search, date and category filters, editable repeat drafts | See Git subject `feat(journal): implement record search filters and quick repeat` | Pending |
 
 ## S4.3.2
 
@@ -34,3 +34,9 @@ Used the supplied Progress reference to guide the period controls and metric sel
 Schema v6 adds only `meal_templates`; existing table and index definitions and previous snapshots were checked against v5. Templates store copies with nullable amounts, original currency and category label, and no record time. Add Meal applies a template with the current time and the date from the logging route. The shared form confirms replacement of an edited draft and uses the existing record save guard. The saved meals screen supports creation, editing, confirmed deletion, favorites, and local search. Reviewed the open, prefill, save and return routes and added migration coverage for v1 through v5 and a template isolation fixture.
 
 The original cached Flutter package configuration matched the baseline lockfile. The sandboxed build-runner invocation encountered a Dart telemetry timestamp permission error while compiling its builder. The approved cached build-runner invocation succeeded, followed by the cached Drift schema dump. The app and written tests still require a validation session.
+
+## S6.2
+
+Journal changes the indexed subscription when a date range is selected. Text tokens, type and category compose against that subscription. The week strip still controls the selected log date and returns results to single-day scope when a day is chosen. Search accepts original names, labels and notes, with Arabic diacritic and letter normalization and case-insensitive English matching. Repeat passes values without the source ID and uses the selected Journal date and current local time. The existing editor commits the new record only after Save, and preserves the copied category label when the user keeps the category. Reviewed the flows from the Journal details dialog through the logging router, editors and repository inserts. Search and repeat fixtures were written and remain pending execution.
+
+Source verification covered English and Arabic key and placeholder parity, locale constant references, relative Dart imports, the v5/v6 Drift snapshots and Git whitespace checks. The initial offline package command stalled inside the sandbox and was stopped. Using the baseline package configuration with the existing cached SDK and packages allowed the versioned schema and generated Drift source to be produced without changing dependencies.

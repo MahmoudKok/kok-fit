@@ -522,4 +522,14 @@ abstract final class LocaleKeys {
   static const String template_write_failed = 'template_write_failed';
   static const String template_replace_draft = 'template_replace_draft';
   static const String template_apply = 'template_apply';
+  static const String journal_search = 'journal_search';
+  static const String journal_search_range = 'journal_search_range';
+  static const String journal_clear_range = 'journal_clear_range';
+  static const String journal_search_scope = 'journal_search_scope';
+  static const String journal_log_scope = 'journal_log_scope';
+  static const String journal_no_results = 'journal_no_results';
+  static const String journal_empty_range = 'journal_empty_range';
+  static const String journal_all_categories = 'journal_all_categories';
+  static const String journal_selected_category = 'journal_selected_category';
+  static const String journal_repeat = 'journal_repeat';
 }

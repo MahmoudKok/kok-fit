@@ -5,7 +5,7 @@ import '../entities/activity.dart';
 abstract interface class ActivityRepository {
   CustomCategories get categories;
 
-  Future<int> create(ActivityDraft draft);
+  Future<int> create(ActivityDraft draft, {RecordCategory? copiedCategory});
   Future<Activity> read(int id);
   Future<void> update(int id, ActivityDraft draft);
   Future<void> delete(int id);

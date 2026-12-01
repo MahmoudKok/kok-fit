@@ -35,10 +35,11 @@ String withUnit(BuildContext context, num value, String unitKey) => context.tr(
 );
 
 class HealthRecordTile extends StatelessWidget {
-  const HealthRecordTile({super.key, required this.entry, this.showDate = false});
+  const HealthRecordTile({super.key, required this.entry, this.showDate = false, this.repeatDate});
 
   final HealthEntry entry;
   final bool showDate;
+  final DateTime? repeatDate;
 
   @override
   Widget build(BuildContext context) {
@@ -57,7 +58,9 @@ class HealthRecordTile extends StatelessWidget {
       icon: switch (entry) {
         MealEntry(:final meal) => KokMealTypeSelector.categoryFor(meal.draft.category.id)?.icon
             ?? KokSelectionCategory.fallbackIcon,
-        _ => kind.icon,
+        ActivityEntry(:final activity) => KokActivityPicker.categoryFor(activity.draft.category.id)?.icon
+            ?? KokSelectionCategory.fallbackIcon,
+        WeightEntry() => kind.icon,
       },
       tone: kind.tone,
       value: switch (entry) {
@@ -171,6 +174,11 @@ class HealthRecordTile extends StatelessWidget {
           onPressed: bloc.state.deleting ? null
               : () => Navigator.of(dialog).pop(_RecordAction.delete),
         ),
+        if (repeatDate != null && entry is! WeightEntry)
+          KokButton(
+            label: dialog.tr(LocaleKeys.journal_repeat), variant: KokButtonVariant.outlined,
+            onPressed: () => Navigator.of(dialog).pop(_RecordAction.repeat),
+          ),
         if (entry is MealEntry)
           KokButton(
             label: dialog.tr(LocaleKeys.template_save_favorite), variant: KokButtonVariant.text,
@@ -183,6 +191,15 @@ class HealthRecordTile extends StatelessWidget {
       ],
     );
     if (action == null || !context.mounted) return;
+    if (action == _RecordAction.repeat) {
+      final request = switch (entry) {
+        MealEntry(:final meal) => LoggingRequest(date: repeatDate, mealSeed: meal.draft),
+        ActivityEntry(:final activity) => LoggingRequest(date: repeatDate, activitySeed: activity.draft),
+        WeightEntry() => null,
+      };
+      if (request != null) context.push(kind.path, extra: request);
+      return;
+    }
     if (action == _RecordAction.favorite) {
       if (entry case MealEntry(:final meal)) {
         context.read<MealTemplatesBloc>().add(MealTemplateSavedFromMeal(meal));
@@ -212,4 +229,4 @@ class HealthRecordTile extends StatelessWidget {
   }
 }
 
-enum _RecordAction { edit, delete, favorite }
+enum _RecordAction { edit, delete, favorite, repeat }

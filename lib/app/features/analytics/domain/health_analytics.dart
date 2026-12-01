@@ -68,6 +68,7 @@ final class NutritionAnalytics extends Equatable {
   final KnownTotal fat;
   final List<NutritionDay> days;
   final List<CategoryTotal> mealTypes;
+  int get mealCount => calories.records;
   int get recordedDays => days.length;
   int get calorieDays => days.where((day) => day.calories.value != null).length;
   double? get averageKnownDailyIntake => calories.value == null ? null : calories.value! / calorieDays;
@@ -173,7 +174,7 @@ final class AnalyticsCalculator {
     final paid = _group(meals.where((meal) => meal.draft.currency != null),
       (meal) => meal.draft.currency!);
     final currencies = paid.keys.toList()
-      ..sort((a, b) => a == 'SYP' ? -1 : b == 'SYP' ? 1 : a.compareTo(b));
+      ..sort((a, b) => a == b ? 0 : a == 'SYP' ? -1 : b == 'SYP' ? 1 : a.compareTo(b));
     final orderedGoals = goals.toList()..sort(_compareGoals);
     var nextGoal = 0;
     GoalRevision? active;

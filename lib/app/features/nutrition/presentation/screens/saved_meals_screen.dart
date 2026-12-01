@@ -75,8 +75,11 @@ class SavedMealsScreen extends StatelessWidget {
                     ]),
                 ),
                 if (state.failed)
-                  Center(child: KokButton(label: context.tr(LocaleKeys.log_retry),
-                    onPressed: () => bloc.add(MealTemplatesOpened())))
+                  Center(child: Column(mainAxisSize: MainAxisSize.min, children: [
+                    Text(context.tr(LocaleKeys.template_load_failed)),
+                    KokButton(label: context.tr(LocaleKeys.log_retry),
+                      onPressed: () => bloc.add(MealTemplatesOpened())),
+                  ]))
                 else if (visible == null)
                   Center(child: KokProgress.circular(label: context.tr(LocaleKeys.kok_loading)))
                 else if (visible.isEmpty)

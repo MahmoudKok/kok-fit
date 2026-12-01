@@ -5,14 +5,18 @@ import 'package:go_router/go_router.dart';
 
 import '../../../../../generated/locale_keys.g.dart';
 import '../../../../../src/core/widgets/kok_button.dart';
+import '../../../../../src/core/widgets/kok_input.dart';
 import '../../../../../src/core/widgets/kok_selection.dart';
 import '../../../../../src/core/widgets/kok_surfaces.dart';
+import '../../../../../src/core/widgets/kok_visual_selectors.dart';
 import '../../../../../src/resources/icons/kok_icons.dart';
 import '../../../../../src/resources/theme/kok_tokens.dart';
+import '../../../logging/domain/record_time.dart';
 import '../../../logging/presentation/logging_kind.dart';
 import '../../../logging/presentation/logging_request.dart';
 import '../../../logging/presentation/widgets/quick_log_actions.dart';
 import '../../domain/health_records.dart';
+import '../../domain/journal_search.dart';
 import '../bloc/health_feed_bloc.dart';
 import '../bloc/health_feed_event.dart';
 import '../bloc/health_feed_state.dart';
@@ -29,7 +33,12 @@ class JournalScreen extends StatelessWidget {
       builder: (context, state) {
         final bloc = context.read<HealthFeedBloc>();
         final date = state.date;
-        final entries = state.visibleEntries.toList();
+        final entries = state.visibleEntries(categoryLabels: (entry) sync* {
+          final category = journalCategory(entry);
+          final localized = category == null ? null : _categoryChoice(entry.type, category.id);
+          if (localized != null) yield localized.labelOf(context);
+        }).toList();
+        final filtering = state.filter != null || state.query.trim().isNotEmpty || state.categoryId != null;
         void open(LoggingKind kind) => context.push(kind.path, extra: LoggingRequest(date: date));
         return SafeArea(
           bottom: false,
@@ -52,6 +61,7 @@ class JournalScreen extends StatelessWidget {
                           }),
                           QuickLogActions(onSelected: open),
                           KokSectionHeader(title: context.tr(LocaleKeys.journal_records)),
+                          _JournalSearchControls(state: state),
                           Wrap(
                             spacing: KokSpace.s8,
                             runSpacing: KokSpace.s8,
@@ -73,12 +83,14 @@ class JournalScreen extends StatelessWidget {
                                 ),
                             ],
                           ),
+                          if (state.filter == HealthRecordType.meal || state.filter == HealthRecordType.activity)
+                            _JournalCategoryFilter(state: state),
                           if (entries.isEmpty)
                             FeedStatus(
                               failed: state.dayFailed,
                               loading: state.day == null && !state.dayFailed,
-                              emptyKey: state.filter == null ? LocaleKeys.journal_empty_day
-                                  : LocaleKeys.journal_empty_filter,
+                              emptyKey: filtering ? LocaleKeys.journal_no_results
+                                  : state.range != null ? LocaleKeys.journal_empty_range : LocaleKeys.journal_empty_day,
                             ),
                         ],
                       ),
@@ -90,7 +102,8 @@ class JournalScreen extends StatelessWidget {
                       itemCount: entries.length,
                       itemBuilder: (context, index) => Padding(
                         padding: const EdgeInsets.only(bottom: KokSpace.s8),
-                        child: HealthRecordTile(entry: entries[index]),
+                        child: HealthRecordTile(entry: entries[index], showDate: state.range != null,
+                          repeatDate: date),
                       ),
                     ),
                   ),
@@ -102,6 +115,120 @@ class JournalScreen extends StatelessWidget {
       },
     ),
   );
+}
+
+class _JournalSearchControls extends StatefulWidget {
+  const _JournalSearchControls({required this.state});
+  final HealthFeedState state;
+
+  @override
+  State<_JournalSearchControls> createState() => _JournalSearchControlsState();
+}
+
+class _JournalSearchControlsState extends State<_JournalSearchControls> {
+  late final _search = TextEditingController(text: widget.state.query);
+
+  @override
+  void dispose() {
+    _search.dispose();
+    super.dispose();
+  }
+
+  Future<void> _pickRange() async {
+    final bloc = context.read<HealthFeedBloc>();
+    final state = widget.state;
+    final initialStart = state.range == null ? state.date : parseCalendarDate(state.range!.start)!;
+    final initialEnd = state.range == null ? state.date : parseCalendarDate(state.range!.end)!;
+    final selected = await showDateRangePicker(
+      context: context,
+      firstDate: DateTime(1), lastDate: DateTime(9999, 12, 31),
+      initialDateRange: DateTimeRange(start: initialStart, end: initialEnd),
+    );
+    if (selected != null && mounted) {
+      bloc.add(FeedRangeSelected(RecordDateRange(selected.start, selected.end)));
+    }
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final state = widget.state;
+    final bloc = context.read<HealthFeedBloc>();
+    final date = DateFormat.yMMMd(context.locale.toLanguageTag());
+    final selectedDay = date.format(state.date);
+    final range = state.range;
+    final scope = range == null
+        ? selectedDay
+        : context.tr(LocaleKeys.progress_date_range, namedArgs: {
+            'start': date.format(parseCalendarDate(range.start)!),
+            'end': date.format(parseCalendarDate(range.end)!),
+          });
+    return Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
+      KokInput(
+        label: context.tr(LocaleKeys.journal_search),
+        kind: KokInputKind.search, controller: _search,
+        onChanged: (value) => bloc.add(FeedSearchChanged(value)),
+      ),
+      Wrap(crossAxisAlignment: WrapCrossAlignment.center, spacing: KokSpace.s8, children: [
+        KokButton(
+          label: context.tr(range == null ? LocaleKeys.journal_search_range : LocaleKeys.log_date),
+          icon: KokIconRole.calendar, variant: KokButtonVariant.text, onPressed: _pickRange,
+        ),
+        if (range != null)
+          IconButton(
+            tooltip: context.tr(LocaleKeys.journal_clear_range),
+            icon: const KokIcon(KokIconRole.close),
+            onPressed: () => bloc.add(const FeedRangeSelected(null)),
+          ),
+      ]),
+      Text(context.tr(LocaleKeys.journal_search_scope, namedArgs: {'dates': scope})),
+      if (range != null)
+        Text(context.tr(LocaleKeys.journal_log_scope, namedArgs: {'date': selectedDay}),
+          style: Theme.of(context).textTheme.labelSmall),
+    ]);
+  }
+}
+
+KokSelectionCategory? _categoryChoice(HealthRecordType type, String id) => switch (type) {
+  HealthRecordType.meal => KokMealTypeSelector.categoryFor(id),
+  HealthRecordType.activity => KokActivityPicker.categoryFor(id),
+  HealthRecordType.weight => null,
+};
+
+class _JournalCategoryFilter extends StatelessWidget {
+  const _JournalCategoryFilter({required this.state});
+  final HealthFeedState state;
+
+  @override
+  Widget build(BuildContext context) {
+    final type = state.filter!;
+    final selectedId = state.categoryId;
+    final choices = <String, String>{};
+    for (final entry in state.day?.timeline ?? const <HealthEntry>[]) {
+      if (entry.type != type) continue;
+      final category = journalCategory(entry);
+      if (category != null) {
+        choices.putIfAbsent(category.id, () => _categoryChoice(type, category.id)?.labelOf(context)
+            ?? category.label);
+      }
+    }
+    if (selectedId != null) {
+      choices.putIfAbsent(selectedId, () => _categoryChoice(type, selectedId)?.labelOf(context)
+          ?? context.tr(LocaleKeys.journal_selected_category));
+    }
+    final bloc = context.read<HealthFeedBloc>();
+    return DropdownButtonFormField<String>(
+      key: ValueKey((type, selectedId)),
+      decoration: InputDecoration(labelText: context.tr(LocaleKeys.log_category_name)),
+      initialValue: selectedId ?? '',
+      isExpanded: true,
+      items: [
+        DropdownMenuItem(value: '', child: Text(context.tr(LocaleKeys.journal_all_categories))),
+        for (final entry in choices.entries)
+          DropdownMenuItem(value: entry.key, child: Text(entry.value, overflow: TextOverflow.ellipsis)),
+      ],
+      onChanged: (value) => bloc.add(FeedCategorySelected(value == '' ? null : value)),
+    );
+  }
 }
 
 class _JournalWeekStrip extends StatelessWidget {
