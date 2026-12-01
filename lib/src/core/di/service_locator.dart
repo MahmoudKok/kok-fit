@@ -3,6 +3,8 @@ import 'package:shared_preferences/shared_preferences.dart';
 
 import '../../../app/features/activity/data/repositories/drift_activity_repository.dart';
 import '../../../app/features/activity/domain/repositories/activity_repository.dart';
+import '../../../app/features/analytics/domain/analytics_feed.dart';
+import '../../../app/features/analytics/domain/health_analytics.dart';
 import '../../../app/features/dashboard/domain/health_feed.dart';
 import '../../../app/features/goals/data/repositories/drift_goal_repository.dart';
 import '../../../app/features/goals/domain/energy_estimator.dart';
@@ -45,6 +47,10 @@ void configurationDependencies() {
   );
   sl.registerLazySingleton<HealthFeed>(
     () => HealthFeed(sl<MealRepository>(), sl<ActivityRepository>(), sl<WeightRepository>()),
+  );
+  sl.registerLazySingleton<AnalyticsCalculator>(AnalyticsCalculator.new);
+  sl.registerLazySingleton<AnalyticsFeed>(
+    () => AnalyticsFeed(sl<HealthFeed>(), sl<GoalRepository>(), sl<AnalyticsCalculator>()),
   );
   sl.registerLazySingleton<SharedPreferencesAsync>(SharedPreferencesAsync.new);
   sl.registerLazySingleton<BaseSettingsRepository>(

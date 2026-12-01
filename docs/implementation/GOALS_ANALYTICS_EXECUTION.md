@@ -4,8 +4,8 @@ Branch `feat/goals-analytics-and-favorites`. Baseline `f720056` snapshots the go
 
 | Milestone | Acceptance criteria and source review | Commit | Runtime |
 | --- | --- | --- | --- |
-| S4.3.2 Goals | Independent targets, weight ruler and optional date, illustrated journey, eligibility and energy estimates, revision history, live Today and Profile, save guard and retry | See Git subject `feat(goals): implement my journey and live goal integration` | Pending |
-| S5.1 Analytics | Inclusive calendar periods, nutrition coverage and effective goals, activity, currency-grouped expenses | Pending | Pending |
+| S4.3.2 Goals | Independent targets, weight ruler and optional date, illustrated journey, eligibility and energy estimates, revision history, live Today and Profile, save guard and retry | `4c73895` | Pending |
+| S5.1 Analytics | Inclusive calendar periods, nutrition coverage and effective goals, activity, currency-grouped expenses | See Git subject `feat(analytics): implement period-based health analytics engine` | Pending |
 | S5.2 Weight | Daily latest weights, moving averages and contributing counts, extrema, change and goal metrics | Pending | Pending |
 | S5.3 Progress | Shared period navigation, four analytics sections, chart inspection and localized summaries | Pending | Pending |
 | S6.1 Templates | Additive schema, management and favorites, editable new meal drafts | Pending | Pending |
@@ -16,3 +16,7 @@ Branch `feat/goals-analytics-and-favorites`. Baseline `f720056` snapshots the go
 Used the supplied `kok-fit-goals.html` for the goal selector, journey and disclosure panels. Today keeps its approved ordering and retains coverage labels alongside recorded calorie balance. Goal revisions remain immutable, with baseline capture owned by the existing persistence transaction. Eligibility confirmation is scoped to the screen. Profile and Today share a reactive goal subscription. Reviewed save/back handling, locale keys, route registration and repository integration at source level.
 
 Formatting, analysis, test execution, builds and launch are outside this run. Verify layout and behavior in English and Arabic, both themes, small and large widths, large text, reduced motion, and keyboard and touch input in a separate validation session.
+
+## S5.1
+
+Analytics queries use indexed inclusive local dates. The goal query includes the last revision before the range and revisions within it. Calendar arithmetic uses date fields carried at UTC midnight, and week grouping uses the same locale first weekday as Journal. Averages use days with the measured metric and expose coverage. Expenses are grouped by their stored ISO code with SYP first when present. Newest stored label within the group labels a category, while original rows retain every label. Reviewed query boundaries, snapshot subscriptions and deterministic calculation tests at source level. Test execution is pending.

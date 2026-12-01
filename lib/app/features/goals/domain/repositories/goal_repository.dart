@@ -1,3 +1,4 @@
+import '../../../logging/domain/record_time.dart';
 import '../entities/goal_revision.dart';
 
 abstract interface class GoalRepository {
@@ -9,6 +10,9 @@ abstract interface class GoalRepository {
 
   /// Watches every revision, newest first.
   Stream<List<GoalRevision>> watchHistory();
+
+  /// Watches revisions in the range and the last revision effective before it.
+  Stream<List<GoalRevision>> watchRange(RecordDateRange range);
 
   /// Resolves the latest revision effective on [localDate].
   ///

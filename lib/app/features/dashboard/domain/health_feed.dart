@@ -16,12 +16,11 @@ class HealthFeed {
   final ActivityRepository _activities;
   final WeightRepository _weights;
 
-  Stream<HealthRecords> watchDay(DateTime day) {
-    final range = RecordDateRange.day(day);
-    return _watch(
-      _meals.watchRange(range), _activities.watchRange(range), _weights.watchRange(range),
-    );
-  }
+  Stream<HealthRecords> watchDay(DateTime day) => watchRange(RecordDateRange.day(day));
+
+  Stream<HealthRecords> watchRange(RecordDateRange range) => _watch(
+    _meals.watchRange(range), _activities.watchRange(range), _weights.watchRange(range),
+  );
 
   Stream<HealthRecords> watchRecent() => _watch(
     _meals.watchHistory(limit: 2), _activities.watchHistory(limit: 2),

@@ -86,6 +86,24 @@ final class DriftGoalRepository implements GoalRepository {
   }
 
   @override
+  Stream<List<GoalRevision>> watchRange(RecordDateRange range) {
+    final table = _db.goalRevisions;
+    final previous = _db.selectOnly(table)
+      ..addColumns([table.id])
+      ..where(table.effectiveDate.isSmallerThanValue(range.start))
+      ..orderBy([
+        OrderingTerm.desc(table.effectiveDate),
+        OrderingTerm.desc(table.createdAt),
+        OrderingTerm.desc(table.id),
+      ])
+      ..limit(1);
+    final query = _db.select(table)..where((row) =>
+      row.effectiveDate.isBetweenValues(range.start, range.end) |
+      row.id.isInQuery(previous));
+    return recordWatch(query.watch().map((rows) => rows.map(_entity).toList()));
+  }
+
+  @override
   Future<GoalRevision?> resolveEffectiveOn(String localDate) =>
       recordWrite(() async {
         if (parseCalendarDate(localDate) == null) {
