@@ -20,6 +20,7 @@ import '../../../app/features/settings/domain/usecases/read_theme_mode_usecase.d
 import '../../../app/features/settings/domain/usecases/update_theme_mode_usecase.dart';
 import '../../../app/features/weight/data/repositories/drift_weight_repository.dart';
 import '../../../app/features/weight/domain/repositories/weight_repository.dart';
+import '../../../app/features/weight/domain/weight_trends.dart';
 import '../database/kok_database.dart';
 
 final sl = GetIt.instance;
@@ -49,8 +50,9 @@ void configurationDependencies() {
     () => HealthFeed(sl<MealRepository>(), sl<ActivityRepository>(), sl<WeightRepository>()),
   );
   sl.registerLazySingleton<AnalyticsCalculator>(AnalyticsCalculator.new);
+  sl.registerLazySingleton<WeightTrendCalculator>(WeightTrendCalculator.new);
   sl.registerLazySingleton<AnalyticsFeed>(
-    () => AnalyticsFeed(sl<HealthFeed>(), sl<GoalRepository>(), sl<AnalyticsCalculator>()),
+    () => AnalyticsFeed(sl<HealthFeed>(), sl<GoalRepository>(), sl<AnalyticsCalculator>(), sl<WeightTrendCalculator>()),
   );
   sl.registerLazySingleton<SharedPreferencesAsync>(SharedPreferencesAsync.new);
   sl.registerLazySingleton<BaseSettingsRepository>(

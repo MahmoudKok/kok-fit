@@ -18,8 +18,8 @@ class HealthFeed {
 
   Stream<HealthRecords> watchDay(DateTime day) => watchRange(RecordDateRange.day(day));
 
-  Stream<HealthRecords> watchRange(RecordDateRange range) => _watch(
-    _meals.watchRange(range), _activities.watchRange(range), _weights.watchRange(range),
+  Stream<HealthRecords> watchRange(RecordDateRange range, {RecordDateRange? weightRange}) => _watch(
+    _meals.watchRange(range), _activities.watchRange(range), _weights.watchRange(weightRange ?? range),
   );
 
   Stream<HealthRecords> watchRecent() => _watch(
