@@ -7,6 +7,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:kok_fit/app/features/activity/data/repositories/drift_activity_repository.dart';
 import 'package:kok_fit/app/features/activity/domain/entities/activity.dart';
 import 'package:kok_fit/app/features/dashboard/domain/health_records.dart';
+import 'package:kok_fit/app/features/goals/data/repositories/drift_goal_repository.dart';
 import 'package:kok_fit/app/features/logging/domain/record_amount.dart';
 import 'package:kok_fit/app/features/logging/domain/record_category.dart';
 import 'package:kok_fit/app/features/logging/domain/record_time.dart';
@@ -22,16 +23,46 @@ import 'package:kok_fit/src/core/database/kok_database.dart' show KokDatabase;
 final _time = RecordTime(DateTime.utc(2026, 11, 29, 23), 120);
 final _clock = DateTime.utc(2026, 12, 1);
 
+Map<String, String> _schemaSql(int version) {
+  final file = File('docs/database/drift_schema_v$version.json');
+  final snapshot = jsonDecode(file.readAsStringSync()) as Map<String, dynamic>;
+  return {
+    for (final entity in snapshot['fixed_sql'] as List)
+      for (final statement in entity['sql'] as List)
+        if (statement['dialect'] == 'sqlite')
+          entity['name'] as String: statement['sql'] as String,
+  };
+}
+
+Future<void> _expectCurrentSchema(KokDatabase db) async {
+  final version = await db.customSelect('PRAGMA user_version').getSingle();
+  expect(version.read<int>('user_version'), 6);
+  final rows = await db.customSelect('''
+    SELECT name, sql FROM sqlite_master
+    WHERE sql IS NOT NULL AND substr(name, 1, 7) <> 'sqlite_'
+  ''').get();
+  expect({
+    for (final row in rows) row.read<String>('name'): row.read<String>('sql'),
+  }, {
+    for (final entry in _schemaSql(6).entries)
+      entry.key: entry.value.replaceFirst('IF NOT EXISTS ', '').replaceFirst(RegExp(r';$'), ''),
+  });
+  final integrity = await db.customSelect('PRAGMA integrity_check').getSingle();
+  expect(integrity.read<String>('integrity_check'), 'ok');
+}
+
 void main() {
+  test('fresh install matches the exported v6 schema', () async {
+    final db = KokDatabase(NativeDatabase.memory());
+    addTearDown(db.close);
+    await _expectCurrentSchema(db);
+  });
+
   for (final version in [1, 2, 3, 4, 5]) {
     test('upgrades v$version to v6 and retains its historical records', () async {
-      final snapshot = jsonDecode(File('docs/database/drift_schema_v$version.json').readAsStringSync())
-          as Map<String, dynamic>;
       final db = KokDatabase(NativeDatabase.memory(setup: (raw) {
-        for (final entity in snapshot['fixed_sql'] as List) {
-          for (final statement in entity['sql'] as List) {
-            if (statement['dialect'] == 'sqlite') raw.execute(statement['sql'] as String);
-          }
+        for (final sql in _schemaSql(version).values) {
+          raw.execute(sql);
         }
         final instant = _time.utc.millisecondsSinceEpoch;
         raw.execute('''
@@ -57,16 +88,27 @@ void main() {
                     '2026-11-30', 120, $instant, $instant)
           ''');
         }
-        if (version >= 5) {
+        if (version >= 4) {
           raw.execute('''
-            INSERT INTO goal_revisions (effective_date, created_at, daily_calorie_target)
-            VALUES ('2026-11-30', $instant, 2100)
+            INSERT INTO personal_profiles
+              (id, name, date_of_birth, journey_start_date, preferred_weight_unit, preferred_height_unit)
+            VALUES (1, 'Sam', '2000-02-29', '2026-11-30', 'pounds', 'feetAndInches')
           ''');
         }
-        raw.execute('PRAGMA user_version = $version');
+        if (version >= 5) {
+          raw.execute('''
+            INSERT INTO goal_revisions
+              (id, effective_date, created_at, goal_type, target_weight_grams,
+               baseline_weight_grams, daily_calorie_target)
+            VALUES (3, '2026-11-30', $instant, 'lose', 68000, 70453, NULL),
+                   (4, '2026-11-30', $instant, 'lose', 68000, 70453, 2100)
+          ''');
+        }
+        raw.userVersion = version;
       }));
       addTearDown(db.close);
 
+      await _expectCurrentSchema(db);
       final weight = await DriftWeightRepository(db).read(7);
       expect(weight.draft.grams, 70453);
       expect(weight.draft.time, _time);
@@ -84,7 +126,18 @@ void main() {
         expect((await activities.read(11)).draft.durationMinutes, 35);
       }
       final profiles = DriftProfileRepository(db, DriftWeightRepository(db));
-      expect(await profiles.read(), isNull);
+      final profile = await profiles.read();
+      if (version < 4) {
+        expect(profile, isNull);
+      } else {
+        expect(profile?.name, 'Sam');
+        expect(profile?.dateOfBirth, '2000-02-29');
+        expect(profile?.journeyStartDate, '2026-11-30');
+        expect(profile?.preferredWeightUnit, ProfileWeightUnit.pounds);
+        expect(profile?.preferredHeightUnit, ProfileHeightUnit.feetAndInches);
+        expect(profile?.preferredCurrency, 'SYP');
+        expect(profile?.heightMillimetres, isNull);
+      }
       expect(await profiles.watchCurrentWeightGrams().first, 70453);
       final id = await activities.create(ActivityDraft(
         name: 'Walk', category: RecordCategory('walking', 'Walking'),
@@ -92,20 +145,44 @@ void main() {
       ));
       expect((await activities.read(id)).draft.caloriesBurned, 0);
       expect(await DriftMealTemplateRepository(db).watch().first, isEmpty);
+      final goals = DriftGoalRepository(db, DriftWeightRepository(db));
+      final history = await goals.watchHistory().first;
       if (version >= 5) {
-        final row = await db.customSelect('SELECT daily_calorie_target FROM goal_revisions').getSingle();
-        expect(row.read<int>('daily_calorie_target'), 2100);
+        expect(history.map((goal) => goal.id), [4, 3]);
+        expect(history.map((goal) => goal.dailyCalorieTarget), [2100, null]);
+        expect(history.map((goal) => goal.baselineWeightGrams), [70453, 70453]);
+        expect((await goals.resolveEffectiveOn('2026-11-30'))?.id, 4);
+      } else {
+        expect(history, isEmpty);
       }
-      final indexes = await db.customSelect(
-        "SELECT name FROM sqlite_master WHERE type = 'index'",
-      ).get();
-      expect(indexes.map((row) => row.read<String>('name')), containsAll([
-        'weight_measurements_local_date_idx', 'meal_records_local_date_idx',
-        'activity_records_occurred_at_idx', 'activity_records_local_date_idx',
-        'goal_revisions_effective_date_idx',
-      ]));
     });
   }
+
+  test('a failed index creation rolls back all earlier upgrade steps', () async {
+    const conflictingName = 'activity_records_occurred_at_idx';
+    late int Function() readVersion;
+    late List<String> Function() readTables;
+    final db = KokDatabase(NativeDatabase.memory(setup: (raw) {
+      for (final sql in _schemaSql(1).values) {
+        raw.execute(sql);
+      }
+      raw.execute('CREATE TABLE $conflictingName (id INTEGER)');
+      raw.userVersion = 1;
+      readVersion = () => raw.userVersion;
+      readTables = () => raw
+          .select("SELECT name FROM sqlite_master WHERE type = 'table' ORDER BY name")
+          .map((row) => row['name'] as String)
+          .toList();
+    }));
+    addTearDown(db.close);
+
+    await expectLater(
+      db.customSelect('SELECT 1').get(),
+      throwsA(predicate((Object error) => error.toString().contains(conflictingName))),
+    );
+    expect(readVersion(), 1);
+    expect(readTables(), [conflictingName, 'sqlite_sequence', 'weight_measurements']);
+  });
 
   test('meal templates retain snapshot values and never rewrite logged meals', () async {
     final db = KokDatabase(NativeDatabase.memory());
