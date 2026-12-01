@@ -151,7 +151,12 @@ class _GoalsScreenState extends State<GoalsScreen> {
       activityLevel: profile?.activityLevel,
     ));
     void select(GoalType? type) => bloc.add(GoalsEdited((f) => (
-      type: type, grams: type == null ? null : f.grams,
+      type: type,
+      grams: switch (type) {
+        null => null,
+        GoalType.maintain => current ?? f.grams,
+        _ => f.grams,
+      },
       date: type == null ? null : f.date, calories: f.calories,
     )));
     return ListView(

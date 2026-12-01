@@ -111,6 +111,43 @@ void main() {
       ]);
     });
 
+    test('rejects incomplete or wrong-direction goals without writing history', () async {
+      await weights.create(WeightDraft(grams: 80453, time: RecordTime.local(now)));
+      for (final makeDraft in <GoalDraft Function()>[
+        () => GoalDraft(type: GoalType.lose),
+        () => GoalDraft(targetWeightGrams: 75000),
+        () => GoalDraft(targetDate: '2027-01-01'),
+        () => GoalDraft(type: GoalType.lose, targetWeightGrams: 81000),
+        () => GoalDraft(type: GoalType.lose, targetWeightGrams: 80453),
+        () => GoalDraft(type: GoalType.gain, targetWeightGrams: 80000),
+        () => GoalDraft(type: GoalType.maintain, targetWeightGrams: 80500),
+      ]) {
+        await expectLater(
+          Future.sync(() => goals.save(makeDraft())),
+          throwsA(isA<RecordFailure>().having((error) => error.issue, 'issue', RecordIssue.invalid)),
+        );
+      }
+      expect(await goals.watchHistory().first, isEmpty);
+      final valid = await goals.save(
+        GoalDraft(type: GoalType.maintain, targetWeightGrams: 80453),
+      );
+      expect(valid.baselineWeightGrams, 80453);
+    });
+
+    test('a calorie-only revision keeps the original baseline after passing the target', () async {
+      await weights.create(WeightDraft(grams: 80000, time: RecordTime.local(now)));
+      final draft = GoalDraft(type: GoalType.lose, targetWeightGrams: 75000);
+      final first = await goals.save(draft);
+      now = now.add(const Duration(hours: 1));
+      await weights.create(WeightDraft(grams: 74000, time: RecordTime.local(now)));
+
+      final second = await goals.save(GoalDraft(
+        type: draft.type, targetWeightGrams: draft.targetWeightGrams, dailyCalorieTarget: 2100,
+      ));
+      expect(second.baselineWeightGrams, first.baselineWeightGrams);
+      expect(await goals.watchHistory().first, [second, first]);
+    });
+
     test('same-day revisions resolve by creation time and identifier', () async {
       final first = await goals.save(GoalDraft(dailyCalorieTarget: 2000));
       final second = await goals.save(GoalDraft(dailyCalorieTarget: 2100));

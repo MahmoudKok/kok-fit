@@ -151,8 +151,25 @@ final class GoalRevisionPlan extends Equatable {
         current.targetWeightGrams == draft.targetWeightGrams &&
         current.targetDate == draft.targetDate;
 
+    final target = draft.targetWeightGrams;
+    if (!preservesBaseline) {
+      if ((draft.type == null) != (target == null) ||
+          (target == null && draft.targetDate != null)) {
+        throw const RecordFailure(RecordIssue.invalid);
+      }
+      if (target != null && latestWeightGrams != null) {
+        final matchesDirection = switch (draft.type) {
+          GoalType.lose => target < latestWeightGrams,
+          GoalType.gain => target > latestWeightGrams,
+          GoalType.maintain => target == latestWeightGrams,
+          null => false,
+        };
+        if (!matchesDirection) throw const RecordFailure(RecordIssue.invalid);
+      }
+    }
+
     int? baselineWeightGrams;
-    if (draft.targetWeightGrams != null) {
+    if (target != null) {
       baselineWeightGrams = preservesBaseline
           ? current.baselineWeightGrams
           : latestWeightGrams;
@@ -160,7 +177,7 @@ final class GoalRevisionPlan extends Equatable {
 
     return GoalRevisionPlan._(
       type: draft.type,
-      targetWeightGrams: draft.targetWeightGrams,
+      targetWeightGrams: target,
       baselineWeightGrams: baselineWeightGrams,
       targetDate: draft.targetDate,
       dailyCalorieTarget: draft.dailyCalorieTarget,

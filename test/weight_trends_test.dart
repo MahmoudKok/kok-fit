@@ -35,7 +35,8 @@ void main() {
     expect(result.change, -2000);
     expect(result.absoluteChange, 2000);
     expect(result.percentChange, closeTo(-2.469, 0.001));
-    expect(result.gramsPerWeek, closeTo(-2000 * 168 / 129, 0.01));
+    const elapsedHours = 5 * 24 - 2; // March 10 at 10:00 to March 15 at 08:00 UTC.
+    expect(result.gramsPerWeek, closeTo(-2000 * 168 / elapsedHours, 0.01));
     expect(result.goal.remaining, 4000);
     expect(result.goal.fraction, .5);
   });

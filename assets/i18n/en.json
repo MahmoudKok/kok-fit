@@ -453,7 +453,7 @@
   "goal_no_history": "No goal changes yet",
   "goal_goals_cleared": "Goals cleared",
   "goal_retry_details": "Retry loading details",
-  "goal_invalid": "Enter a positive calorie target or leave it blank.",
+  "goal_invalid": "Check that the target matches your weight goal. Enter a positive calorie target or leave it blank.",
   "goal_save_failed": "Could not save your goals. Try again.",
   "goal_load_failed": "Could not load your goals.",
   "goal_save": "Save goals",

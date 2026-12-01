@@ -168,6 +168,10 @@ final class GoalsBloc extends Bloc<GoalsEvent, GoalsState> {
       emit(state.copyWith(
         revision: () => revision, draft: _form(revision), saving: false, saved: true,
       ));
+    } on RecordFailure catch (error) {
+      emit(state.copyWith(saving: false, problem: () =>
+        error.issue == RecordIssue.invalid ? GoalProblem.invalid : GoalProblem.save,
+      ));
     } on Exception {
       emit(state.copyWith(saving: false, problem: () => GoalProblem.save));
     }
