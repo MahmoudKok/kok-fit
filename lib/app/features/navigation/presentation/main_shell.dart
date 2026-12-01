@@ -20,7 +20,7 @@ enum AppTab {
   today('/today', LocaleKeys.nav_today, KokIconRole.today),
   journal('/journal', LocaleKeys.nav_journal, KokIconRole.journal),
   progress('/progress', LocaleKeys.nav_progress, KokIconRole.progress),
-  profile('/profile', LocaleKeys.nav_profile, KokIconRole.profile);
+  profile('/profile', LocaleKeys.nav_account, KokIconRole.profile);
 
   const AppTab(this.path, this.labelKey, this.icon);
 

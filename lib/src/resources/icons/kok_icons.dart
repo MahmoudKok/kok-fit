@@ -24,6 +24,7 @@ enum KokIconRole {
   sports(HugeIcons.strokeRoundedFootball),
   category(HugeIcons.strokeRoundedTag01),
   weight(HugeIcons.strokeRoundedWeightScale),
+  energy(HugeIcons.strokeRoundedFire),
   goals(HugeIcons.strokeRoundedTarget01),
   analytics(HugeIcons.strokeRoundedAnalytics01),
   calendar(HugeIcons.strokeRoundedCalendar03),

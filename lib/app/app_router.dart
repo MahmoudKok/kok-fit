@@ -86,6 +86,8 @@ GoRouter createAppRouter() {
                       child: DailyOverviewScreen(
                         onViewJournal: () => StatefulNavigationShell.of(context)
                             .goBranch(AppTab.journal.index),
+                        onViewProgress: () => StatefulNavigationShell.of(context)
+                            .goBranch(AppTab.progress.index),
                       ),
                     ),
                     AppTab.journal => const JournalScreen(),

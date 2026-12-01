@@ -50,6 +50,7 @@ class KokSurfaceCard extends StatelessWidget {
     this.variant = KokSurfaceVariant.standard,
     this.padding = const EdgeInsets.all(KokSpace.s20),
     this.backgroundColor,
+    this.radius = KokRadius.r24,
     this.onTap,
     this.enabled = true,
     this.selected = false,
@@ -59,6 +60,7 @@ class KokSurfaceCard extends StatelessWidget {
   final KokSurfaceVariant variant;
   final EdgeInsetsGeometry padding;
   final Color? backgroundColor;
+  final double radius;
   final VoidCallback? onTap;
   final bool enabled;
   final bool selected;
@@ -78,7 +80,7 @@ class KokSurfaceCard extends StatelessWidget {
           };
     final elevated = variant == KokSurfaceVariant.elevated && enabled && !selected;
     final shape = RoundedRectangleBorder(
-      borderRadius: BorderRadius.circular(KokRadius.r24),
+      borderRadius: BorderRadius.circular(radius),
       side: elevated
           ? BorderSide.none
           : BorderSide(color: selected && enabled ? scheme.outline : colors.divider),

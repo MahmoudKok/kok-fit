@@ -14,6 +14,7 @@ class QuickLogActions extends StatelessWidget {
     required this.onSelected,
     this.inDock = false,
     this.showAddBadge = true,
+    this.compact = false,
   });
 
   final ValueChanged<LoggingKind> onSelected;
@@ -21,6 +22,9 @@ class QuickLogActions extends StatelessWidget {
 
   /// Shows the small add affordance on each card outside the dock.
   final bool showAddBadge;
+
+  /// Drops the descriptions and tightens the cards for the today overview.
+  final bool compact;
 
   @override
   Widget build(BuildContext context) => IntrinsicHeight(
@@ -33,6 +37,7 @@ class QuickLogActions extends StatelessWidget {
             child: _ActionCard(
               kind: kind,
               inDock: inDock,
+              compact: compact,
               showAddBadge: showAddBadge,
               onTap: () => onSelected(kind),
             ),
@@ -46,12 +51,14 @@ class _ActionCard extends StatelessWidget {
   const _ActionCard({
     required this.kind,
     required this.inDock,
+    required this.compact,
     required this.showAddBadge,
     required this.onTap,
   });
 
   final LoggingKind kind;
   final bool inDock;
+  final bool compact;
   final bool showAddBadge;
   final VoidCallback onTap;
 
@@ -72,6 +79,63 @@ class _ActionCard extends StatelessWidget {
             iconColor.withValues(alpha: KokInteraction.selected),
             scheme.surface,
           );
+    final dense = compact && !inDock;
+
+    if (dense) {
+      return KokSurfaceCard(
+        variant: KokSurfaceVariant.elevated,
+        backgroundColor: background,
+        radius: KokRadius.r16,
+        padding: const EdgeInsets.fromLTRB(
+          KokSpace.s12,
+          KokSpace.s12,
+          KokSpace.s12,
+          KokSpace.s8,
+        ),
+        onTap: onTap,
+        child: ConstrainedBox(
+          constraints: const BoxConstraints(minHeight: 60),
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.stretch,
+            mainAxisAlignment: MainAxisAlignment.spaceBetween,
+            spacing: KokSpace.s8,
+            children: [
+              Row(
+                mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                children: [
+                  icon,
+                  if (showAddBadge)
+                    Container(
+                      width: KokSpace.s20,
+                      height: KokSpace.s20,
+                      alignment: Alignment.center,
+                      decoration: BoxDecoration(
+                        color: Color.alphaBlend(
+                          scheme.surface.withValues(alpha: 0.7),
+                          background,
+                        ),
+                        shape: BoxShape.circle,
+                      ),
+                      child: KokIcon(
+                        KokIconRole.add,
+                        size: KokIconSize.badge,
+                        color: scheme.onSurface,
+                      ),
+                    ),
+                ],
+              ),
+              Text(
+                context.tr(kind.labelKey),
+                maxLines: 1,
+                style: theme.textTheme.titleSmall?.copyWith(
+                  color: scheme.onSurface,
+                ),
+              ),
+            ],
+          ),
+        ),
+      );
+    }
 
     return KokSurfaceCard(
       variant: KokSurfaceVariant.elevated,

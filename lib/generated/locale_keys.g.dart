@@ -78,6 +78,7 @@ abstract final class LocaleKeys {
   static const String nav_journal = 'nav_journal';
   static const String nav_progress = 'nav_progress';
   static const String nav_profile = 'nav_profile';
+  static const String nav_account = 'nav_account';
   static const String nav_add = 'nav_add';
   static const String overview_date = 'overview_date';
   static const String today_heading = 'today_heading';
@@ -87,6 +88,14 @@ abstract final class LocaleKeys {
   static const String today_activity = 'today_activity';
   static const String today_recent_records = 'today_recent_records';
   static const String today_view_all = 'today_view_all';
+  static const String today_weight_journey = 'today_weight_journey';
+  static const String today_journey_start = 'today_journey_start';
+  static const String today_journey_target = 'today_journey_target';
+  static const String today_weight_to_goal = 'today_weight_to_goal';
+  static const String today_weight_no_measurement = 'today_weight_no_measurement';
+  static const String today_daily_target = 'today_daily_target';
+  static const String today_activity_empty = 'today_activity_empty';
+  static const String today_records_empty = 'today_records_empty';
   static const String journal_heading = 'journal_heading';
   static const String log_quick_heading = 'log_quick_heading';
   static const String log_quick_add = 'log_quick_add';
